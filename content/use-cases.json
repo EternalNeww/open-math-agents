@@ -2942,5 +2942,2773 @@
         ]
       }
     ]
+  },
+  "ComplexityTheory.NP_ne_coNP": {
+    "overline": "Use cases if solved",
+    "hero": {
+      "figure": "P ≠ NP",
+      "caption": [
+        "Arora and Barak: if NP ≠ coNP, then P ≠ NP. They also write that most researchers believe NP ≠ coNP, because a short certificate that a Boolean formula is a tautology — true under every assignment — looks as unlikely as a short certificate for satisfiability. A proof of the inequality on this page would separate P from NP. It would not set a key length. ",
+        {
+          "link": "Arora and Barak",
+          "href": "https://theory.cs.princeton.edu/complexity/book.pdf"
+        }
+      ],
+      "headline": "A proof would separate P from NP.",
+      "sentence": "They set the first level Σ^p_1 equal to NP, and each complementary class Π^p_i equal to the complement of Σ^p_i, so the i = 1 case of their collapse theorem is NP versus coNP."
+    },
+    "cards": [
+      {
+        "icon": "proof",
+        "figure": "P ≠ NP",
+        "title": "The first separation",
+        "sentence": "Showing NP ≠ coNP would show P ≠ NP. If a level of the polynomial hierarchy equals its complement, their Theorem 5.6 collapses the hierarchy to that level.",
+        "sourceLabel": "Arora and Barak ↗",
+        "sourceHref": "https://theory.cs.princeton.edu/complexity/book.pdf"
+      }
+    ],
+    "detailsSummary": "Details and sources",
+    "blocks": [
+      {
+        "title": "What a solution would give",
+        "items": [
+          [
+            "A proof of NP ≠ coNP would prove P ≠ NP, and would say that tautologies have no polynomial-time certificate of the NP kind."
+          ],
+          [
+            "It would not, by itself, choose a modulus or a signature size. Those stakes are on the factoring and discrete-logarithm pages."
+          ]
+        ]
+      },
+      {
+        "title": "Sources",
+        "wide": true,
+        "sources": true,
+        "items": [
+          [
+            "Arora and Barak, Computational Complexity: A Modern Approach, web draft, 2007 ",
+            {
+              "link": "source",
+              "href": "https://theory.cs.princeton.edu/complexity/book.pdf"
+            },
+            ". “If we can show that NP ≠ coNP then we have shown P ≠ NP.” Theorem 5.6: for every i ≥ 1, if Σ^p_i = Π^p_i then PH = Σ^p_i. The same chapter sets Σ^p_1 = NP and Π^p_i = co Σ^p_i."
+          ]
+        ]
+      }
+    ]
+  },
+  "ElliottHalberstamConjecture.elliott_halberstam": {
+    "overline": "Use cases if solved",
+    "hero": {
+      "figure": "≤ 12",
+      "caption": [
+        "Maynard, Annals of Mathematics, 2015: the Elliott–Halberstam conjecture is a level of distribution θ for every θ < 1, past the Bombieri–Vinogradov range θ < 1/2. Under that conjecture he proves lim inf (p_{n+1} − p_n) ≤ 12. The Polymath project later reached 246 with no such conjecture, and could not push the ordinary Elliott–Halberstam bound below 12. ",
+        {
+          "link": "Maynard, 2015",
+          "href": "https://annals.math.princeton.edu/wp-content/uploads/annals-v181-n1-p07-p.pdf"
+        }
+      ],
+      "headline": "A proof would make the gap bound 12 unconditional.",
+      "sentence": "The twin-prime conjecture is the stronger claim that the same lim inf equals 2. Elliott–Halberstam, as used here, does not reach 2."
+    },
+    "cards": [
+      {
+        "icon": "zeros",
+        "figure": "≤ 12",
+        "title": "Prime gaps",
+        "sentence": "Under the conjecture on this page, Maynard’s bound is 12. Polymath’s unconditional bound is 246, and their generalized Elliott–Halberstam bound is 6, which their parity argument says a sieve of this type cannot beat.",
+        "sourceLabel": "Polymath, 2014 ↗",
+        "sourceHref": "https://arxiv.org/pdf/1407.4897"
+      }
+    ],
+    "detailsSummary": "Details and sources",
+    "blocks": [
+      {
+        "title": "What a solution would give",
+        "items": [
+          [
+            "A proof would supply the distribution of primes in arithmetic progressions that Maynard assumes, and would turn his bound of 12 into a theorem."
+          ],
+          [
+            "It would not prove the twin-prime conjecture. Polymath note that sieve parity stops this method at 6, and that 6 needs a generalized form of the conjecture, not the statement on this page."
+          ]
+        ]
+      },
+      {
+        "title": "Sources",
+        "wide": true,
+        "sources": true,
+        "items": [
+          [
+            "Maynard, “Small gaps between primes”, Annals of Mathematics 181 (2015), 383–413 ",
+            {
+              "link": "source",
+              "href": "https://annals.math.princeton.edu/wp-content/uploads/annals-v181-n1-p07-p.pdf"
+            },
+            ". Abstract: “if we assume the Elliott-Halberstam conjecture, that lim inf_n (p_{n+1} − p_n) ≤ 12.” He records that the conjecture extends the level of distribution from every θ < 1/2 to every θ < 1, and that Friedlander and Granville showed a still stronger range is impossible."
+          ],
+          [
+            "DHJ Polymath, “Variants of the Selberg sieve, and bounded intervals containing many primes”, Research in the Mathematical Sciences, 2014 ",
+            {
+              "link": "source",
+              "href": "https://arxiv.org/pdf/1407.4897"
+            },
+            ". Abstract: “H_1 ≤ 246 unconditionally, and H_1 ≤ 6 under the assumption of the generalized Elliott-Halberstam conjecture.” They write that under the ordinary conjecture “we were unable to improve upon Maynard’s bound H_1 ≤ 12,” and that a parity argument shows 6 is the best bound this sieve method can give."
+          ]
+        ]
+      }
+    ]
+  },
+  "Schanuel.schanuel_conjecture": {
+    "overline": "Use cases if solved",
+    "hero": {
+      "figure": "e and π",
+      "caption": [
+        "Waldschmidt: Schanuel’s conjecture says that Q-linearly independent complex numbers z_1, …, z_n give transcendence degree at least n for Q(z_1, …, z_n, e^{z_1}, …, e^{z_n}). For n = 1 this is the Hermite–Lindemann theorem. For n = 2 it is open, and the case z_1 = 1, z_2 = iπ is the algebraic independence of e and π. ",
+        {
+          "link": "Waldschmidt",
+          "href": "https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/IntroductionTranscendentalNumbersPart8.pdf"
+        }
+      ],
+      "headline": "A proof would make e and π algebraically independent.",
+      "sentence": "He lists e + π, eπ, and π^e among further numbers whose algebraic independence would follow. No numerical constant in an engineering formula changes."
+    },
+    "cards": [
+      {
+        "icon": "curve",
+        "figure": "e and π",
+        "title": "Transcendence",
+        "sentence": "The n = 2 case is open. One consequence Waldschmidt names is the algebraic independence of e and π; another is the algebraic independence of the list that begins e + π, eπ, π^e.",
+        "sourceLabel": "Waldschmidt ↗",
+        "sourceHref": "https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/IntroductionTranscendentalNumbersPart8.pdf"
+      }
+    ],
+    "detailsSummary": "Details and sources",
+    "blocks": [
+      {
+        "title": "What a solution would give",
+        "items": [
+          [
+            "A proof would give the algebraic independence of e and π, and the further list he derives from the same conjecture."
+          ],
+          [
+            "Transcendence of e and of π separately is already the Hermite–Lindemann theorem, which is the n = 1 case. The open content starts at n = 2."
+          ]
+        ]
+      },
+      {
+        "title": "Sources",
+        "wide": true,
+        "sources": true,
+        "items": [
+          [
+            "Michel Waldschmidt, “Conjectures. Algebraic independence of transcendental numbers”, CIMPA notes, updated 24 March 2021 ",
+            {
+              "link": "source",
+              "href": "https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/IntroductionTranscendentalNumbersPart8.pdf"
+            },
+            ". For n = 2: “With x_1 = 1, x_2 = iπ: algebraic independence of e and π.” Next page: “A consequence of Schanuel’s Conjecture is that the following numbers are algebraically independent: e + π, eπ, π^e, …” He records that the n = 1 case is the Hermite–Lindemann theorem."
+          ]
+        ]
+      }
+    ]
+  },
+  "RamseyNumbers.ramsey_number_five_five": {
+    "overline": "Use cases if solved",
+    "hero": {
+      "figure": "43–46",
+      "caption": [
+        "Angeltveit and McKay, Journal of Graph Theory, 2026: R(5,5) ≤ 46. They record that Exoo’s 1989 lower bound R(5,5) ≥ 43 is still the best. R(5,5) is the smallest n such that every graph on n vertices has a clique of size 5 or an independent set of size 5. Determining the number would replace that interval. ",
+        {
+          "link": "arXiv:2409.15709",
+          "href": "https://arxiv.org/pdf/2409.15709"
+        }
+      ],
+      "headline": "A determination would replace the interval 43 to 46 with one integer.",
+      "sentence": "The proof of the upper bound is linear programming plus a computer case check, implemented independently by both authors. No scheduling or network figure is in the paper."
+    },
+    "cards": [
+      {
+        "icon": "list",
+        "figure": "43–46",
+        "title": "One integer",
+        "sentence": "The proved range is 43 ≤ R(5,5) ≤ 46. A solution of the problem on this page would name the integer inside that range.",
+        "sourceLabel": "Angeltveit and McKay, 2026 ↗",
+        "sourceHref": "https://arxiv.org/pdf/2409.15709"
+      }
+    ],
+    "detailsSummary": "Details and sources",
+    "blocks": [
+      {
+        "title": "What a solution would give",
+        "items": [
+          [
+            "The value of R(5,5) would be a single integer in {43, 44, 45, 46}."
+          ],
+          [
+            "The paper does not attach that integer to a named code, network, or scheduling system."
+          ]
+        ]
+      },
+      {
+        "title": "Sources",
+        "wide": true,
+        "sources": true,
+        "items": [
+          [
+            "Angeltveit and McKay, “R(5,5) ≤ 46”, arXiv:2409.15709, Journal of Graph Theory 112 (2026) ",
+            {
+              "link": "source",
+              "href": "https://arxiv.org/pdf/2409.15709"
+            },
+            ". Theorem 1.1: “The Ramsey number R(5,5) is less than or equal to 46.” “The lower bound of 43, which was established by Exoo in 1989, is still the best.”"
+          ]
+        ]
+      }
+    ]
+  },
+  "wpc-omv-conjecture": {
+    "overline": "Use cases if solved",
+    "hero": {
+      "figure": "n^{3−ε}",
+      "caption": [
+        "Henzinger, Krinninger, Nanongkai, and Saranurak: after an n×n Boolean matrix is preprocessed, n vectors arrive one at a time and each product must be output before the next vector. A naive algorithm is O(n^3); Williams reaches O(n^3 / log^2 n). Their conjecture says there is no O(n^{3−ε}) algorithm, for any ε > 0, even with error probability 1/3. ",
+        {
+          "link": "arXiv:1511.06773",
+          "href": "https://arxiv.org/pdf/1511.06773"
+        }
+      ],
+      "headline": "A proof would turn their conditional graph lower bounds into theorems.",
+      "sentence": "A disproof would be an algorithm faster than n^3 by a polynomial factor, which they say would be a breakthrough for combinatorial Boolean matrix multiplication under their reading of that term."
+    },
+    "cards": [
+      {
+        "icon": "clock",
+        "figure": "n^{3−ε}",
+        "title": "Dynamic graphs",
+        "sentence": "Under the conjecture, decremental single-source shortest paths and decremental transitive closure have the tight update bounds they prove. A proof of the conjecture would remove the hypothesis.",
+        "sourceLabel": "Henzinger, Krinninger, Nanongkai, Saranurak ↗",
+        "sourceHref": "https://arxiv.org/pdf/1511.06773"
+      }
+    ],
+    "detailsSummary": "Details and sources",
+    "blocks": [
+      {
+        "title": "What a solution would give",
+        "items": [
+          [
+            "A proof of the conjecture would make their conditional lower bounds for subgraph connectivity, d-failure connectivity, decremental shortest paths, and decremental transitive closure unconditional."
+          ],
+          [
+            "The best algorithm they cite is still Williams’s O(n^3 / log^2 n), which is not truly subcubic. The conjecture is that the log factor cannot be replaced by n^ε."
+          ]
+        ]
+      },
+      {
+        "title": "Sources",
+        "wide": true,
+        "sources": true,
+        "items": [
+          [
+            "Henzinger, Krinninger, Nanongkai, and Saranurak, arXiv:1511.06773 ",
+            {
+              "link": "source",
+              "href": "https://arxiv.org/pdf/1511.06773"
+            },
+            ". Conjecture 1.1: for any constant ε > 0, there is no O(n^{3−ε})-time algorithm for OMv with error probability at most 1/3. They record Williams’s O(n^3 / log^2 n) algorithm, and write that the conjecture implies tight hardness for subgraph connectivity, Pagh’s problem, d-failure connectivity, decremental single-source shortest paths, and decremental transitive closure."
+          ]
+        ]
+      }
+    ]
+  },
+  "JacobianConjecture.jacobian_conjecture_two_variables": {
+    "overline": "Use cases if solved",
+    "hero": {
+      "figure": "n = 2",
+      "caption": [
+        "This page asks the two-variable case: a polynomial map of the plane, over a field of characteristic zero, whose Jacobian determinant is a nonzero constant, should satisfy k[x, y] = k[f, g]. A 2026 verification gives an explicit counterexample in three variables, with constant Jacobian determinant −2 and three points in one fiber, and the same counterexample works in every dimension at least 3. ",
+        {
+          "link": "ulam.ai",
+          "href": "https://www.ulam.ai/research/jacobian.pdf"
+        }
+      ],
+      "headline": "A proof would settle the only dimension the 2026 counterexample leaves open.",
+      "sentence": "Moh records that the two-variable statement is true when both degrees are at most 100, and that the general two-variable statement has been open since 1939."
+    },
+    "cards": [
+      {
+        "icon": "dimension",
+        "figure": "degree 100",
+        "title": "The plane",
+        "sentence": "Degrees at most 100 in two variables are settled. The open statement is every degree. A proof would give a polynomial inverse in the plane; the three-variable counterexample already shows there is none in higher dimension.",
+        "sourceLabel": "Moh ↗",
+        "sourceHref": "https://www.math.purdue.edu/~ttm/jacobian.html"
+      }
+    ],
+    "detailsSummary": "Details and sources",
+    "blocks": [
+      {
+        "title": "What a solution would give",
+        "items": [
+          [
+            "A positive answer would say every two-variable Keller map is a polynomial automorphism."
+          ],
+          [
+            "It would not restore the conjecture in dimension 3 or higher. The map checked in the 2026 note is not injective there."
+          ]
+        ]
+      },
+      {
+        "title": "Sources",
+        "wide": true,
+        "sources": true,
+        "items": [
+          [
+            "“A counterexample to the Jacobian conjecture”, verification note ",
+            {
+              "link": "source",
+              "href": "https://www.ulam.ai/research/jacobian.pdf"
+            },
+            ". Abstract: an explicit polynomial map F: C^3 → C^3 with constant Jacobian determinant −2 and a fiber of three points, “disproving the Jacobian conjecture in dimension three and, by stabilization, in every dimension at least three.” Theorem 3.1 records det Jac F = −2 and three rational points with the same image."
+          ],
+          [
+            "T. T. Moh, “Jacobian conjecture” ",
+            {
+              "link": "source",
+              "href": "https://www.math.purdue.edu/~ttm/jacobian.html"
+            },
+            ". The two-variable statement: if the Jacobian determinant is a nonzero constant, then k[x, y] = k[f, g]. “The above mentioned Jacobian conjecture has been open since 1939.” He writes that the conjecture “is true for polynomials of degrees less than or equal to one hundred.”"
+          ]
+        ]
+      }
+    ]
+  },
+  "InscribedSquare.inscribed_square_problem": {
+    "overline": "Use cases if solved",
+    "hero": {
+      "figure": "Jordan curve",
+      "caption": [
+        "Greene and Lobb, 2024: Toeplitz asked in 1911 whether every Jordan curve in the plane contains the four vertices of a square. Schnirelmann settled the smooth case in 1929. They write that the general continuous case remains open, because a sequence of inscribed squares on smooth approximations can shrink to a point. ",
+        {
+          "link": "arXiv:2404.05179",
+          "href": "https://arxiv.org/pdf/2404.05179"
+        }
+      ],
+      "headline": "A proof would cover continuous curves, not only smooth ones.",
+      "sentence": "Their own theorem is narrower: a rectifiable curve inscribes an interval of rectangles, and a square when the enclosed area is more than half the area of a circle with the same diameter."
+    },
+    "cards": [
+      {
+        "icon": "cluster",
+        "figure": "continuous",
+        "title": "Square peg",
+        "sentence": "Smooth curves are settled. The problem on this page is every Jordan curve. Their area condition covers some rectifiable curves and does not cover every continuous one.",
+        "sourceLabel": "Greene and Lobb, 2024 ↗",
+        "sourceHref": "https://arxiv.org/pdf/2404.05179"
+      }
+    ],
+    "detailsSummary": "Details and sources",
+    "blocks": [
+      {
+        "title": "What a solution would give",
+        "items": [
+          [
+            "A proof would answer Toeplitz’s question for every continuous simple closed curve."
+          ],
+          [
+            "The paper does not name a manufacturing, graphics, or mesh-generation system that would change."
+          ]
+        ]
+      },
+      {
+        "title": "Sources",
+        "wide": true,
+        "sources": true,
+        "items": [
+          [
+            "Greene and Lobb, “Floer homology and square pegs”, arXiv:2404.05179 ",
+            {
+              "link": "source",
+              "href": "https://arxiv.org/pdf/2404.05179"
+            },
+            ". “Does every Jordan curve in the plane inscribe a square?” “It was affirmatively solved for smooth curves by Schnirelmann in 1929 … the general case of continuous curves remains open to this day.” Abstract: a rectifiable Jordan curve “inscribes a square if the area it encloses is more than half that of a circle of equal diameter.”"
+          ]
+        ]
+      }
+    ]
+  },
+  "wpc-weak-cosmic-censorship": {
+    "overline": "Use cases if solved",
+    "hero": {
+      "figure": "generic data",
+      "caption": [
+        "Dafermos: weak cosmic censorship says that for generic asymptotically flat initial data, the solution of an appropriate Einstein-matter system has a complete null infinity. Christodoulou proved that statement for the spherically symmetric self-gravitating scalar field. The page asks for the generic case beyond that model. ",
+        {
+          "link": "arXiv:gr-qc/0403032",
+          "href": "https://arxiv.org/pdf/gr-qc/0403032"
+        }
+      ],
+      "headline": "A proof would extend completeness of null infinity past the spherical scalar model.",
+      "sentence": "A proof is a theorem about generic solutions of the Einstein equations. It would not replace a measured mass, a waveform template, or a detector threshold."
+    },
+    "cards": [
+      {
+        "icon": "atom",
+        "figure": "I⁺ complete",
+        "title": "Collapse",
+        "sentence": "Christodoulou’s theorem is the spherical scalar field. Dafermos shows that, in a spherical class, one trapped surface already makes future null infinity complete. The conjecture on this page drops the symmetry.",
+        "sourceLabel": "Dafermos, 2004 ↗",
+        "sourceHref": "https://arxiv.org/pdf/gr-qc/0403032"
+      }
+    ],
+    "detailsSummary": "Details and sources",
+    "blocks": [
+      {
+        "title": "What a solution would give",
+        "items": [
+          [
+            "A proof would say generic asymptotically flat data produce a complete future null infinity, so singularities that form are not visible from infinity."
+          ],
+          [
+            "Christodoulou’s spherical scalar theorem and Dafermos’s trapped-surface theorem would remain the proved special cases. Neither paper quotes an observational number that a proof would update."
+          ]
+        ]
+      },
+      {
+        "title": "Sources",
+        "wide": true,
+        "sources": true,
+        "items": [
+          [
+            "Dafermos, “Spherically symmetric spacetimes with a trapped surface”, arXiv:gr-qc/0403032 ",
+            {
+              "link": "source",
+              "href": "https://arxiv.org/pdf/gr-qc/0403032"
+            },
+            ". “the weak cosmic censorship conjecture … is the statement that, for generic asymptotically flat initial data, solutions to appropriate Einstein-matter systems possess a complete null infinity.” “Christodoulou proves weak cosmic censorship for the collapse of a spherically symmetric self-gravitating scalar field.” Theorem 1: if the trapped set is nonempty, future null infinity is complete, under his spherical assumptions."
+          ]
+        ]
+      }
+    ]
+  },
+  "PerfectNumbers.odd_perfect_number_conjecture": {
+    "overline": "Use cases if solved",
+    "hero": {
+      "figure": "10^1500",
+      "caption": [
+        "The conjecture on this page says every perfect number is even. Ochem and Rao, Mathematics of Computation, 2012: if an odd perfect number N exists, then N > 10^1500. They also prove it has at least 101 prime factors, counted with multiplicity, and a prime-power component larger than 10^62. Even perfect numbers already have the Euclid–Euler form. ",
+        {
+          "link": "Ochem and Rao",
+          "href": "https://www.lirmm.fr/~ochem/opn/opn.pdf"
+        }
+      ],
+      "headline": "A proof would rule out an odd perfect number, not a larger search bound.",
+      "sentence": "The 10^1500 bound is a theorem about a hypothetical example. A proof of the conjecture removes the example. It does not change the even classification."
+    },
+    "cards": [
+      {
+        "icon": "digits",
+        "figure": "10^1500",
+        "title": "Odd case",
+        "sentence": "Any odd perfect number exceeds 10^1500. The conjecture says there is no such number. The even ones remain the numbers 2^{k−1}(2^k − 1) with 2^k − 1 prime.",
+        "sourceLabel": "Ochem and Rao, 2012 ↗",
+        "sourceHref": "https://www.lirmm.fr/~ochem/opn/opn.pdf"
+      }
+    ],
+    "detailsSummary": "Details and sources",
+    "blocks": [
+      {
+        "title": "What a solution would give",
+        "items": [
+          [
+            "A proof would show there is no odd N with σ(N) = 2N."
+          ],
+          [
+            "The published size bound used here is 10^1500. Later computations mentioned on the authors’ project page are not used as a published theorem."
+          ]
+        ]
+      },
+      {
+        "title": "Sources",
+        "wide": true,
+        "sources": true,
+        "items": [
+          [
+            "Ochem and Rao, “Odd perfect numbers are greater than 10^1500”, Mathematics of Computation 81 (2012), author copy ",
+            {
+              "link": "source",
+              "href": "https://www.lirmm.fr/~ochem/opn/opn.pdf"
+            },
+            ". Theorem 1: “An odd perfect number is greater than 10^{1500}.” Abstract: at least 101 prime factors counting multiplicity, and largest component greater than 10^{62}. Introduction: an even perfect number has the form 2^{k−1}(2^k − 1) with 2^k − 1 a Mersenne prime, and whether an odd perfect number exists is open."
+          ]
+        ]
+      }
+    ]
+  },
+  "ArtinPrimitiveRootsConjecture.artin_primitive_roots.parts.i": {
+    "overline": "Use cases if solved",
+    "hero": {
+      "figure": "density > 0",
+      "caption": [
+        "This page asks for a positive density: if the integer a is not −1 and not a square, the primes for which a is a primitive root should have positive asymptotic density, and in particular be infinite. Moree records Artin’s quantitative guess, a positive rational multiple of the Artin constant, and Hooley’s 1967 theorem that the density holds if a Riemann hypothesis is true for the fields Q(ζ_k, a^{1/k}). ",
+        {
+          "link": "arXiv:math/0412262",
+          "href": "https://arxiv.org/pdf/math/0412262"
+        }
+      ],
+      "headline": "A proof would give the density with no Riemann hypothesis.",
+      "sentence": "Heath-Brown already gives infinitude for all but at most two prime bases. That theorem does not give the density the page asks for."
+    },
+    "cards": [
+      {
+        "icon": "fields",
+        "figure": "density > 0",
+        "title": "Primitive roots",
+        "sentence": "Hooley proved the density under his Riemann hypothesis. Heath-Brown proved that P(q) is finite for at most two primes q. The open statement is a positive density for every allowed base.",
+        "sourceLabel": "Moree ↗",
+        "sourceHref": "https://arxiv.org/pdf/math/0412262"
+      }
+    ],
+    "detailsSummary": "Details and sources",
+    "blocks": [
+      {
+        "title": "What a solution would give",
+        "items": [
+          [
+            "A proof of the statement on this page would give a positive density of primes for every integer that is not −1 and not a square."
+          ],
+          [
+            "Infinitude for prime bases is almost known: at most two exceptions. The density, and the case of composite bases, stay conditional on Hooley’s hypothesis."
+          ]
+        ]
+      },
+      {
+        "title": "Sources",
+        "wide": true,
+        "sources": true,
+        "items": [
+          [
+            "Moree, “Artin’s primitive root conjecture — a survey”, arXiv:math/0412262 ",
+            {
+              "link": "source",
+              "href": "https://arxiv.org/pdf/math/0412262"
+            },
+            ". Conjecture 1, qualitative form: P(g) is infinite if g is not a square in Q, for g not in {−1, 0, 1}. The quantitative form gives a density equal to a positive rational multiple of the Artin constant. Hooley (1967): the asymptotic holds if the Riemann hypothesis is true for Q(ζ_k, g^{1/k}), k squarefree. Heath-Brown: at most two primes q for which P(q) is finite."
+          ]
+        ]
+      }
+    ]
+  },
+  "Mandelbrot.MLC": {
+    "overline": "Use cases if solved",
+    "hero": {
+      "figure": "locally connected",
+      "caption": [
+        "Benini: the MLC conjecture says the Mandelbrot set is locally connected. She calls it the central conjecture in one-dimensional complex dynamics, and writes that it implies density of hyperbolicity in the quadratic family z^2 + c. Yoccoz proved local connectivity at parameters that are at most finitely renormalizable. ",
+        {
+          "link": "arXiv:1709.09869",
+          "href": "https://arxiv.org/pdf/1709.09869"
+        }
+      ],
+      "headline": "A proof would make hyperbolic quadratics dense.",
+      "sentence": "That density is a theorem inside the family z^2 + c. The survey does not claim a change to a numerical algorithm’s running time."
+    },
+    "cards": [
+      {
+        "icon": "curve",
+        "figure": "hyperbolic",
+        "title": "Quadratics",
+        "sentence": "Douady and Hubbard showed that local connectivity of the Mandelbrot set implies every interior component is hyperbolic, so hyperbolic parameters are dense. That implication is still conditional.",
+        "sourceLabel": "Benini, 2018 ↗",
+        "sourceHref": "https://arxiv.org/pdf/1709.09869"
+      }
+    ],
+    "detailsSummary": "Details and sources",
+    "blocks": [
+      {
+        "title": "What a solution would give",
+        "items": [
+          [
+            "A proof of MLC would prove density of hyperbolicity for z^2 + c."
+          ],
+          [
+            "Local connectivity is already known at the parameters Yoccoz treated. The open statement is the whole set."
+          ]
+        ]
+      },
+      {
+        "title": "Sources",
+        "wide": true,
+        "sources": true,
+        "items": [
+          [
+            "Benini, “A survey on MLC, rigidity and related topics”, arXiv:1709.09869 ",
+            {
+              "link": "source",
+              "href": "https://arxiv.org/pdf/1709.09869"
+            },
+            ". Abstract: “The MLC Conjecture states that the Mandelbrot set is locally connected … it implies density of hyperbolicity in the quadratic family {z^2 + c}.” She attributes the implication to Douady–Hubbard and records Yoccoz’s theorem for at most finitely renormalizable parameters."
+          ]
+        ]
+      }
+    ]
+  },
+  "InverseGalois.inverse_galois_problem": {
+    "overline": "Use cases if solved",
+    "hero": {
+      "figure": "every group",
+      "caption": [
+        "Wittenberg: the inverse Galois problem asks whether every finite group appears as a quotient of Gal(Q̄/Q). Solvable groups do, by Shafarevich. Symmetric and alternating groups do, by Hilbert. His 28 July 2022 notes still call PSL_2(F_27) open. Dieulefait, Florit, and Vila realized that group over Q in 2022. Zywina’s list, updated August 2025, still includes the Suzuki group Sz(8) among simple groups of order at most 10^8 not known to occur. ",
+        {
+          "link": "Wittenberg",
+          "href": "https://www.ias.edu/sites/default/files/parkcity_wittenberg_0.pdf"
+        }
+      ],
+      "headline": "A proof would realize every finite group over the rationals.",
+      "sentence": "A proof would realize every finite group. PSL_2(F_27) is no longer an open example. Sz(8) is one group Zywina’s August 2025 list still does not record as realized."
+    },
+    "cards": [
+      {
+        "icon": "rank",
+        "figure": "Sz(8)",
+        "title": "One missing group",
+        "sentence": "PSL_2(F_27) was realized over Q in 2022. Zywina’s August 2025 list still includes Sz(8), order 29120. The page asks for every finite group, not that one group alone.",
+        "sourceLabel": "Zywina, 2025 ↗",
+        "sourceHref": "https://davidzywina.github.io/papers/smallGalois.pdf"
+      }
+    ],
+    "detailsSummary": "Details and sources",
+    "blocks": [
+      {
+        "title": "What a solution would give",
+        "items": [
+          [
+            "Every finite group would occur as Gal(K/Q) for some Galois extension K."
+          ],
+          [
+            "Solvable, symmetric, and alternating groups are already realized. The notes do not claim an algorithm that writes down a polynomial for an arbitrary group."
+          ]
+        ]
+      },
+      {
+        "title": "Sources",
+        "wide": true,
+        "sources": true,
+        "items": [
+          [
+            "Olivier Wittenberg, “Around the inverse Galois problem”, Park City notes, 28 July 2022 ",
+            {
+              "link": "source",
+              "href": "https://www.ias.edu/sites/default/files/parkcity_wittenberg_0.pdf"
+            },
+            ". “do all finite groups appear as quotients of Gal(Q̄/Q)? This is the so-called inverse Galois problem.” Solvable groups: Shafarevich. Symmetric and alternating groups: Hilbert. The notes say the problem “remains open over Q even for such a small group as PSL_2(F_27).” That example was settled later: Dieulefait, Florit, and Vila, Mathematics 10 (2022), 2048, ",
+            {
+              "link": "source",
+              "href": "https://www.mdpi.com/2227-7390/10/12/2048"
+            },
+            ", Theorem 5, realize PSL_2(F_{3^3}). Zywina, “Inverse Galois problem for small simple groups”, last updated August 2025, ",
+            {
+              "link": "source",
+              "href": "https://davidzywina.github.io/papers/smallGalois.pdf"
+            },
+            ", lists Sz(8), order 29120, among the simple groups of order at most 10^8 not known to occur. Later preprints that claim further Suzuki groups are not used as theorems here."
+          ]
+        ]
+      }
+    ]
+  },
+  "wpc-berman-hartmanis-conjecture": {
+    "overline": "Use cases if solved",
+    "hero": {
+      "figure": "P ≠ NP",
+      "caption": [
+        "Agrawal: the Berman–Hartmanis conjecture says every NP-complete set is polynomial-time isomorphic to every other. If that were true, P could not equal NP, because P contains both finite and infinite sets and no bijection matches those. Mahaney answered the weaker question they asked: a sparse NP-complete set already forces P = NP. ",
+        {
+          "link": "Agrawal, 2009",
+          "href": "https://cse.iitk.ac.in/users/manindra/survey/Isomorphism-Conjecture.pdf"
+        }
+      ],
+      "headline": "A proof would separate P from NP.",
+      "sentence": "The NP-complete sets known in 1977 are paddable, and therefore already isomorphic to each other. The open claim is that every NP-complete set, including ones not yet written down, is in that class."
+    },
+    "cards": [
+      {
+        "icon": "proof",
+        "figure": "P ≠ NP",
+        "title": "One class",
+        "sentence": "The conjecture implies P ≠ NP. Mahaney’s theorem already excludes sparse NP-complete sets unless P = NP, so a proof would be the stronger statement that all NP-complete sets are p-isomorphic.",
+        "sourceLabel": "Agrawal, 2009 ↗",
+        "sourceHref": "https://cse.iitk.ac.in/users/manindra/survey/Isomorphism-Conjecture.pdf"
+      }
+    ],
+    "detailsSummary": "Details and sources",
+    "blocks": [
+      {
+        "title": "What a solution would give",
+        "items": [
+          [
+            "Every NP-complete language would lie in one polynomial-time isomorphism class, and P ≠ NP would follow."
+          ],
+          [
+            "It would not set a modulus or a signature size. The sparse-set question is already settled by Mahaney."
+          ]
+        ]
+      },
+      {
+        "title": "Sources",
+        "wide": true,
+        "sources": true,
+        "items": [
+          [
+            "Manindra Agrawal, “The isomorphism conjecture for NP”, 19 December 2009 ",
+            {
+              "link": "source",
+              "href": "https://cse.iitk.ac.in/users/manindra/survey/Isomorphism-Conjecture.pdf"
+            },
+            ". The conjecture: all NP-complete sets are p-isomorphic. Proposition 3.5: it implies P ≠ NP, because a finite set and an infinite set are not isomorphic. Theorem 3.7, Mahaney: if P ≠ NP then no sparse set is NP-complete. The known complete sets are paddable and hence already p-isomorphic."
+          ]
+        ]
+      }
+    ]
+  },
+  "wpc-evasiveness-conjecture": {
+    "overline": "Use cases if solved",
+    "hero": {
+      "figure": "all edges",
+      "caption": [
+        "Miller, recording Karp’s conjecture: every nontrivial monotone graph property is evasive. A deterministic algorithm that asks, one pair at a time, whether an edge is present must in the worst case ask about every pair. Kahn, Saks, and Sturtevant proved this when the number of vertices is a prime power. Rivest and Vuillemin had proved an Ω(n²) lower bound for every n. ",
+        {
+          "link": "arXiv:1306.0110",
+          "href": "https://arxiv.org/pdf/1306.0110"
+        }
+      ],
+      "headline": "A proof would force every such test to read the whole graph.",
+      "sentence": "The prime-power case is settled. The open statement is every number of vertices. The survey does not name a database or a network that would change."
+    },
+    "cards": [
+      {
+        "icon": "clock",
+        "figure": "n(n−1)/2",
+        "title": "Decision tree",
+        "sentence": "For a prime-power number of vertices the conjecture is a theorem. A proof for every n would replace the Rivest–Vuillemin Ω(n²) bound with a requirement that every edge is queried.",
+        "sourceLabel": "Miller ↗",
+        "sourceHref": "https://arxiv.org/pdf/1306.0110"
+      }
+    ],
+    "detailsSummary": "Details and sources",
+    "blocks": [
+      {
+        "title": "What a solution would give",
+        "items": [
+          [
+            "Every nontrivial monotone property of an n-vertex graph would require n(n−1)/2 adjacency queries in the worst case."
+          ],
+          [
+            "That is a decision-tree lower bound. It does not, by itself, change the running time of an algorithm that is allowed to read the whole adjacency matrix at once."
+          ]
+        ]
+      },
+      {
+        "title": "Sources",
+        "wide": true,
+        "sources": true,
+        "items": [
+          [
+            "Carl A. Miller, “Evasiveness of graph properties and topological fixed-point theorems”, arXiv:1306.0110 ",
+            {
+              "link": "source",
+              "href": "https://arxiv.org/pdf/1306.0110"
+            },
+            ". “Karp conjectured in the early 1970s that all monotone graph properties are evasive.” “This conjecture is unproven, and no counterexamples are known.” Kahn, Saks, and Sturtevant proved it when the number of vertices is a prime power. Rivest and Vuillemin proved the Ω(v²) bound for every nontrivial monotone property."
+          ]
+        ]
+      }
+    ]
+  },
+  "LittlewoodConjecture.littlewood_conjecture": {
+    "overline": "Use cases if solved",
+    "hero": {
+      "figure": "dimension 0",
+      "caption": [
+        "The conjecture says that for every real pair (α, β), the lim inf of n times the distances of nα and nβ to the nearest integers is 0. Einsiedler, Katok, and Lindenstrauss prove that the set of exceptions has Hausdorff dimension 0. For almost every pair the statement is already true, because almost every single number is not badly approximable. ",
+        {
+          "link": "Annals, 2006",
+          "href": "https://annals.math.princeton.edu/wp-content/uploads/annals-v164-n2-p04.pdf"
+        }
+      ],
+      "headline": "A proof would remove a dimension-zero set of exceptions.",
+      "sentence": "Cassels and Swinnerton-Dyer settled pairs taken from the same cubic field. The paper does not name an engineering approximation that would change."
+    },
+    "cards": [
+      {
+        "icon": "zeros",
+        "figure": "dimension 0",
+        "title": "Exceptions",
+        "sentence": "Almost every pair already satisfies the lim inf. The remaining set has Hausdorff dimension 0 and is still not known to be empty.",
+        "sourceLabel": "Einsiedler, Katok, Lindenstrauss ↗",
+        "sourceHref": "https://annals.math.princeton.edu/wp-content/uploads/annals-v164-n2-p04.pdf"
+      }
+    ],
+    "detailsSummary": "Details and sources",
+    "blocks": [
+      {
+        "title": "What a solution would give",
+        "items": [
+          [
+            "The lim inf would be 0 for every real pair, not only for almost every pair and for cubic fields."
+          ],
+          [
+            "The dimension-zero theorem would remain. The paper gives no numerical application that a proof would update."
+          ]
+        ]
+      },
+      {
+        "title": "Sources",
+        "wide": true,
+        "sources": true,
+        "items": [
+          [
+            "Einsiedler, Katok, and Lindenstrauss, Annals of Mathematics 164 (2006) ",
+            {
+              "link": "source",
+              "href": "https://annals.math.princeton.edu/wp-content/uploads/annals-v164-n2-p04.pdf"
+            },
+            ". Conjecture 1.2: for every real u, v, lim inf n ‖nu‖ ‖nv‖ = 0. Theorem 1.5: the set where the lim inf is positive has Hausdorff dimension 0. Almost every pair satisfies the equation because almost every single u is not badly approximable. Cassels and Swinnerton-Dyer: pairs from one cubic field."
+          ]
+        ]
+      }
+    ]
+  },
+  "ReconstructionConjecture.reconstruction_conjecture": {
+    "overline": "Use cases if solved",
+    "hero": {
+      "figure": "13 vertices",
+      "caption": [
+        "The Kelly–Ulam conjecture says every finite simple graph on at least three vertices is determined by the multiset of its vertex-deleted subgraphs. McKay, 2022: Theorem 3.1, for graphs on at least 4 vertices, proves the conjecture and the stronger reduced-deck form for every graph on at most 13 vertices, after testing more than 6×10^13 graphs. ",
+        {
+          "link": "arXiv:2102.01942",
+          "href": "https://arxiv.org/pdf/2102.01942"
+        }
+      ],
+      "headline": "A proof would remove the 13-vertex ceiling.",
+      "sentence": "The search also covers some infinite families of larger graphs, such as triangle-free graphs through 16 vertices. It does not name a chemical database."
+    },
+    "cards": [
+      {
+        "icon": "list",
+        "figure": "≤ 13",
+        "title": "The deck",
+        "sentence": "Theorem 3.1(a) reconstructs every graph on 4 to 13 vertices from its reduced deck. The conjecture starts at 3 vertices. A proof would cover every larger graph.",
+        "sourceLabel": "McKay, 2022 ↗",
+        "sourceHref": "https://arxiv.org/pdf/2102.01942"
+      }
+    ],
+    "detailsSummary": "Details and sources",
+    "blocks": [
+      {
+        "title": "What a solution would give",
+        "items": [
+          [
+            "Any two graphs on at least three vertices with the same deck would be isomorphic."
+          ],
+          [
+            "The 13-vertex verification, and the larger special classes in the same theorem, would remain the proved range until a general argument replaces them."
+          ]
+        ]
+      },
+      {
+        "title": "Sources",
+        "wide": true,
+        "sources": true,
+        "items": [
+          [
+            "Brendan D. McKay, “Reconstruction of small graphs and digraphs”, arXiv:2102.01942 ",
+            {
+              "link": "source",
+              "href": "https://arxiv.org/pdf/2102.01942"
+            },
+            ". The Kelly–Ulam conjecture: a graph on at least 3 vertices is determined by its deck. Theorem 3.1 opens with “for at least 4 vertices,” and part (a) is graphs with at most 13 vertices, reconstructible from the reduced deck. The search tested more than 6×10^13 graphs."
+          ]
+        ]
+      }
+    ]
+  },
+  "BealConjecture.beal_conjecture": {
+    "overline": "Use cases if solved",
+    "hero": {
+      "figure": "$1 million",
+      "caption": [
+        "Beal’s statement: if A^x + B^y = C^z with positive integers and exponents greater than 2, then A, B, and C share a prime factor. The equal-exponent case is Fermat’s Last Theorem, already proved. Beal Bank records the conjecture as unsolved, with a $1,000,000 prize held by the American Mathematical Society for a published proof or counterexample. ",
+        {
+          "link": "Beal Bank",
+          "href": "https://www.bealbank.com/who-we-are/our-founder/the-beal-conjecture/"
+        }
+      ],
+      "headline": "A published proof or counterexample would meet the prize conditions.",
+      "sentence": "The prize is the sourced stake. A proof would not change a cryptographic modulus, and it would not reprove the equal-exponent case."
+    },
+    "cards": [
+      {
+        "icon": "digits",
+        "figure": "$1 million",
+        "title": "Common factor",
+        "sentence": "The open equations are those whose exponents are not all equal. A published resolution is what the prize text requires; the bank lists the status as unsolved.",
+        "sourceLabel": "Beal Bank ↗",
+        "sourceHref": "https://www.bealbank.com/who-we-are/our-founder/the-beal-conjecture/"
+      }
+    ],
+    "detailsSummary": "Details and sources",
+    "blocks": [
+      {
+        "title": "What a solution would give",
+        "items": [
+          [
+            "Either every such sum with exponents above 2 has a common prime factor in the bases, or an explicit counterexample exists."
+          ],
+          [
+            "The $1,000,000 figure is the prize, paid after journal publication and review. It is not an industrial saving."
+          ]
+        ]
+      },
+      {
+        "title": "Sources",
+        "wide": true,
+        "sources": true,
+        "items": [
+          [
+            "Beal Bank, “The Beal conjecture” ",
+            {
+              "link": "source",
+              "href": "https://www.bealbank.com/who-we-are/our-founder/the-beal-conjecture/"
+            },
+            ". If A^x + B^y = C^z with positive integers and exponents greater than 2, then A, B, and C share a common prime factor. Status: unsolved. Prize: $1,000,000, held by the American Mathematical Society, for a proof or counterexample published in a refereed journal."
+          ]
+        ]
+      }
+    ]
+  },
+  "EllipticCurveRank.RatEllipticCurve.unbounded_rank_conjecture": {
+    "overline": "Use cases if solved",
+    "hero": {
+      "figure": "rank ≥ n",
+      "caption": [
+        "The statement on this page is that for every positive integer n there is an elliptic curve over Q of rank at least n. Park, Poonen, Voight, and Wood quote Silverman calling unbounded rank a folklore conjecture. Their own model points the other way: with probability 1, only finitely many curves have rank greater than 21. ",
+        {
+          "link": "arXiv:1602.01431",
+          "href": "https://arxiv.org/pdf/1602.01431"
+        }
+      ],
+      "headline": "A proof would say no rank bound exists.",
+      "sentence": "The model is a heuristic, not a theorem. A proof of the page would contradict that heuristic. It would not produce a curve of a requested rank."
+    },
+    "cards": [
+      {
+        "icon": "curve",
+        "figure": "> 21",
+        "title": "How large",
+        "sentence": "The folklore conjecture is unbounded rank. The same paper’s random-matrix model says all but finitely many ranks are at most 21. Only one of those can be true.",
+        "sourceLabel": "Park, Poonen, Voight, Wood ↗",
+        "sourceHref": "https://arxiv.org/pdf/1602.01431"
+      }
+    ],
+    "detailsSummary": "Details and sources",
+    "blocks": [
+      {
+        "title": "What a solution would give",
+        "items": [
+          [
+            "A proof of the formal statement would give, for every n, at least one elliptic curve over Q of rank at least n."
+          ],
+          [
+            "The authors present the bound 21 as a prediction of a model, not as a theorem. Known curves already exceed 21, which the model allows for finitely many exceptions."
+          ]
+        ]
+      },
+      {
+        "title": "Sources",
+        "wide": true,
+        "sources": true,
+        "items": [
+          [
+            "Park, Poonen, Voight, and Wood, “A heuristic for boundedness of ranks of elliptic curves”, arXiv:1602.01431 ",
+            {
+              "link": "source",
+              "href": "https://arxiv.org/pdf/1602.01431"
+            },
+            ". Silverman called unbounded rank a folklore conjecture. The model’s Theorem 1.1.1: with probability 1, all but finitely many curves satisfy rank at most 21. The abstract: the heuristic “suggests that ranks of elliptic curves E over Q are bounded.”"
+          ]
+        ]
+      }
+    ]
+  },
+  "Irrational.irrational_e_plus_pi": {
+    "overline": "Use cases if solved",
+    "hero": {
+      "figure": "e + π",
+      "caption": [
+        "The page asks whether e + π is irrational. A 2026 note records that this is still open, although e and π are each transcendental. The note studies certificate obstructions and does not claim a proof. ",
+        {
+          "link": "arXiv:2606.17303",
+          "href": "https://arxiv.org/pdf/2606.17303"
+        }
+      ],
+      "headline": "A proof would show that e + π is not a ratio of integers.",
+      "sentence": "Transcendence of e and of π separately does not decide their sum. No numerical constant in a formula changes if the sum is irrational."
+    },
+    "cards": [
+      {
+        "icon": "curve",
+        "figure": "e + π",
+        "title": "One sum",
+        "sentence": "The question is irrationality of the sum, which is weaker than algebraic independence of e and π. The 2026 note states that the irrationality question remains open.",
+        "sourceLabel": "arXiv:2606.17303 ↗",
+        "sourceHref": "https://arxiv.org/pdf/2606.17303"
+      }
+    ],
+    "detailsSummary": "Details and sources",
+    "blocks": [
+      {
+        "title": "What a solution would give",
+        "items": [
+          [
+            "e + π would be irrational."
+          ],
+          [
+            "That would not prove e and π are algebraically independent, and the note names no engineered quantity that uses an unknown rational value for the sum."
+          ]
+        ]
+      },
+      {
+        "title": "Sources",
+        "wide": true,
+        "sources": true,
+        "items": [
+          [
+            "“Tail criteria, no-go audits, and Apéry-type certificate obstructions for the irrationality of e + π”, arXiv:2606.17303 ",
+            {
+              "link": "source",
+              "href": "https://arxiv.org/pdf/2606.17303"
+            },
+            ". Abstract: “The irrationality of e + π remains open, despite the separate transcendence of e and π.” The paper audits certificate methods and does not claim to settle the question."
+          ]
+        ]
+      }
+    ]
+  },
+  "square-lattice-saw-connective-constant": {
+    "overline": "Use cases if solved",
+    "hero": {
+      "figure": "no formula",
+      "caption": [
+        "The square-lattice connective constant μ is the growth rate of the number of n-step self-avoiding walks. Duminil-Copin and Smirnov proved the honeycomb value √(2 + √2). No such formula is known for the square lattice. Jensen proved μ > 2.625622. Couronné proved μ ≤ 2.662342426. ",
+        {
+          "link": "Couronné",
+          "href": "https://arxiv.org/pdf/2211.16146"
+        }
+      ],
+      "headline": "An exact value would replace that interval.",
+      "sentence": "The constant is the growth rate in the lattice model of a linear polymer. An exact value would not, by itself, change a manufacturing process."
+    },
+    "cards": [
+      {
+        "icon": "energy",
+        "figure": "≤ 2.662",
+        "title": "Square lattice",
+        "sentence": "The proved range is 2.625622 < μ ≤ 2.662342426. The honeycomb lattice already has a closed form. The square lattice is the open case on this page.",
+        "sourceLabel": "Jensen; Couronné ↗",
+        "sourceHref": "https://arxiv.org/pdf/2211.16146"
+      }
+    ],
+    "detailsSummary": "Details and sources",
+    "blocks": [
+      {
+        "title": "What a solution would give",
+        "items": [
+          [
+            "The limit lim c_n^{1/n} would be a specific number, or a proved closed form."
+          ],
+          [
+            "A November 2026 unrefereed note claims a tighter upper bound. It is not the ceiling used here. The published ceiling is Couronné’s."
+          ]
+        ]
+      },
+      {
+        "title": "Sources",
+        "wide": true,
+        "sources": true,
+        "items": [
+          [
+            "Olivier Couronné, “New upper bound for the connective constant for square-lattice self-avoiding walks”, arXiv:2211.16146 ",
+            {
+              "link": "source",
+              "href": "https://arxiv.org/pdf/2211.16146"
+            },
+            ". Theorem: μ₂ ≤ 2.662342426, from an automaton that forbids loops of length up to 26."
+          ],
+          [
+            "Iwan Jensen, “Improved lower bounds on the connective constants for two-dimensional self-avoiding walks”, arXiv:cond-mat/0409381 ",
+            {
+              "link": "source",
+              "href": "https://arxiv.org/pdf/cond-mat/0409381"
+            },
+            ". “For the square lattice we obtain the lower bound 2.625622 < μ_sq.”"
+          ],
+          [
+            "Duminil-Copin and Smirnov, “The connective constant of the honeycomb lattice equals √(2+√2)”, arXiv:1007.0575 ",
+            {
+              "link": "source",
+              "href": "https://arxiv.org/pdf/1007.0575"
+            },
+            ". The honeycomb constant is proved equal to √(2+√2). The square lattice is not given a closed form."
+          ],
+          [
+            "Tejasvi Singh Tomar, “An upper bound for the connective constant of the square lattice”, November 2026 preprint. ",
+            {
+              "link": "source",
+              "href": "https://hexagonmath.org/2611.00474v2"
+            },
+            ". Abstract: μ ≤ 2.6586513, improving Couronné’s 2.662342426. Unrefereed; not used as the proved ceiling on the card."
+          ]
+        ]
+      }
+    ]
+  },
+  "lieb-oxford-inequality-optimal-constant": {
+    "overline": "Use cases if solved",
+    "hero": {
+      "figure": "1.58",
+      "caption": [
+        "The Lieb–Oxford constant C_LO is the smallest number such that the indirect Coulomb energy is at least −C_LO times the integral of ρ to the 4/3, for every density. Lewin, Lieb, and Seiringer prove C_LO ≤ 1.58, and record a lower bound above 1.44. A December 2026 preprint claims the constant lies strictly below the ion-sphere value, about 1.4508. That claim is not a refereed theorem. ",
+        {
+          "link": "arXiv:2203.12473",
+          "href": "https://arxiv.org/pdf/2203.12473"
+        }
+      ],
+      "headline": "An exact value would replace the proved upper bound 1.58.",
+      "sentence": "The inequality is a constraint used in designing density-functional approximations. Knowing the optimal constant would tighten that constraint. It would not by itself rewrite a functional already in use."
+    },
+    "cards": [
+      {
+        "icon": "atom",
+        "figure": "≤ 1.58",
+        "title": "The constant",
+        "sentence": "The refereed ceiling is 1.58, against a lower bound above 1.44. The 2026 preprint, if it holds, would shrink the gap; until then the proved ceiling stays 1.58.",
+        "sourceLabel": "Lewin, Lieb, Seiringer ↗",
+        "sourceHref": "https://arxiv.org/pdf/2203.12473"
+      }
+    ],
+    "detailsSummary": "Details and sources",
+    "blocks": [
+      {
+        "title": "What a solution would give",
+        "items": [
+          [
+            "The smallest admissible constant would be a single number, at least the crystal lower bound and at most the proved upper bound."
+          ],
+          [
+            "Pálsson’s December 2026 preprint announces C_LO < 1.4508. It is cited as an announcement, not as the bound a proof has to beat in the refereed literature."
+          ]
+        ]
+      },
+      {
+        "title": "Sources",
+        "wide": true,
+        "sources": true,
+        "items": [
+          [
+            "Lewin, Lieb, and Seiringer, arXiv:2203.12473 ",
+            {
+              "link": "source",
+              "href": "https://arxiv.org/pdf/2203.12473"
+            },
+            ". Abstract: a new estimate of the best constant, “numerical evaluation provides the value 1.58,” improving 1.64, and “the best constant has recently been shown to be larger than 1.44.”"
+          ],
+          [
+            "Gunnar K. Pálsson, “The Lieb–Oxford constant lies below the ion-sphere value”, arXiv:2612.12980, 8 December 2026 ",
+            {
+              "link": "source",
+              "href": "https://arxiv.org/pdf/2612.12980"
+            },
+            ". Preprint: C_LO is at least 1.4442 from the Wigner crystal, and the author claims C_LO is strictly less than the ion-sphere value C_0 ≃ 1.4508. This is not the refereed bound."
+          ]
+        ]
+      }
+    ]
+  },
+  "wpc-heesch-problem": {
+    "overline": "Use cases if solved",
+    "hero": {
+      "figure": "Heesch 6",
+      "caption": [
+        "Bašić: the Heesch number of a plane shape that does not tile the plane is the largest number of surrounding layers it admits. The open question is whether those finite values have an upper bound. He gives a shape of Heesch number 6. In the hyperbolic plane the number is unbounded, so the Euclidean question is the open one. ",
+        {
+          "link": "PMC7812982",
+          "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7812982/"
+        }
+      ],
+      "headline": "A proof of a bound would cap the number of layers.",
+      "sentence": "The record 6 shows that 1 through 6 occur for some shape, once the earlier records are counted. It does not show that 7 is impossible."
+    },
+    "cards": [
+      {
+        "icon": "cluster",
+        "figure": "6 layers",
+        "title": "Euclidean plane",
+        "sentence": "A shape of Heesch number 6 does not tile the plane and can be surrounded six times. Whether every finite Heesch number is at most some absolute bound is open.",
+        "sourceLabel": "Bašić, 2021 ↗",
+        "sourceHref": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7812982/"
+      }
+    ],
+    "detailsSummary": "Details and sources",
+    "blocks": [
+      {
+        "title": "What a solution would give",
+        "items": [
+          [
+            "Either some absolute integer bounds every finite Heesch number in the Euclidean plane, or arbitrarily large finite values exist."
+          ],
+          [
+            "The hyperbolic plane is already unbounded. That result does not answer the Euclidean question."
+          ]
+        ]
+      },
+      {
+        "title": "Sources",
+        "wide": true,
+        "sources": true,
+        "items": [
+          [
+            "Bojan Bašić, “A figure with Heesch number 6”, The Mathematical Intelligencer, 2021 ",
+            {
+              "link": "source",
+              "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7812982/"
+            },
+            ". Heesch’s problem asks whether the finite Heesch numbers of plane figures have an upper bound. The note exhibits a figure of Heesch number 6. “In the hyperbolic plane, the Heesch number is unbounded.” The Euclidean problem “is still open.”"
+          ]
+        ]
+      }
+    ]
+  },
+  "VizingConjecture.vizing_conjecture": {
+    "overline": "Use cases if solved",
+    "hero": {
+      "figure": "γ(G)γ(H)",
+      "caption": [
+        "Brešar, Dorbec, Goddard, Hartnell, Henning, and Klavžar: Vizing’s 1968 conjecture says the domination number of a Cartesian product is at least the product of the domination numbers. They survey approaches and prove the inequality for some classes, including products of a claw-free graph with an arbitrary graph. The general pair of graphs is open. ",
+        {
+          "link": "Vizing survey",
+          "href": "https://users.fmf.uni-lj.si/klavzar/preprints/VizingJGT.pdf"
+        }
+      ],
+      "headline": "A proof would give the product lower bound for every pair of graphs.",
+      "sentence": "The survey treats this as a theorem of graph theory. It does not attach the inequality to a named facility-location system."
+    },
+    "cards": [
+      {
+        "icon": "rank",
+        "figure": "γ(G)γ(H)",
+        "title": "Domination",
+        "sentence": "The conjectured bound is γ(G □ H) ≥ γ(G)γ(H) for every finite pair. Special classes are proved in the survey. The general case is the open statement.",
+        "sourceLabel": "Brešar et al. ↗",
+        "sourceHref": "https://users.fmf.uni-lj.si/klavzar/preprints/VizingJGT.pdf"
+      }
+    ],
+    "detailsSummary": "Details and sources",
+    "blocks": [
+      {
+        "title": "What a solution would give",
+        "items": [
+          [
+            "The domination number of every Cartesian product would be at least the product of the two domination numbers."
+          ],
+          [
+            "The paper does not claim that a proof would change a deployed network or a scheduling code."
+          ]
+        ]
+      },
+      {
+        "title": "Sources",
+        "wide": true,
+        "sources": true,
+        "items": [
+          [
+            "Brešar, Dorbec, Goddard, Hartnell, Henning, and Klavžar, “Vizing’s conjecture: a survey and recent results” ",
+            {
+              "link": "source",
+              "href": "https://users.fmf.uni-lj.si/klavzar/preprints/VizingJGT.pdf"
+            },
+            ". Conjecture 1.1: for every pair of finite graphs, γ(G □ H) ≥ γ(G)γ(H). They obtain new properties of a minimal counterexample and prove a lower bound when one factor is claw-free."
+          ]
+        ]
+      }
+    ]
+  },
+  "Rule30.centerColumn_frequency_half": {
+    "overline": "Use cases if solved",
+    "hero": {
+      "figure": "1/2",
+      "caption": [
+        "This page asks whether black and white occur equally often in the center column of cellular automaton rule 30: the density of black cells is 1/2. Wolfram offers $30,000 in prizes for three questions about rule 30. Equal frequency is one of the three. A proof of this page would answer that one question. ",
+        {
+          "link": "Wolfram, 2019",
+          "href": "https://writings.stephenwolfram.com/2019/10/announcing-the-rule-30-prizes/"
+        }
+      ],
+      "headline": "A proof would fix the center-column density at 1/2.",
+      "sentence": "The $30,000 covers three questions, not this one alone. The post does not identify a physical device whose output is the center column."
+    },
+    "cards": [
+      {
+        "icon": "digits",
+        "figure": "1/2",
+        "title": "Center column",
+        "sentence": "The formal claim is that the proportion of black cells in the center column tends to 1/2. That is one of the three prize questions.",
+        "sourceLabel": "Wolfram, 2019 ↗",
+        "sourceHref": "https://writings.stephenwolfram.com/2019/10/announcing-the-rule-30-prizes/"
+      }
+    ],
+    "detailsSummary": "Details and sources",
+    "blocks": [
+      {
+        "title": "What a solution would give",
+        "items": [
+          [
+            "The natural density of black cells in the center column would be 1/2."
+          ],
+          [
+            "The other two prize questions, periodicity and an Ω(n) cost, are separate. The prize total is not a claim that this one answer is worth $30,000."
+          ]
+        ]
+      },
+      {
+        "title": "Sources",
+        "wide": true,
+        "sources": true,
+        "items": [
+          [
+            "Stephen Wolfram, “Announcing the Rule 30 prizes”, 2019 ",
+            {
+              "link": "source",
+              "href": "https://writings.stephenwolfram.com/2019/10/announcing-the-rule-30-prizes/"
+            },
+            ". “I am offering $30,000 in prizes for the answers to three basic questions about rule 30.” One question, in the page description: “Do black and white occur on average equally often?” The formal statement on the page is that the discrete limit of the center-column average is 1/2."
+          ]
+        ]
+      }
+    ]
+  },
+  "wpc-sha-finite": {
+    "overline": "Use cases if solved",
+    "hero": {
+      "figure": "|Sha|",
+      "caption": [
+        "Wiles: the Birch–Swinnerton-Dyer leading coefficient contains the order of the Tate–Shafarevich group. He writes that this group is not known in general to be finite, although it is conjectured to be so. A proof of finiteness would make that order a finite integer for every elliptic curve over Q. It would not compute the integer. ",
+        {
+          "link": "Wiles",
+          "href": "https://www.claymath.org/wp-content/uploads/2022/05/birchswin.pdf"
+        }
+      ],
+      "headline": "A proof would make the Sha order in that formula finite.",
+      "sentence": "The full BSD formula also predicts the value of the order. Finiteness alone does not evaluate it, and it does not resize a cryptographic curve."
+    },
+    "cards": [
+      {
+        "icon": "fields",
+        "figure": "|Sha|",
+        "title": "Finiteness",
+        "sentence": "The conjecture on this page is that Sha(E) is finite. Wiles records that this is not known for a general elliptic curve over Q. The order then sits in the leading coefficient.",
+        "sourceLabel": "Wiles ↗",
+        "sourceHref": "https://www.claymath.org/wp-content/uploads/2022/05/birchswin.pdf"
+      }
+    ],
+    "detailsSummary": "Details and sources",
+    "blocks": [
+      {
+        "title": "What a solution would give",
+        "items": [
+          [
+            "For every elliptic curve over Q, Sha would be a finite group, so the factor |Sha| in the BSD leading term would be a positive integer."
+          ],
+          [
+            "Finiteness does not give the integer, and it does not prove the rest of the BSD formula."
+          ]
+        ]
+      },
+      {
+        "title": "Sources",
+        "wide": true,
+        "sources": true,
+        "items": [
+          [
+            "Andrew Wiles, “The Birch and Swinnerton-Dyer conjecture” ",
+            {
+              "link": "source",
+              "href": "https://www.claymath.org/wp-content/uploads/2022/05/birchswin.pdf"
+            },
+            ". The leading coefficient contains |Sha|, “the order of the Tate–Shafarevich group of the elliptic curve C, a group which is not known in general to be finite although it is conjectured to be so.”"
+          ]
+        ]
+      }
+    ]
+  },
+  "GracefulLabeling.graceful_tree_conjecture": {
+    "overline": "Use cases if solved",
+    "hero": {
+      "figure": "degree 3",
+      "caption": [
+        "The page says every tree has a graceful labeling: vertices get distinct integers from 0 through the number of edges, and the edge differences are exactly 1 through that number. Gallian’s November 2026 survey says the conjecture remains open even for trees of maximum degree 3. He records 2022 arXiv claims of a proof and does not treat them as settling it. ",
+        {
+          "link": "Gallian, 2026",
+          "href": "https://www.combinatorics.org/files/Surveys/ds6/ds6v29-2026.pdf"
+        }
+      ],
+      "headline": "A proof would label every tree, including those of maximum degree 3.",
+      "sentence": "Caterpillars, trees of diameter at most 5, and several other families are already graceful. Gallian notes that graceful labelings of trees have been used in MPLS routing. A proof would not, by itself, change those platforms."
+    },
+    "cards": [
+      {
+        "icon": "list",
+        "figure": "degree 3",
+        "title": "Every tree",
+        "sentence": "The open case includes maximum degree 3. A proof would supply the labeling for every tree. Posted manuscripts have not moved the survey off “open.”",
+        "sourceLabel": "Gallian, 2026 ↗",
+        "sourceHref": "https://www.combinatorics.org/files/Surveys/ds6/ds6v29-2026.pdf"
+      }
+    ],
+    "detailsSummary": "Details and sources",
+    "blocks": [
+      {
+        "title": "What a solution would give",
+        "items": [
+          [
+            "Every tree would have a graceful labeling."
+          ],
+          [
+            "The survey still calls the conjecture open after recording the 2022 arXiv manuscripts. Those manuscripts are not a published proof."
+          ]
+        ]
+      },
+      {
+        "title": "Sources",
+        "wide": true,
+        "sources": true,
+        "items": [
+          [
+            "Joseph A. Gallian, “A dynamic survey of graph labeling”, Electronic Journal of Combinatorics DS6, 29th edition, 6 November 2026 ",
+            {
+              "link": "source",
+              "href": "https://www.combinatorics.org/files/Surveys/ds6/ds6v29-2026.pdf"
+            },
+            ". “Despite the efforts of many, the graceful tree conjecture remains open even for trees with maximum degree 3.” The same edition notes 2022 arXiv postings that claim a proof and does not list the conjecture as settled."
+          ]
+        ]
+      }
+    ]
+  },
+  "TotalColoringConjecture.total_coloring_conjecture": {
+    "overline": "Use cases if solved",
+    "hero": {
+      "figure": "Δ + 2",
+      "caption": [
+        "The page says every finite simple graph has a total coloring with at most Δ + 2 colors, where Δ is the maximum degree. A total coloring colors vertices and edges so that adjacent or incident elements get different colors. Molloy and Reed proved Δ plus an absolute constant, 10^26, once Δ is large enough. That constant is far from 2. ",
+        {
+          "link": "arXiv:2107.09994",
+          "href": "https://arxiv.org/pdf/2107.09994"
+        }
+      ],
+      "headline": "A proof would replace the additive 10^26 with 2.",
+      "sentence": "Every graph needs at least Δ + 1 colors, and some need Δ + 2, so 2 is sharp if the conjecture is true. The papers do not name a scheduling system that would change."
+    },
+    "cards": [
+      {
+        "icon": "clock",
+        "figure": "Δ + 2",
+        "title": "Total coloring",
+        "sentence": "The conjecture is χ″(G) ≤ Δ(G) + 2. The proved general bound for large Δ is Δ + 10^26. A proof of the page would put 2 in place of that constant.",
+        "sourceLabel": "Basavaraju et al. ↗",
+        "sourceHref": "https://arxiv.org/pdf/2107.09994"
+      }
+    ],
+    "detailsSummary": "Details and sources",
+    "blocks": [
+      {
+        "title": "What a solution would give",
+        "items": [
+          [
+            "Every finite simple graph would have a total coloring with at most Δ + 2 colors."
+          ],
+          [
+            "Molloy and Reed say their method does not seem to reach a constant near 2. The 10^26 is a proved ceiling, not the conjectured one."
+          ]
+        ]
+      },
+      {
+        "title": "Sources",
+        "wide": true,
+        "sources": true,
+        "items": [
+          [
+            "Basavaraju, Chandran, Francis, and Naskar, arXiv:2107.09994 ",
+            {
+              "link": "source",
+              "href": "https://arxiv.org/pdf/2107.09994"
+            },
+            ". Conjecture: χ″(G) ≤ Δ(G) + 2. They cite Molloy and Reed: χ″(G) ≤ Δ(G) + C with C = 10^26, and Molloy and Reed’s remark that the method can be pushed toward 500 but not close to 2."
+          ]
+        ]
+      }
+    ]
+  },
+  "BatemanHornConjecture.bateman_horn_conjecture": {
+    "overline": "Use cases if solved",
+    "hero": {
+      "figure": "only APs",
+      "caption": [
+        "Aletheia-Zomlefer, Fukshansky, and Garcia: for admissible irreducible polynomials with positive leading coefficients, the count of n ≤ x at which all of them are prime should be asymptotic to a constant times the integral of dt over (log t)^k. The only proved case is the prime-number theorem for arithmetic progressions. Brun’s sieve gives an upper bound of the same shape. ",
+        {
+          "link": "arXiv:1807.08899",
+          "href": "https://arxiv.org/pdf/1807.08899"
+        }
+      ],
+      "headline": "A proof would give the asymptotic for every admissible polynomial system.",
+      "sentence": "Dirichlet’s theorem is the linear case with one polynomial. A proof would not, by itself, speed up a search for primes."
+    },
+    "cards": [
+      {
+        "icon": "zeros",
+        "figure": "only APs",
+        "title": "Prime values",
+        "sentence": "The asymptotic is proved only when the system is a single linear polynomial in an admissible arithmetic progression. Every other admissible system is open.",
+        "sourceLabel": "arXiv:1807.08899 ↗",
+        "sourceHref": "https://arxiv.org/pdf/1807.08899"
+      }
+    ],
+    "detailsSummary": "Details and sources",
+    "blocks": [
+      {
+        "title": "What a solution would give",
+        "items": [
+          [
+            "The count of simultaneous prime values would match the Bateman–Horn asymptotic."
+          ],
+          [
+            "An upper bound of that shape is already a theorem, from the Brun sieve. The missing piece is the matching lower bound, hence the asymptotic."
+          ]
+        ]
+      },
+      {
+        "title": "Sources",
+        "wide": true,
+        "sources": true,
+        "items": [
+          [
+            "“The Bateman–Horn conjecture: heuristics, history, and applications”, arXiv:1807.08899 ",
+            {
+              "link": "source",
+              "href": "https://arxiv.org/pdf/1807.08899"
+            },
+            ". The conjecture is the asymptotic (3.6.2). “The only case of the Bateman–Horn conjecture that has been proven is the prime number theorem for arithmetic progressions.” The Brun sieve supplies an upper bound of the same shape."
+          ]
+        ]
+      }
+    ]
+  },
+  "HardyLittlewood.first_hardy_littlewood_conjecture": {
+    "overline": "Use cases if solved",
+    "hero": {
+      "figure": "the count",
+      "caption": [
+        "The first Hardy–Littlewood conjecture gives an asymptotic for the number of prime constellations p, p + 2m_1, …, p + 2m_k with no congruence obstruction. The same survey records it as the special case of Bateman–Horn in which every polynomial is linear. Bounded gaps between primes are a different, proved statement. This page asks for the count. ",
+        {
+          "link": "arXiv:1807.08899",
+          "href": "https://arxiv.org/pdf/1807.08899"
+        }
+      ],
+      "headline": "A proof would give the asymptotic, not only that some gaps are bounded.",
+      "sentence": "Hensley and Richards showed that this conjecture contradicts the second Hardy–Littlewood conjecture. The survey says most number theorists favor the first. No cryptographic system is named."
+    },
+    "cards": [
+      {
+        "icon": "zeros",
+        "figure": "the count",
+        "title": "Constellations",
+        "sentence": "The conjecture predicts how many such prime tuples occur up to x. Infinitely many bounded gaps are already known. The asymptotic count is not.",
+        "sourceLabel": "arXiv:1807.08899 ↗",
+        "sourceHref": "https://arxiv.org/pdf/1807.08899"
+      }
+    ],
+    "detailsSummary": "Details and sources",
+    "blocks": [
+      {
+        "title": "What a solution would give",
+        "items": [
+          [
+            "The number of admissible prime constellations up to x would match the Hardy–Littlewood asymptotic."
+          ],
+          [
+            "That is stronger than bounded gaps. The survey notes the incompatibility with the second Hardy–Littlewood conjecture and does not decide which one fails."
+          ]
+        ]
+      },
+      {
+        "title": "Sources",
+        "wide": true,
+        "sources": true,
+        "items": [
+          [
+            "“The Bateman–Horn conjecture: heuristics, history, and applications”, arXiv:1807.08899 ",
+            {
+              "link": "source",
+              "href": "https://arxiv.org/pdf/1807.08899"
+            },
+            ". The first Hardy–Littlewood conjecture is the asymptotic for prime constellations, a special case of Bateman–Horn. Hensley and Richards: it is incompatible with π(x+y) ≤ π(x)+π(y). “It is not known which of the two conjectures is true, although most number theorists favor the first.”"
+          ]
+        ]
+      }
+    ]
+  },
+  "Schinzel.schinzel_conjecture": {
+    "overline": "Use cases if solved",
+    "hero": {
+      "figure": "infinitely often",
+      "caption": [
+        "Schinzel’s hypothesis H, as stated in the survey: distinct irreducible integer-valued polynomials with positive leading coefficients, with no prime that always divides one of the values, should be simultaneously prime for infinitely many n. Bateman–Horn is the quantitative form. Hypothesis H itself is still the qualitative statement. ",
+        {
+          "link": "arXiv:1807.08899",
+          "href": "https://arxiv.org/pdf/1807.08899"
+        }
+      ],
+      "headline": "A proof would give infinitely many simultaneous prime values.",
+      "sentence": "The prime-number theorem for arithmetic progressions is the one-linear-polynomial case. A proof of hypothesis H would not produce the asymptotic constant."
+    },
+    "cards": [
+      {
+        "icon": "fields",
+        "figure": "infinitely often",
+        "title": "Hypothesis H",
+        "sentence": "The page asks for infinitely many n, not for the density. The survey calls hypothesis H the qualitative predecessor of Bateman–Horn.",
+        "sourceLabel": "arXiv:1807.08899 ↗",
+        "sourceHref": "https://arxiv.org/pdf/1807.08899"
+      }
+    ],
+    "detailsSummary": "Details and sources",
+    "blocks": [
+      {
+        "title": "What a solution would give",
+        "items": [
+          [
+            "Every admissible system of irreducible polynomials would be simultaneously prime infinitely often."
+          ],
+          [
+            "That does not by itself give the Bateman–Horn constant or a faster prime search."
+          ]
+        ]
+      },
+      {
+        "title": "Sources",
+        "wide": true,
+        "sources": true,
+        "items": [
+          [
+            "“The Bateman–Horn conjecture: heuristics, history, and applications”, arXiv:1807.08899 ",
+            {
+              "link": "source",
+              "href": "https://arxiv.org/pdf/1807.08899"
+            },
+            ". Hypothesis H: if no prime divides one of the values for every integer input, then the polynomials are simultaneously prime for infinitely many n. The survey calls this the qualitative predecessor of Bateman–Horn."
+          ]
+        ]
+      }
+    ]
+  },
+  "Dickson.dickson_conjecture": {
+    "overline": "Use cases if solved",
+    "hero": {
+      "figure": "linear",
+      "caption": [
+        "Dickson’s conjecture, 1904: linear polynomials a_i x + b_i with positive a_i, and with no congruence that blocks them, are simultaneously prime for infinitely many integers. It extends Dirichlet’s theorem from one progression to several. The survey distinguishes it from Hardy–Littlewood, which asks for an asymptotic rather than infinitude. ",
+        {
+          "link": "arXiv:1807.08899",
+          "href": "https://arxiv.org/pdf/1807.08899"
+        }
+      ],
+      "headline": "A proof would give infinitely many prime linear tuples.",
+      "sentence": "One polynomial is Dirichlet’s theorem, which is proved. Two or more linear polynomials are open. No key-generation figure is in the survey."
+    },
+    "cards": [
+      {
+        "icon": "zeros",
+        "figure": "linear",
+        "title": "Several progressions",
+        "sentence": "The conjecture is infinitude for admissible linear systems. The asymptotic count is the Hardy–Littlewood statement, a different page.",
+        "sourceLabel": "arXiv:1807.08899 ↗",
+        "sourceHref": "https://arxiv.org/pdf/1807.08899"
+      }
+    ],
+    "detailsSummary": "Details and sources",
+    "blocks": [
+      {
+        "title": "What a solution would give",
+        "items": [
+          [
+            "Every admissible tuple of linear polynomials would be simultaneously prime infinitely often."
+          ],
+          [
+            "Dirichlet’s theorem is the case of one polynomial. The survey does not claim a change to a named prime-generation program."
+          ]
+        ]
+      },
+      {
+        "title": "Sources",
+        "wide": true,
+        "sources": true,
+        "items": [
+          [
+            "“The Bateman–Horn conjecture: heuristics, history, and applications”, arXiv:1807.08899 ",
+            {
+              "link": "source",
+              "href": "https://arxiv.org/pdf/1807.08899"
+            },
+            ". Dickson’s conjecture: linear polynomials with positive leading coefficients and no congruence obstruction are simultaneously prime infinitely often, extending Dirichlet. Unlike it, the first Hardy–Littlewood conjecture asks for an asymptotic."
+          ]
+        ]
+      }
+    ]
+  },
+  "wpc-entropy-influence-conjecture": {
+    "overline": "Use cases if solved",
+    "hero": {
+      "figure": "C · I(f)",
+      "caption": [
+        "The Fourier entropy-influence conjecture says the entropy of the Fourier spectrum of a Boolean function is at most a constant times its total influence. A 2023 paper proves a weaker bound: entropy at most c_1 I(f) plus a sum of coordinate influences times a logarithm. The constant-times-influence bound is still open. ",
+        {
+          "link": "arXiv:2312.08271",
+          "href": "https://arxiv.org/pdf/2312.08271"
+        }
+      ],
+      "headline": "A proof would bound spectral entropy by a constant times influence.",
+      "sentence": "The paper says a positive answer would concentrate the Fourier weight on exponentially many coefficients in the influence. It does not name a learning system that would change."
+    },
+    "cards": [
+      {
+        "icon": "energy",
+        "figure": "C · I(f)",
+        "title": "Fourier weight",
+        "sentence": "The conjecture is Ent(f) < c I(f) for some absolute c. The proved substitute still has an extra sum over coordinates. A proof would remove that sum.",
+        "sourceLabel": "arXiv:2312.08271 ↗",
+        "sourceHref": "https://arxiv.org/pdf/2312.08271"
+      }
+    ],
+    "detailsSummary": "Details and sources",
+    "blocks": [
+      {
+        "title": "What a solution would give",
+        "items": [
+          [
+            "Some absolute constant would bound Fourier entropy by total influence for every Boolean function."
+          ],
+          [
+            "The 2023 theorem is weaker. It is not presented as a proof of the conjecture."
+          ]
+        ]
+      },
+      {
+        "title": "Sources",
+        "wide": true,
+        "sources": true,
+        "items": [
+          [
+            "“A new bound for the Fourier-entropy-influence conjecture”, arXiv:2312.08271 ",
+            {
+              "link": "source",
+              "href": "https://arxiv.org/pdf/2312.08271"
+            },
+            ". Conjecture 1.1: Ent(f) < c I(f) for some c > 0. Theorem 1: Ent(f) is less than c_1 I(f) plus c_2 times the sum of I_k(f) log(1/I_k(f)). Friedgut and Kalai proposed the conjecture."
+          ]
+        ]
+      }
+    ]
+  },
+  "wpc-list-edge-colouring-conjecture": {
+    "overline": "Use cases if solved",
+    "hero": {
+      "figure": "χ′(G)",
+      "caption": [
+        "Kahn: the list-edge-coloring conjecture says the list-chromatic index equals the ordinary chromatic index for every multigraph. He proves that the list-chromatic index is asymptotic to the fractional chromatic index as that index tends to infinity. Equality for every graph, including those of small degree, remains the conjecture. ",
+        {
+          "link": "Kahn",
+          "href": "https://sites.math.rutgers.edu/~jkahn/LMULTI.pdf"
+        }
+      ],
+      "headline": "A proof would make list size χ′(G) enough for every multigraph.",
+      "sentence": "The asymptotic statement is a theorem. The page asks for exact equality. The paper does not name a scheduling code."
+    },
+    "cards": [
+      {
+        "icon": "list",
+        "figure": "χ′(G)",
+        "title": "Lists on edges",
+        "sentence": "Lists of length χ′(G) would always suffice. Kahn’s theorem gives a (1+δ) multiple of the fractional index once that index is large, not exact equality for every graph.",
+        "sourceLabel": "Kahn ↗",
+        "sourceHref": "https://sites.math.rutgers.edu/~jkahn/LMULTI.pdf"
+      }
+    ],
+    "detailsSummary": "Details and sources",
+    "blocks": [
+      {
+        "title": "What a solution would give",
+        "items": [
+          [
+            "For every multigraph, edges with lists of size χ′(G) would have a proper coloring from those lists."
+          ],
+          [
+            "The asymptotic theorem would remain the proved approximation. Exact equality is the open statement."
+          ]
+        ]
+      },
+      {
+        "title": "Sources",
+        "wide": true,
+        "sources": true,
+        "items": [
+          [
+            "Jeff Kahn, “Asymptotics of the list-chromatic index for multigraphs” ",
+            {
+              "link": "source",
+              "href": "https://sites.math.rutgers.edu/~jkahn/LMULTI.pdf"
+            },
+            ". The list-coloring conjecture, attributed to Vizing (1975): χ′_ℓ(G) = χ′(G) for every multigraph. Theorem 1.1: χ′_ℓ(G) is asymptotic to the fractional chromatic index as that index tends to infinity."
+          ]
+        ]
+      }
+    ]
+  },
+  "cubic-lattice-bond-percolation-threshold": {
+    "overline": "Use cases if solved",
+    "hero": {
+      "figure": "≤ 0.3473",
+      "caption": [
+        "The page asks for the bond percolation threshold of the cubic lattice: the probability p at which an open nearest-neighbor path from the origin to infinity appears. Gomes, Pereira, and Sanchis record the rigorous comparison p_c(Z^3) ≤ p_c(triangular) ≤ 0.3473. They say precise numerical values exist in the literature and that rigorous bounds in dimension 3 and higher are scarce. ",
+        {
+          "link": "arXiv:2106.10388",
+          "href": "https://arxiv.org/pdf/2106.10388"
+        }
+      ],
+      "headline": "An exact value would replace the comparison with the triangular lattice.",
+      "sentence": "The threshold is the critical point of a model of random bonds. An exact value would not, by itself, change a conductor design."
+    },
+    "cards": [
+      {
+        "icon": "cluster",
+        "figure": "≤ 0.3473",
+        "title": "Cubic lattice",
+        "sentence": "The proved upper bound is the triangular-lattice threshold, at most 0.3473. A determination of p_c(Z^3) would replace that comparison with a value.",
+        "sourceLabel": "Gomes, Pereira, Sanchis ↗",
+        "sourceHref": "https://arxiv.org/pdf/2106.10388"
+      }
+    ],
+    "detailsSummary": "Details and sources",
+    "blocks": [
+      {
+        "title": "What a solution would give",
+        "items": [
+          [
+            "The critical probability for bond percolation on Z^3 would be a specific number."
+          ],
+          [
+            "Numerical estimates in the literature are not the proved bound. The proved ceiling used here is 0.3473."
+          ]
+        ]
+      },
+      {
+        "title": "Sources",
+        "wide": true,
+        "sources": true,
+        "items": [
+          [
+            "Gomes, Pereira, and Sanchis, “Upper bounds for critical probabilities in Bernoulli percolation models”, arXiv:2106.10388 ",
+            {
+              "link": "source",
+              "href": "https://arxiv.org/pdf/2106.10388"
+            },
+            ". They write that rigorous bounds are mostly restricted to two-dimensional lattices. In the text: the comparison theorem already gives p_c^{bond}(3) ≤ p_c^{bond}(triangular) ≤ 0.3473."
+          ]
+        ]
+      }
+    ]
+  },
+  "klarner-constant-polyomino-growth": {
+    "overline": "Use cases if solved",
+    "hero": {
+      "figure": "≤ 4.5252",
+      "caption": [
+        "Barequet and Shalah: Klarner’s constant λ is the growth rate of the number of fixed polyominoes. They write that the exact value is still unknown in every dimension at least 2. Using the Klarner–Rivest twig method with more computing, they prove λ ≤ 4.5252 for the square lattice, the first improvement of the upper bound in almost fifty years. ",
+        {
+          "link": "arXiv:1906.11447",
+          "href": "https://arxiv.org/pdf/1906.11447"
+        }
+      ],
+      "headline": "An exact value would replace the upper bound 4.5252.",
+      "sentence": "The problem statement identifies log λ as an entropy per monomer for a lattice-animal model. An exact λ would give that number. It would not change a manufacturing process."
+    },
+    "cards": [
+      {
+        "icon": "dimension",
+        "figure": "≤ 4.5252",
+        "title": "Polyominoes",
+        "sentence": "The exact growth constant is unknown. The proved square-lattice ceiling in this paper is 4.5252. A determination of λ would replace the inequality.",
+        "sourceLabel": "Barequet and Shalah ↗",
+        "sourceHref": "https://arxiv.org/pdf/1906.11447"
+      }
+    ],
+    "detailsSummary": "Details and sources",
+    "blocks": [
+      {
+        "title": "What a solution would give",
+        "items": [
+          [
+            "λ = lim A(n)^{1/n} would be a specific number."
+          ],
+          [
+            "The paper’s 4.5252 is an upper bound, not an estimate presented as exact. Later unrefereed certificates are not the ceiling on the card."
+          ]
+        ]
+      },
+      {
+        "title": "Sources",
+        "wide": true,
+        "sources": true,
+        "items": [
+          [
+            "Barequet and Shalah, “Improved upper bounds on the growth constants of polyominoes and polycubes”, arXiv:1906.11447 ",
+            {
+              "link": "source",
+              "href": "https://arxiv.org/pdf/1906.11447"
+            },
+            ". “The exact value of λ_d is still unknown rigorously for any dimension d ≥ 2.” They prove λ_2 ≤ 4.5252, “the first improvement of the upper bound on λ_2 in almost half a century.”"
+          ]
+        ]
+      }
+    ]
+  },
+  "Exponentials.four_exponentials_conjecture": {
+    "overline": "Use cases if solved",
+    "hero": {
+      "figure": "trivial",
+      "caption": [
+        "Waldschmidt: the four-exponentials conjecture says that a homogeneous quadratic relation among logarithms of algebraic numbers is trivial. In his wording, (log α_1)(log α_4) = (log α_2)(log α_3) forces log α_1 / log α_2 or log α_1 / log α_3 to be rational. The example (log 2)(log 9) = (log 4)(log 3) is the trivial pattern. ",
+        {
+          "link": "Waldschmidt",
+          "href": "https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/IntroductionTranscendentalNumbersPart8.pdf"
+        }
+      ],
+      "headline": "A proof would say every such relation among logs is trivial.",
+      "sentence": "This is weaker than Schanuel’s conjecture, which has its own page. A proof would not change a numerical constant in an engineering formula."
+    },
+    "cards": [
+      {
+        "icon": "curve",
+        "figure": "trivial",
+        "title": "Four logs",
+        "sentence": "The conjecture is that a quadratic relation among four logarithms of algebraic numbers has a rational ratio of logs. The trivial example is already an identity.",
+        "sourceLabel": "Waldschmidt ↗",
+        "sourceHref": "https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/IntroductionTranscendentalNumbersPart8.pdf"
+      }
+    ],
+    "detailsSummary": "Details and sources",
+    "blocks": [
+      {
+        "title": "What a solution would give",
+        "items": [
+          [
+            "Every homogeneous quadratic relation among logarithms of algebraic numbers would be trivial in Waldschmidt’s sense."
+          ],
+          [
+            "That does not prove Schanuel’s conjecture, and the notes name no applied constant that depends on a nontrivial relation."
+          ]
+        ]
+      },
+      {
+        "title": "Sources",
+        "wide": true,
+        "sources": true,
+        "items": [
+          [
+            "Michel Waldschmidt, “Conjectures. Algebraic independence of transcendental numbers”, CIMPA notes, updated 24 March 2021 ",
+            {
+              "link": "source",
+              "href": "https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/IntroductionTranscendentalNumbersPart8.pdf"
+            },
+            ". The four-exponentials conjecture: any relation (log α_1)(log α_4) = (log α_2)(log α_3) among logarithms of algebraic numbers is trivial, meaning one of the ratios of logs is rational. The identity (log 2)(log 9) = (log 4)(log 3) is the trivial example."
+          ]
+        ]
+      }
+    ]
+  },
+  "Bunyakovsky.bunyakovsky_conjecture": {
+    "overline": "Use cases if solved",
+    "hero": {
+      "figure": "degree > 1",
+      "caption": [
+        "The survey: Bunyakovsky’s conjecture asks when one irreducible polynomial produces infinitely many primes. The only settled case is a linear polynomial, which is Dirichlet’s theorem. The conjecture is open for quadratic and cubic polynomials. Landau’s case n^2 + 1 is one quadratic, treated on its own page. ",
+        {
+          "link": "arXiv:1807.08899",
+          "href": "https://arxiv.org/pdf/1807.08899"
+        }
+      ],
+      "headline": "A proof would cover irreducible polynomials of degree greater than 1.",
+      "sentence": "Dirichlet’s theorem would remain the degree-1 case. A proof would not give a new algorithm for listing the primes."
+    },
+    "cards": [
+      {
+        "icon": "proof",
+        "figure": "degree > 1",
+        "title": "One polynomial",
+        "sentence": "Infinitely many prime values are known for admissible linear polynomials. Quadratic and cubic polynomials are the open degrees the survey names.",
+        "sourceLabel": "arXiv:1807.08899 ↗",
+        "sourceHref": "https://arxiv.org/pdf/1807.08899"
+      }
+    ],
+    "detailsSummary": "Details and sources",
+    "blocks": [
+      {
+        "title": "What a solution would give",
+        "items": [
+          [
+            "Every irreducible integer polynomial of the admissible kind would take infinitely many prime values."
+          ],
+          [
+            "The linear case is Dirichlet’s theorem. The survey says the quadratic and cubic cases are open."
+          ]
+        ]
+      },
+      {
+        "title": "Sources",
+        "wide": true,
+        "sources": true,
+        "items": [
+          [
+            "“The Bateman–Horn conjecture: heuristics, history, and applications”, arXiv:1807.08899 ",
+            {
+              "link": "source",
+              "href": "https://arxiv.org/pdf/1807.08899"
+            },
+            ". Infinitude of primes in an arithmetic progression is “a special case of the Bunyakovsky conjecture and is currently the only case of this conjecture that has been settled. The conjecture is open for quadratic and cubic polynomials.”"
+          ]
+        ]
+      }
+    ]
+  },
+  "PrimesAndPerfectSquares.infinite_prime_sq_add_one": {
+    "overline": "Use cases if solved",
+    "hero": {
+      "figure": "n² + 1",
+      "caption": [
+        "The page asks whether infinitely many primes have the form n^2 + 1. The survey derives Landau’s conjecture as a case of Bateman–Horn and writes the predicted count of such primes up to x as (0.68640…) Li(√(x−1)). That asymptotic is conditional. Infinitely many such primes is not a theorem. ",
+        {
+          "link": "arXiv:1807.08899",
+          "href": "https://arxiv.org/pdf/1807.08899"
+        }
+      ],
+      "headline": "A proof would say n^2 + 1 is prime infinitely often.",
+      "sentence": "The constant 0.68640 is the Bateman–Horn prediction, not a proved density. A proof of infinitude would not by itself prove that prediction."
+    },
+    "cards": [
+      {
+        "icon": "digits",
+        "figure": "n² + 1",
+        "title": "Landau",
+        "sentence": "Infinitely many primes n^2 + 1 is open. Under Bateman–Horn the count up to x is asymptotic to (0.68640…) Li(√(x−1)). The survey presents that constant as a consequence of the conjecture, not as a theorem.",
+        "sourceLabel": "arXiv:1807.08899 ↗",
+        "sourceHref": "https://arxiv.org/pdf/1807.08899"
+      }
+    ],
+    "detailsSummary": "Details and sources",
+    "blocks": [
+      {
+        "title": "What a solution would give",
+        "items": [
+          [
+            "There would be infinitely many primes of the form n^2 + 1."
+          ],
+          [
+            "The numerical factor 0.68640 is the predicted Bateman–Horn constant for this polynomial. Infinitude alone would not prove the asymptotic."
+          ]
+        ]
+      },
+      {
+        "title": "Sources",
+        "wide": true,
+        "sources": true,
+        "items": [
+          [
+            "“The Bateman–Horn conjecture: heuristics, history, and applications”, arXiv:1807.08899 ",
+            {
+              "link": "source",
+              "href": "https://arxiv.org/pdf/1807.08899"
+            },
+            ". Landau’s conjecture, infinitely many primes n^2 + 1, follows from Bateman–Horn. For f(t) = t^2 + 1 they obtain Q(f; x) ∼ (0.68640…) Li(x), and therefore the count of such primes up to x is asymptotic to that constant times Li(√(x−1)), under the conjecture."
+          ]
+        ]
+      }
+    ]
+  },
+  "wpc-separating-words": {
+    "overline": "Use cases if solved",
+    "hero": {
+      "figure": "n^{1/3}",
+      "caption": [
+        "The page asks for the smallest deterministic automaton that accepts one of two distinct binary words of length n and rejects the other. Chase proves an automaton with O(n^{1/3} log^7 n) states always exists, improving Robson’s Õ(n^{2/5}) bound. The best lower bound he records is Ω(log n). Whether O(log n) states suffice is open. 2026 preprints claim fewer states, including O(n^{1/4} log^8 n). Those manuscripts are not refereed, and they are not the bound on the card. ",
+        {
+          "link": "arXiv:2007.12097",
+          "href": "https://arxiv.org/pdf/2007.12097"
+        }
+      ],
+      "headline": "A proof of O(log n) states would match the known lower bound.",
+      "sentence": "The theorem is an upper bound. It does not say the cube-root automaton is optimal, and the paper names no compiler or protocol that would change."
+    },
+    "cards": [
+      {
+        "icon": "clock",
+        "figure": "Õ(n^{1/3})",
+        "title": "Automata",
+        "sentence": "Two binary words of length n can be separated by O(n^{1/3} log^7 n) states. The open question on the page is whether O(log n) states are enough.",
+        "sourceLabel": "Chase, 2022 ↗",
+        "sourceHref": "https://arxiv.org/pdf/2007.12097"
+      }
+    ],
+    "detailsSummary": "Details and sources",
+    "blocks": [
+      {
+        "title": "What a solution would give",
+        "items": [
+          [
+            "The separating-word function f(n) would be pinned between Ω(log n) and whatever upper bound a proof supplies. The page asks whether the upper bound is O(log n)."
+          ],
+          [
+            "Chase’s cube-root bound would remain a theorem until a stronger argument replaces it."
+          ]
+        ]
+      },
+      {
+        "title": "Sources",
+        "wide": true,
+        "sources": true,
+        "items": [
+          [
+            "Zachary Chase, “A new upper bound for separating words”, arXiv:2007.12097 ",
+            {
+              "link": "source",
+              "href": "https://arxiv.org/pdf/2007.12097"
+            },
+            ". Theorem 1, arXiv version 11 January 2022: any two distinct binary words of length n are separated by a deterministic automaton with O(n^{1/3} log^7 n) states. He records Ω(log n) as the best lower bound and Robson’s Õ(n^{2/5}) as the previous upper bound. Xu, arXiv:2609.08191 ",
+            {
+              "link": "preprint",
+              "href": "https://arxiv.org/pdf/2609.08191"
+            },
+            ", and Bathie, arXiv:2612.13417 ",
+            {
+              "link": "preprint",
+              "href": "https://arxiv.org/pdf/2612.13417"
+            },
+            ", are 2026 preprints claiming O(n^{1/3} (log n)^{7/3}) and O(n^{1/4} log^8 n). Bathie writes that the argument was produced with a language model and that he has not checked every detail. Neither preprint replaces Chase’s published bound on the card."
+          ]
+        ]
+      }
+    ]
+  },
+  "wpc-x-plus-y-sorting": {
+    "overline": "Use cases if solved",
+    "hero": {
+      "figure": "o(n² log n)",
+      "caption": [
+        "The page asks whether the n² sums x + y, from two lists of n numbers, can be sorted in o(n² log n) time. Bremner, Chan, Demaine, Erickson, Hurtado, Iacono, Langerman, Pătraşcu, and Taslakian call this a classic unsolved problem. Fredman showed that O(n²) comparisons suffice in the linear decision-tree model. An O(n²)-time algorithm in the real RAM model is still open. ",
+        {
+          "link": "arXiv:1212.4771",
+          "href": "https://arxiv.org/pdf/1212.4771"
+        }
+      ],
+      "headline": "A faster algorithm would sort the sums without a full n² log n sort.",
+      "sentence": "Fredman’s bound counts comparisons, not RAM operations. The paper’s own algorithms sort related necklace problems in o(n²) time and do not sort X + Y."
+    },
+    "cards": [
+      {
+        "icon": "list",
+        "figure": "O(n²)",
+        "title": "Comparisons",
+        "sentence": "O(n²) comparisons are known to suffice. The open question is an algorithm of that speed, or even o(n² log n), in the real RAM model.",
+        "sourceLabel": "Bremner et al. ↗",
+        "sourceHref": "https://arxiv.org/pdf/1212.4771"
+      }
+    ],
+    "detailsSummary": "Details and sources",
+    "blocks": [
+      {
+        "title": "What a solution would give",
+        "items": [
+          [
+            "Either the n² sums can be sorted in o(n² log n) time, or they cannot."
+          ],
+          [
+            "The comparison bound does not by itself give the RAM algorithm. The paper does not claim a change to a named database sort."
+          ]
+        ]
+      },
+      {
+        "title": "Sources",
+        "wide": true,
+        "sources": true,
+        "items": [
+          [
+            "Bremner, Chan, Demaine, Erickson, Hurtado, Iacono, Langerman, Pătraşcu, and Taslakian, “Necklaces, convolutions, and X + Y”, arXiv:1212.4771 ",
+            {
+              "link": "source",
+              "href": "https://arxiv.org/pdf/1212.4771"
+            },
+            ". “A classic unsolved problem is whether the entries of X + Y can be sorted in o(n² log n) time. Fredman showed that O(n²) comparisons suffice in the nonuniform linear decision tree model, but it remains open whether this can be converted into an O(n²)-time algorithm in the real RAM model.”"
+          ]
+        ]
+      }
+    ]
+  },
+  "wpc-mortality-2x2": {
+    "overline": "Use cases if solved",
+    "hero": {
+      "figure": "2×2",
+      "caption": [
+        "The page asks whether it is decidable that a finite set of 2×2 integer matrices has a product equal to zero. Heckman proves decidability when at most one matrix is invertible, and records that the problem is undecidable for 3×3 matrices. The general 2×2 set, with several invertible matrices, is the open case on the page. ",
+        {
+          "link": "arXiv:1912.09991",
+          "href": "https://arxiv.org/pdf/1912.09991"
+        }
+      ],
+      "headline": "A decision procedure would cover every finite set of 2×2 integer matrices.",
+      "sentence": "Undecidability starts at 3×3 in the results he cites. A 2×2 algorithm would not decide those larger cases."
+    },
+    "cards": [
+      {
+        "icon": "proof",
+        "figure": "2×2",
+        "title": "Mortality",
+        "sentence": "At most one invertible matrix is a decidable case. The page asks for an arbitrary finite set of 2×2 integer matrices.",
+        "sourceLabel": "Heckman, 2019 ↗",
+        "sourceHref": "https://arxiv.org/pdf/1912.09991"
+      }
+    ],
+    "detailsSummary": "Details and sources",
+    "blocks": [
+      {
+        "title": "What a solution would give",
+        "items": [
+          [
+            "There would be an algorithm that, given any finite set of 2×2 integer matrices, says whether some product is the zero matrix."
+          ],
+          [
+            "The 3×3 problem he cites is undecidable. A 2×2 procedure would not remove that undecidability."
+          ]
+        ]
+      },
+      {
+        "title": "Sources",
+        "wide": true,
+        "sources": true,
+        "items": [
+          [
+            "Christopher Carl Heckman, “The 2×2 matrix mortality problem and invertible matrices”, arXiv:1912.09991 ",
+            {
+              "link": "source",
+              "href": "https://arxiv.org/pdf/1912.09991"
+            },
+            ". The mortality problem is decidable for any finite set of 2×2 matrices with at most one invertible matrix. He records undecidability for n = 3."
+          ]
+        ]
+      }
+    ]
+  },
+  "Hall.hall_conjecture": {
+    "overline": "Use cases if solved",
+    "hero": {
+      "figure": "> 46.6",
+      "caption": [
+        "The page asks for Hall’s conjecture in the square-root form. D’Mello states it as: the ratio of √x to the distance from x³ to the nearest square stays bounded, for non-square positive integers x. Elkies showed that any such bound must exceed 46.6. A proof would cap the ratios. It would not prove the abc conjecture. ",
+        {
+          "link": "arXiv:1410.0078",
+          "href": "https://arxiv.org/pdf/1410.0078"
+        }
+      ],
+      "headline": "A proof would put a finite cap on those ratios.",
+      "sentence": "The number 46.6 is a constraint on any future cap, not a cap itself. The note does not attach the ratios to a cryptographic system."
+    },
+    "cards": [
+      {
+        "icon": "curve",
+        "figure": "> 46.6",
+        "title": "Hall’s ratios",
+        "sentence": "The conjecture says √x / k_x is bounded, where k_x is the distance from x³ to the nearest square. Elkies: the bound, if it exists, exceeds 46.6.",
+        "sourceLabel": "D’Mello, 2014 ↗",
+        "sourceHref": "https://arxiv.org/pdf/1410.0078"
+      }
+    ],
+    "detailsSummary": "Details and sources",
+    "blocks": [
+      {
+        "title": "What a solution would give",
+        "items": [
+          [
+            "There would be a finite C such that every non-square positive integer x has a square within C⁻¹ √x of x³."
+          ],
+          [
+            "Elkies’s 46.6 is a lower constraint on that C. It is not an upper bound."
+          ]
+        ]
+      },
+      {
+        "title": "Sources",
+        "wide": true,
+        "sources": true,
+        "items": [
+          [
+            "Ryan D’Mello, “On Marshall Hall’s conjecture and gaps between integer points on Mordell elliptic curves”, arXiv:1410.0078 ",
+            {
+              "link": "source",
+              "href": "https://arxiv.org/pdf/1410.0078"
+            },
+            ". Hall’s conjecture: the ratios r_x = √x / k_x are bounded above, where k_x is the distance from x³ to the nearest square. “Elkies has shown that any such bound must exceed 46.6.”"
+          ]
+        ]
+      }
+    ]
+  },
+  "deep-water-stokes-wave-limiting-steepness": {
+    "overline": "Use cases if solved",
+    "hero": {
+      "figure": "0.14106…",
+      "caption": [
+        "The page asks for a rigorous enclosure of the steepness of the extreme deep-water Stokes wave, crest-to-trough height divided by wavelength. Deconinck, Dyachenko, Lushnikov, and Semenova quote the numerical value 0.14106348398… and use it as the end of the wave family they perturb. They do not prove that digits. The 120° crest angle is a different, settled statement. ",
+        {
+          "link": "arXiv:2211.05473",
+          "href": "https://arxiv.org/pdf/2211.05473"
+        }
+      ],
+      "headline": "A validated enclosure would replace that quoted numerical steepness.",
+      "sentence": "The paper studies instabilities of near-extreme waves. An enclosure of the extreme steepness would pin the end state of that family. It would not by itself rewrite a wave-forecast code."
+    },
+    "cards": [
+      {
+        "icon": "energy",
+        "figure": "0.14106…",
+        "title": "Extreme wave",
+        "sentence": "The quoted steepness is a numerical limit of the Stokes family. The page asks for a proved enclosure. The corner angle of the crest is already a theorem and is not this number.",
+        "sourceLabel": "Deconinck et al. ↗",
+        "sourceHref": "https://arxiv.org/pdf/2211.05473"
+      }
+    ],
+    "detailsSummary": "Details and sources",
+    "blocks": [
+      {
+        "title": "What a solution would give",
+        "items": [
+          [
+            "The steepness H/λ of the extreme deep-water Stokes wave would sit in a proved interval."
+          ],
+          [
+            "The digits 0.14106348398… are quoted from earlier computation. They are not a certified enclosure in this paper."
+          ]
+        ]
+      },
+      {
+        "title": "Sources",
+        "wide": true,
+        "sources": true,
+        "items": [
+          [
+            "Deconinck, Dyachenko, Lushnikov, and Semenova, “The instability of near-extreme Stokes waves”, arXiv:2211.05473 ",
+            {
+              "link": "source",
+              "href": "https://arxiv.org/pdf/2211.05473"
+            },
+            ". “The steepness of the extreme Stokes wave is reached at s_lim = 0.14106348398… .” They cite that value and study waves approaching it. The page’s 120° corner is a separate, settled theorem."
+          ]
+        ]
+      }
+    ]
+  },
+  "two-electron-atom-critical-nuclear-charge": {
+    "overline": "Use cases if solved",
+    "hero": {
+      "figure": "Zc",
+      "caption": [
+        "The page asks for the smallest nuclear charge that binds two electrons. Burton quotes a converged numerical value Zc = 0.91102822407725573(4) and treats electron correlation as what stabilizes the atom near that charge. The digits are a variational estimate, not a proved enclosure. ",
+        {
+          "link": "arXiv:2101.02445",
+          "href": "https://arxiv.org/pdf/2101.02445"
+        }
+      ],
+      "headline": "A proved enclosure would replace the quoted digits.",
+      "sentence": "An upper bound is a trial function whose energy lies below the ionization threshold. A matching lower bound has to rule out a bound state. The paper does not supply that pair of bounds."
+    },
+    "cards": [
+      {
+        "icon": "atom",
+        "figure": "0.911…",
+        "title": "Two electrons",
+        "sentence": "The quoted critical charge is a high-precision numerical value. The page asks for a rigorous interval around it. Correlation is why the number sits near 0.91 rather than at a one-electron threshold.",
+        "sourceLabel": "Burton, 2021 ↗",
+        "sourceHref": "https://arxiv.org/pdf/2101.02445"
+      }
+    ],
+    "detailsSummary": "Details and sources",
+    "blocks": [
+      {
+        "title": "What a solution would give",
+        "items": [
+          [
+            "Zc would be trapped between two proved rationals."
+          ],
+          [
+            "The 17-digit figure is the value the literature has converged on numerically. It is not a theorem that Zc equals that expansion."
+          ]
+        ]
+      },
+      {
+        "title": "Sources",
+        "wide": true,
+        "sources": true,
+        "items": [
+          [
+            "Hugh G. A. Burton, “Hartree–Fock critical nuclear charge in two-electron atoms”, arXiv:2101.02445 ",
+            {
+              "link": "source",
+              "href": "https://arxiv.org/pdf/2101.02445"
+            },
+            ". “Calculations have recently converged on a critical nuclear charge for binding two electrons of Zc = 0.91102822407725573(4).” He discusses correlation near that charge. The page asks for a proved enclosure."
+          ]
+        ]
+      }
+    ]
+  },
+  "planar-xy-model-bkt-temperature": {
+    "overline": "Use cases if solved",
+    "hero": {
+      "figure": "Tc",
+      "caption": [
+        "The page asks for the Berezinskii–Kosterlitz–Thouless temperature of the square-lattice XY model. Van Engelenburg and Lis prove a power-law lower bound on correlations at low temperature, the transition Fröhlich and Spencer first proved. Their argument does not name the critical temperature. ",
+        {
+          "link": "arXiv:2110.09465",
+          "href": "https://arxiv.org/pdf/2110.09465"
+        }
+      ],
+      "headline": "A determination would name the temperature at which the transition occurs.",
+      "sentence": "Existence of a low-temperature phase with slow decay is a theorem. The value of Tc is the open number. The paper does not quote a device specification that would change."
+    },
+    "cards": [
+      {
+        "icon": "energy",
+        "figure": "Tc",
+        "title": "XY model",
+        "sentence": "A power-law lower bound at low temperature shows the transition exists. It does not evaluate Tc. The page asks for that temperature.",
+        "sourceLabel": "van Engelenburg and Lis ↗",
+        "sourceHref": "https://arxiv.org/pdf/2110.09465"
+      }
+    ],
+    "detailsSummary": "Details and sources",
+    "blocks": [
+      {
+        "title": "What a solution would give",
+        "items": [
+          [
+            "The critical temperature of the square-lattice XY model would be a specific number."
+          ],
+          [
+            "The existence proof does not provide it. Numerical estimates are not the missing theorem."
+          ]
+        ]
+      },
+      {
+        "title": "Sources",
+        "wide": true,
+        "sources": true,
+        "items": [
+          [
+            "Diederik van Engelenburg and Marcin Lis, “An elementary proof of phase transition in the planar XY model”, arXiv:2110.09465 ",
+            {
+              "link": "source",
+              "href": "https://arxiv.org/pdf/2110.09465"
+            },
+            ". They obtain a power-law lower bound on the two-point function at low temperature, first proved by Fröhlich and Spencer, and thus a BKT transition. The argument does not evaluate the critical temperature."
+          ]
+        ]
+      }
+    ]
+  },
+  "lorenz-attractor-largest-lyapunov-exponent": {
+    "overline": "Use cases if solved",
+    "hero": {
+      "figure": "SRB",
+      "caption": [
+        "The page asks for the largest Lyapunov exponent of the classical Lorenz attractor, the average growth rate of perturbations under its physical measure. Oeri and Goluskin bound a different quantity: the largest exponent among all trajectories in a region. For the Lorenz system their upper bounds match some trajectory to five digits. That trajectory is not identified with the attractor average. ",
+        {
+          "link": "arXiv:2212.07565",
+          "href": "https://arxiv.org/pdf/2212.07565"
+        }
+      ],
+      "headline": "An enclosure would pin the attractor’s exponent, not the maximum over all orbits.",
+      "sentence": "Their method is sharp for the maximal exponent. The page asks for the SRB exponent. Closing one does not automatically close the other."
+    },
+    "cards": [
+      {
+        "icon": "curve",
+        "figure": "SRB",
+        "title": "Lorenz",
+        "sentence": "The maximal Lyapunov exponent over trajectories has certified upper bounds in their computations. The attractor’s almost-everywhere exponent is the number the page asks to enclose.",
+        "sourceLabel": "Oeri and Goluskin ↗",
+        "sourceHref": "https://arxiv.org/pdf/2212.07565"
+      }
+    ],
+    "detailsSummary": "Details and sources",
+    "blocks": [
+      {
+        "title": "What a solution would give",
+        "items": [
+          [
+            "The SRB Lyapunov exponent of the classical Lorenz parameters would sit in a proved interval."
+          ],
+          [
+            "A bound on the largest exponent over every trajectory is a different theorem. Their five-digit sharpness is for that maximum."
+          ]
+        ]
+      },
+      {
+        "title": "Sources",
+        "wide": true,
+        "sources": true,
+        "items": [
+          [
+            "Hans Oeri and David Goluskin, “Convex computation of maximal Lyapunov exponents”, arXiv:2212.07565 ",
+            {
+              "link": "source",
+              "href": "https://arxiv.org/pdf/2212.07565"
+            },
+            ". They compute upper bounds on the maximal Lyapunov exponent among all trajectories. For the Lorenz system the bounds are sharp to at least five digits, matched by trajectories that nearly attain them. The page asks for the physical-measure exponent on the attractor."
+          ]
+        ]
+      }
+    ]
+  },
+  "honeycomb-lattice-monomer-dimer-entropy": {
+    "overline": "Use cases if solved",
+    "hero": {
+      "figure": "no formula",
+      "caption": [
+        "The page asks for the entropy of monomer-dimer coverings of the honeycomb lattice at monomer activity 1. Li, Liu, and Wang call the monomer-dimer model one of the most well-known unsolved lattice models and study this case by a tensor-network approximation. They do not give a closed form. ",
+        {
+          "link": "arXiv:2609.07899",
+          "href": "https://arxiv.org/pdf/2609.07899"
+        }
+      ],
+      "headline": "An exact value would replace the numerical tensor-network estimate.",
+      "sentence": "Pure dimers on the honeycomb lattice are a different, solved count. This page is the monomer-dimer mixture. A formula would not by itself change a materials process."
+    },
+    "cards": [
+      {
+        "icon": "cluster",
+        "figure": "no formula",
+        "title": "Honeycomb",
+        "sentence": "The monomer-dimer model at equal activities has no closed form in their account. Their tensor network is a numerical study of that unsolved model.",
+        "sourceLabel": "Li, Liu, and Wang ↗",
+        "sourceHref": "https://arxiv.org/pdf/2609.07899"
+      }
+    ],
+    "detailsSummary": "Details and sources",
+    "blocks": [
+      {
+        "title": "What a solution would give",
+        "items": [
+          [
+            "The growth rate of monomer-dimer configurations on the honeycomb lattice would be an exact number or a closed form."
+          ],
+          [
+            "The 2026 paper studies the model numerically. It presents the model as unsolved."
+          ]
+        ]
+      },
+      {
+        "title": "Sources",
+        "wide": true,
+        "sources": true,
+        "items": [
+          [
+            "Li, Liu, and Wang, “Tensor network investigation of the monomer-dimer model on the honeycomb lattice”, arXiv:2609.07899 ",
+            {
+              "link": "source",
+              "href": "https://arxiv.org/pdf/2609.07899"
+            },
+            ". “The monomer-dimer model is one of the most well-known unsolved lattice models.” They treat dimer and monomer activities equal to 1 on the honeycomb lattice by a tensor network, not by an exact solution."
+          ]
+        ]
+      }
+    ]
+  },
+  "pythagorean-three-body-problem-escape-proof": {
+    "overline": "Use cases if solved",
+    "hero": {
+      "figure": "escape",
+      "caption": [
+        "The page asks for a proof that, in Burrau’s Newtonian Pythagorean problem, the mass-3 body escapes forever while the masses 4 and 5 stay bound, with no collision. Boekholt, Moerman, and Portegies Zwart obtain converged numerical solutions of a relativistic variant. At low total mass the motion matches Newton in their runs. Convergence of a code is not a proof for all future time. ",
+        {
+          "link": "arXiv:2109.07013",
+          "href": "https://arxiv.org/pdf/2109.07013"
+        }
+      ],
+      "headline": "A proof would certify permanent escape, not another converged integration.",
+      "sentence": "Their reversibility test checks a numerical trajectory. The page asks for an enclosure up to some time and a theorem that the enclosure implies escape thereafter."
+    },
+    "cards": [
+      {
+        "icon": "atom",
+        "figure": "escape",
+        "title": "Three bodies",
+        "sentence": "The Newtonian initial data are the 3–4–5 triangle at rest. The 2021 paper reports definitive numerical outcomes for a relativistic scaling of that problem. The escape statement on the page is still a proof question.",
+        "sourceLabel": "Boekholt, Moerman, Portegies Zwart ↗",
+        "sourceHref": "https://arxiv.org/pdf/2109.07013"
+      }
+    ],
+    "detailsSummary": "Details and sources",
+    "blocks": [
+      {
+        "title": "What a solution would give",
+        "items": [
+          [
+            "The Newtonian solution would be shown collision-free, with the lightest body going to infinity and the other two staying a bounded distance apart."
+          ],
+          [
+            "A converged floating-point integration, even one that reverses, is not that theorem."
+          ]
+        ]
+      },
+      {
+        "title": "Sources",
+        "wide": true,
+        "sources": true,
+        "items": [
+          [
+            "Boekholt, Moerman, and Portegies Zwart, “The relativistic Pythagorean three-body problem”, arXiv:2109.07013 ",
+            {
+              "link": "source",
+              "href": "https://arxiv.org/pdf/2109.07013"
+            },
+            ". They extend an arbitrary-precision N-body code with post-Newtonian terms and obtain solutions that pass a time-reversibility test. For a unit mass at most 10 solar masses, “the system behavior is indistinguishable from Newton’s equations of motion.” The page asks for a proof of permanent escape in the Newtonian problem."
+          ]
+        ]
+      }
+    ]
+  },
+  "wpc-mumford-tate-conjecture": {
+    "overline": "Use cases if solved",
+    "hero": {
+      "figure": "equivalent",
+      "caption": [
+        "The page asks whether, for an abelian variety over a number field, the identity component of the Zariski closure of the ℓ-adic Galois image equals the Mumford–Tate group. Ullmo and Yafaev formulate generalised Mumford–Tate, isogeny, and Shafarevich conjectures and prove the three are equivalent. A proof of one is a proof of the other two. ",
+        {
+          "link": "arXiv:1209.0947",
+          "href": "https://arxiv.org/pdf/1209.0947"
+        }
+      ],
+      "headline": "A proof of their Mumford–Tate form would prove the two equivalent conjectures.",
+      "sentence": "The equivalence is the concrete consequence in the paper. It does not evaluate a Galois representation for a named curve, and it is not an engineering saving."
+    },
+    "cards": [
+      {
+        "icon": "fields",
+        "figure": "equivalent",
+        "title": "Three conjectures",
+        "sentence": "Ullmo and Yafaev prove that their generalised Mumford–Tate, isogeny, and Shafarevich conjectures are equivalent. The page is the Mumford–Tate comparison for abelian varieties.",
+        "sourceLabel": "Ullmo and Yafaev ↗",
+        "sourceHref": "https://arxiv.org/pdf/1209.0947"
+      }
+    ],
+    "detailsSummary": "Details and sources",
+    "blocks": [
+      {
+        "title": "What a solution would give",
+        "items": [
+          [
+            "A proof of the Mumford–Tate comparison, in the generalised form they study, would also prove the generalised isogeny and Shafarevich conjectures."
+          ],
+          [
+            "The paper proves the equivalence. It does not prove any one of the three."
+          ]
+        ]
+      },
+      {
+        "title": "Sources",
+        "wide": true,
+        "sources": true,
+        "items": [
+          [
+            "Emmanuel Ullmo and Andrei Yafaev, “Mumford-Tate and generalised Shafarevich conjectures”, arXiv:1209.0947 ",
+            {
+              "link": "source",
+              "href": "https://arxiv.org/pdf/1209.0947"
+            },
+            ". Abstract: they formulate generalised isogeny, Mumford–Tate, and Shafarevich conjectures and prove that they are equivalent."
+          ]
+        ]
+      }
+    ]
+  },
+  "wpc-final-state-conjecture": {
+    "overline": "Use cases if solved",
+    "hero": {
+      "figure": "small spin",
+      "caption": [
+        "The page asks whether generic asymptotically flat vacuum data evolve into finitely many Kerr black holes plus radiation. Klainerman and Szeftel, arXiv:2104.11857, prove nonlinear stability of Kerr for small angular momentum. That is one Kerr black hole with slow rotation, not the general final state. ",
+        {
+          "link": "arXiv:2104.11857",
+          "href": "https://arxiv.org/pdf/2104.11857"
+        }
+      ],
+      "headline": "A proof would describe the end state of generic vacuum collapse.",
+      "sentence": "Small-spin stability of a single Kerr black hole is a theorem. The page asks for generic data and any finite number of black holes. It would not change a measured waveform by itself."
+    },
+    "cards": [
+      {
+        "icon": "atom",
+        "figure": "small spin",
+        "title": "Kerr",
+        "sentence": "Stability is proved when the angular momentum is small. The final-state conjecture on the page allows any finite collection of Kerr black holes moving apart, plus radiation.",
+        "sourceLabel": "Klainerman and Szeftel ↗",
+        "sourceHref": "https://arxiv.org/pdf/2104.11857"
+      }
+    ],
+    "detailsSummary": "Details and sources",
+    "blocks": [
+      {
+        "title": "What a solution would give",
+        "items": [
+          [
+            "Generic asymptotically flat vacuum data would evolve to finitely many Kerr black holes plus gravitational radiation."
+          ],
+          [
+            "The small-angular-momentum theorem would remain the proved special case of one slowly rotating black hole."
+          ]
+        ]
+      },
+      {
+        "title": "Sources",
+        "wide": true,
+        "sources": true,
+        "items": [
+          [
+            "Sergiu Klainerman and Jérémie Szeftel, “Kerr stability for small angular momentum”, arXiv:2104.11857 ",
+            {
+              "link": "source",
+              "href": "https://arxiv.org/pdf/2104.11857"
+            },
+            ". The title states the proved range: small angular momentum. The page’s final-state conjecture is the evolution of generic data, not only that range."
+          ]
+        ]
+      }
+    ]
   }
 }

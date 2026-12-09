@@ -58,6 +58,68 @@ Status of the “Use cases if solved” block. Date of this table: 2026-12-08. P
 | wp-do-siegel-zeros-exist | Siegel zeros | /p/wp-do-siegel-zeros-exist | done | 1 | no Siegel zero | yes | 2026-12-08 | Audit: same Notices link swap as the abc entry. The q ≡ 3 (mod 4) sentence is in that PDF. |
 | OpenQuantumProblem13.mutuallyUnbiasedBases | Mutually unbiased bases | /p/OpenQuantumProblem13.mutuallyUnbiasedBases | done | 1 | prime power | yes | 2026-12-08 | Wocjan–Beth. Prime powers are settled; other dimensions are open. Dimension 6 has its own page. |
 
-Total entries: 50.
+| ComplexityTheory.NP_ne_coNP | NP ≠ coNP | /p/ComplexityTheory.NP_ne_coNP | done | 1 | P ≠ NP | yes | 2026-12-09 | Arora–Barak: the inequality implies P ≠ NP. No key length. |
+| ElliottHalberstamConjecture.elliott_halberstam | Elliott–Halberstam conjecture | /p/ElliottHalberstamConjecture.elliott_halberstam | done | 1 | ≤ 12 | yes | 2026-12-09 | Maynard’s EH bound. Polymath: 246 unconditional, 6 only under generalized EH. Not twin primes. |
+| Schanuel.schanuel_conjecture | Schanuel’s conjecture | /p/Schanuel.schanuel_conjecture | done | 1 | e and π | yes | 2026-12-09 | Waldschmidt: n = 2 gives algebraic independence of e and π. n = 1 is Hermite–Lindemann. |
+| RamseyNumbers.ramsey_number_five_five | R(5,5) | /p/RamseyNumbers.ramsey_number_five_five | done | 1 | 43–46 | yes | 2026-12-09 | Angeltveit–McKay 2026 upper bound 46. Exoo 1989 lower bound 43. |
+| wpc-omv-conjecture | Online Boolean matrix–vector conjecture | /p/wpc-omv-conjecture | done | 1 | n^{3−ε} | yes | 2026-12-09 | Henzinger–Krinninger–Nanongkai–Saranurak. Williams’s algorithm is only a log factor faster. |
+| JacobianConjecture.jacobian_conjecture_two_variables | Jacobian conjecture, two variables | /p/JacobianConjecture.jacobian_conjecture_two_variables | done | 1 | n = 2 | yes | 2026-12-09 | 2026 counterexample is dimension ≥ 3. Moh: degrees ≤ 100 in the plane are known. |
+| InscribedSquare.inscribed_square_problem | Inscribed square problem | /p/InscribedSquare.inscribed_square_problem | done | 1 | Jordan curve | yes | 2026-12-09 | Greene–Lobb: smooth case settled, continuous case open. No engineering system named. |
+| wpc-weak-cosmic-censorship | Weak cosmic censorship | /p/wpc-weak-cosmic-censorship | done | 1 | generic data | yes | 2026-12-09 | Dafermos. Christodoulou’s theorem is the spherical scalar field. No detector number. |
+| PerfectNumbers.odd_perfect_number_conjecture | Odd perfect numbers | /p/PerfectNumbers.odd_perfect_number_conjecture | done | 1 | 10^1500 | yes | 2026-12-09 | Ochem–Rao published bound. Unpublished later computations are not shown. |
+| ArtinPrimitiveRootsConjecture.artin_primitive_roots.parts.i | Artin’s primitive root conjecture | /p/ArtinPrimitiveRootsConjecture.artin_primitive_roots.parts.i | done | 1 | density > 0 | yes | 2026-12-09 | Hooley under RH. Heath-Brown: infinitude fails for at most two primes. |
+| Mandelbrot.MLC | Mandelbrot local connectivity | /p/Mandelbrot.MLC | done | 1 | locally connected | yes | 2026-12-09 | Benini: MLC implies density of hyperbolicity for z^2 + c. |
+| InverseGalois.inverse_galois_problem | Inverse Galois problem | /p/InverseGalois.inverse_galois_problem | done | 1 | every group | yes | 2026-12-09 | Audit: PSL_2(F_27) was realized in 2022 (Dieulefait–Florit–Vila). Card now uses Sz(8) from Zywina’s August 2025 list. |
+
+| wpc-berman-hartmanis-conjecture | Berman–Hartmanis conjecture | /p/wpc-berman-hartmanis-conjecture | done | 1 | P ≠ NP | yes | 2026-12-09 | Agrawal: implies P ≠ NP. Mahaney already rules out sparse complete sets. |
+| wpc-evasiveness-conjecture | Evasiveness conjecture | /p/wpc-evasiveness-conjecture | done | 1 | all edges | yes | 2026-12-09 | Prime-power case is Kahn–Saks–Sturtevant. No system named. |
+| LittlewoodConjecture.littlewood_conjecture | Littlewood conjecture | /p/LittlewoodConjecture.littlewood_conjecture | done | 1 | dimension 0 | yes | 2026-12-09 | Exceptions have dimension 0. Almost every pair is already settled. |
+| ReconstructionConjecture.reconstruction_conjecture | Reconstruction conjecture | /p/ReconstructionConjecture.reconstruction_conjecture | done | 1 | 13 vertices | yes | 2026-12-09 | Audit: Theorem 3.1 is for at least 4 vertices, part (a) at most 13. No chemical-database claim. |
+| BealConjecture.beal_conjecture | Beal conjecture | /p/BealConjecture.beal_conjecture | done | 1 | $1 million | yes | 2026-12-09 | Prize, not an industrial saving. Equal exponents are Fermat, already proved. |
+| EllipticCurveRank.RatEllipticCurve.unbounded_rank_conjecture | Unbounded elliptic ranks | /p/EllipticCurveRank.RatEllipticCurve.unbounded_rank_conjecture | done | 1 | rank ≥ n | yes | 2026-12-09 | Page says unbounded. The same paper’s model says finitely many ranks above 21. |
+| Irrational.irrational_e_plus_pi | Is e + π irrational? | /p/Irrational.irrational_e_plus_pi | done | 1 | e + π | yes | 2026-12-09 | Still open. No engineering figure. |
+| square-lattice-saw-connective-constant | Square-lattice connective constant | /physics/p/square-lattice-saw-connective-constant | done | 1 | no formula | yes | 2026-12-09 | Published ceiling is Couronné. Tomar 2026 is an unrefereed tighter claim. |
+| lieb-oxford-inequality-optimal-constant | Lieb–Oxford constant | /physics/p/lieb-oxford-inequality-optimal-constant | done | 1 | 1.58 | yes | 2026-12-09 | Refereed ceiling 1.58. Pálsson 8 Dec 2026 is a preprint. |
+| wpc-heesch-problem | Heesch’s problem | /p/wpc-heesch-problem | done | 1 | Heesch 6 | yes | 2026-12-09 | Bašić. Hyperbolic plane is already unbounded. |
+| VizingConjecture.vizing_conjecture | Vizing’s conjecture | /p/VizingConjecture.vizing_conjecture | done | 1 | γ(G)γ(H) | yes | 2026-12-09 | Domination of Cartesian products. No facility-location claim. |
+| Rule30.centerColumn_frequency_half | Rule 30 center-column frequency | /p/Rule30.centerColumn_frequency_half | done | 1 | 1/2 | yes | 2026-12-09 | One of three prize questions. The $30,000 is not assigned to this question alone. |
+| wpc-sha-finite | Finiteness of Sha | /p/wpc-sha-finite | done | 1 | |Sha| | yes | 2026-12-09 | Wiles: conjectured finite, not known in general. Does not evaluate the order. |
+
+| GracefulLabeling.graceful_tree_conjecture | Graceful tree conjecture | /p/GracefulLabeling.graceful_tree_conjecture | done | 1 | degree 3 | yes | 2026-12-09 | Audit: Gallian records an MPLS use. A proof is not claimed to change those platforms. 2022 arXiv claims are not a proof. |
+| TotalColoringConjecture.total_coloring_conjecture | Total coloring conjecture | /p/TotalColoringConjecture.total_coloring_conjecture | done | 1 | Δ + 2 | yes | 2026-12-09 | Molloy–Reed constant is 10^26, not 2. No scheduling system. |
+| BatemanHornConjecture.bateman_horn_conjecture | Bateman–Horn conjecture | /p/BatemanHornConjecture.bateman_horn_conjecture | done | 1 | only APs | yes | 2026-12-09 | Audit: authors are Aletheia-Zomlefer, Fukshansky, and Garcia. Only Dirichlet’s theorem is proved. |
+| HardyLittlewood.first_hardy_littlewood_conjecture | First Hardy–Littlewood conjecture | /p/HardyLittlewood.first_hardy_littlewood_conjecture | done | 1 | the count | yes | 2026-12-09 | Asymptotic, not bounded gaps. Incompatible with the second conjecture. |
+| Schinzel.schinzel_conjecture | Schinzel’s hypothesis H | /p/Schinzel.schinzel_conjecture | done | 1 | infinitely often | yes | 2026-12-09 | Qualitative form. The asymptotic is Bateman–Horn. |
+| Dickson.dickson_conjecture | Dickson’s conjecture | /p/Dickson.dickson_conjecture | done | 1 | linear | yes | 2026-12-09 | Infinitude for linear tuples. One polynomial is Dirichlet. |
+| wpc-entropy-influence-conjecture | Fourier entropy-influence conjecture | /p/wpc-entropy-influence-conjecture | done | 1 | C · I(f) | yes | 2026-12-09 | 2023 theorem still has an extra sum. No learning-system claim. |
+| wpc-list-edge-colouring-conjecture | List edge-coloring conjecture | /p/wpc-list-edge-colouring-conjecture | done | 1 | χ′(G) | yes | 2026-12-09 | Kahn: asymptotic to the fractional index. Exact equality is open. |
+| cubic-lattice-bond-percolation-threshold | Cubic bond percolation | /physics/p/cubic-lattice-bond-percolation-threshold | done | 1 | ≤ 0.3473 | yes | 2026-12-09 | Comparison with the triangular lattice. Numerical estimates are not the bound. |
+| klarner-constant-polyomino-growth | Klarner’s constant | /physics/p/klarner-constant-polyomino-growth | done | 1 | ≤ 4.5252 | yes | 2026-12-09 | Exact value unknown. Later unrefereed certificates are not the ceiling. |
+| Exponentials.four_exponentials_conjecture | Four exponentials conjecture | /p/Exponentials.four_exponentials_conjecture | done | 1 | trivial | yes | 2026-12-09 | Waldschmidt. Weaker than Schanuel. No engineering constant. |
+| Bunyakovsky.bunyakovsky_conjecture | Bunyakovsky conjecture | /p/Bunyakovsky.bunyakovsky_conjecture | done | 1 | degree > 1 | yes | 2026-12-09 | Audit: hero figure is degree > 1, matching the open quadratic and cubic cases. |
+| PrimesAndPerfectSquares.infinite_prime_sq_add_one | Primes of the form n² + 1 | /p/PrimesAndPerfectSquares.infinite_prime_sq_add_one | done | 1 | n² + 1 | yes | 2026-12-09 | Audit: the conditional count is (0.68640…) Li(√(x−1)), as in the survey. |
+
+| wpc-separating-words | Separating words | /p/wpc-separating-words | done | 1 | n^{1/3} | yes | 2026-12-09 | Audit: card keeps Chase’s O(n^{1/3} log^7 n). 2026 preprints claiming fewer states are labeled as preprints. |
+| wpc-x-plus-y-sorting | X + Y sorting | /p/wpc-x-plus-y-sorting | done | 1 | o(n² log n) | yes | 2026-12-09 | Fredman’s O(n²) comparisons are not a RAM algorithm. |
+| wpc-mortality-2x2 | 2×2 matrix mortality | /p/wpc-mortality-2x2 | done | 1 | 2×2 | yes | 2026-12-09 | Decidable with at most one invertible matrix. 3×3 is undecidable. |
+| wpc-final-state-conjecture | Final state conjecture | /p/wpc-final-state-conjecture | done | 1 | small spin | yes | 2026-12-09 | Kerr stability for small angular momentum is proved. Generic data remain the conjecture. Nivat was removed: the built catalog lists it as known. |
+| Hall.hall_conjecture | Hall’s conjecture | /p/Hall.hall_conjecture | done | 1 | > 46.6 | yes | 2026-12-09 | Elkies’s constraint on any bound. Not a proof of abc. |
+| deep-water-stokes-wave-limiting-steepness | Extreme Stokes steepness | /physics/p/deep-water-stokes-wave-limiting-steepness | done | 1 | 0.14106… | yes | 2026-12-09 | Quoted numerical limit. The 120° corner is a different theorem. |
+| two-electron-atom-critical-nuclear-charge | Critical nuclear charge | /physics/p/two-electron-atom-critical-nuclear-charge | done | 1 | Zc | yes | 2026-12-09 | Burton’s digits are numerical. The page asks for an enclosure. |
+| planar-xy-model-bkt-temperature | XY critical temperature | /physics/p/planar-xy-model-bkt-temperature | done | 1 | Tc | yes | 2026-12-09 | Transition proved. The temperature is not evaluated. |
+| lorenz-attractor-largest-lyapunov-exponent | Lorenz Lyapunov exponent | /physics/p/lorenz-attractor-largest-lyapunov-exponent | done | 1 | SRB | yes | 2026-12-09 | Oeri–Goluskin bound the maximum over trajectories, not the SRB average. |
+| honeycomb-lattice-monomer-dimer-entropy | Honeycomb monomer-dimer entropy | /physics/p/honeycomb-lattice-monomer-dimer-entropy | done | 1 | no formula | yes | 2026-12-09 | Called unsolved. Tensor network is not a closed form. |
+| pythagorean-three-body-problem-escape-proof | Pythagorean three-body problem | /physics/p/pythagorean-three-body-problem-escape-proof | done | 1 | escape | yes | 2026-12-09 | Converged integrations are not a proof of permanent escape. |
+| wpc-mumford-tate-conjecture | Mumford–Tate conjecture | /p/wpc-mumford-tate-conjecture | done | 1 | equivalent | yes | 2026-12-09 | Ullmo–Yafaev: three generalised conjectures are equivalent. None is proved there. |
+
+Total entries: 100.
 
 The k-server conjecture was not added. A 2026 preprint (arXiv:2609.15979) claims the work-function algorithm is k-competitive.
+
+
+The sausage conjecture was not added. A December 2026 preprint (arXiv:2612.12173) claims a proof for every dimension at least 5.
+Kaplansky’s idempotent conjecture was not added. The page states it for a general coefficient ring, and the statement fails in positive characteristic.
+Resolution of singularities in positive characteristic was not added. On 6 December 2026 Bhatt and Kollár posted an anonymous Lean development that claims a proof.
+The Hilbert-space invariant subspace problem was not added. A December 2026 note claims a bounded operator on ℓ² with no nontrivial closed invariant subspace.
+
+Planned candidates for entries 63–100, not written in this batch: weak BSD over Q; BSD over number fields; resolution of singularities in positive characteristic; Hardy–Littlewood prime tuples; Bateman–Horn; Schinzel’s hypothesis H; Dickson’s conjecture; Bunyakovsky; Beal; Littlewood’s conjecture on Diophantine approximation; the reconstruction conjecture; Vizing’s conjecture; the total coloring conjecture; the graceful tree conjecture; unbounded ranks of elliptic curves; Hall’s conjecture; the Kaplansky idempotent conjecture; Rule 30 equal frequency; the Bloch–Kato conjecture; local Langlands for general reductive groups; finiteness of Sha; the generalized Ramanujan conjecture; strong cosmic censorship; homological mirror symmetry; the SYZ conjecture; the Mumford–Tate conjecture; the Berman–Hartmanis conjecture; the evasiveness conjecture; the entropy–influence conjecture; the list edge-coloring conjecture; Heesch’s problem; the separating words problem; the four exponentials conjecture; irrationality of e + π; cubic-lattice bond percolation; the connective constant of self-avoiding walks on the square lattice; the Lieb–Oxford constant; the Klarner constant for polyominoes. Mahler’s conjecture and the restriction conjecture stay off the list because 2026 manuscripts claim them.
