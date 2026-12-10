@@ -70,3 +70,64 @@ Five entries were corrected against the papers named in the review. HTTP status 
 Counts: OK 38, fixed 12, removed 0. Entries remaining: 50. The five rows above are a later pass and are not in that count.
 
 Nothing was removed. The k-server conjecture stays off this list; arXiv:2609.15979 claims the work-function algorithm is k-competitive and was not added.
+
+## Batch 2 Audit (Problems 51–100)
+
+Date: 2026-12-09. Each of the 50 new entries was checked against the built catalog (open or unformalized, or a physics problem file) and against the cited page or PDF. Every cited URL returned HTTP 200 on a retry where the first request timed out (Waldschmidt’s notes). No entry was replaced: none of these 50 statements was proved or disproved in 2025–2026 in the form the page asks.
+
+Counts: OK 43, fixed 7, replaced 0. Entries in `content/use-cases.json`: 100.
+
+| Problem id | Verdict | What changed |
+| --- | --- | --- |
+| ComplexityTheory.NP_ne_coNP | OK | Arora–Barak: NP ≠ coNP implies P ≠ NP. Theorem 5.6 collapses the hierarchy when a level equals its complement. |
+| ElliottHalberstamConjecture.elliott_halberstam | OK | Maynard: lim inf gap ≤ 12 under Elliott–Halberstam. Polymath: 246 unconditional, 6 under the generalized conjecture, 12 not improved under the ordinary one. |
+| Schanuel.schanuel_conjecture | OK | Waldschmidt: n = 2 with 1 and iπ is algebraic independence of e and π. The notes loaded. |
+| RamseyNumbers.ramsey_number_five_five | OK | Angeltveit–McKay, Journal of Graph Theory 2026: R(5,5) ≤ 46. Exoo 1989: ≥ 43. Still the published interval. |
+| wpc-omv-conjecture | OK | Conjecture: no O(n^{3−ε}) online Boolean matrix–vector algorithm. Williams: O(n^3 / log^2 n). |
+| JacobianConjecture.jacobian_conjecture_two_variables | OK | The 2026 three-variable counterexample leaves n = 2 open. Moh: degrees ≤ 100 in the plane are known. |
+| InscribedSquare.inscribed_square_problem | OK | Greene–Lobb: the continuous case remains open. |
+| wpc-weak-cosmic-censorship | OK | Dafermos’s statement of complete null infinity. Christodoulou’s theorem is the spherical scalar field. |
+| PerfectNumbers.odd_perfect_number_conjecture | OK | Ochem–Rao, published: N > 10^{1500}. Later computations on the project page are not a refereed replacement. |
+| ArtinPrimitiveRootsConjecture.artin_primitive_roots.parts.i | OK | Hooley under his Riemann hypothesis. Heath-Brown: at most two exceptional primes for infinitude. |
+| Mandelbrot.MLC | OK | Benini: MLC implies density of hyperbolicity for z^2 + c. |
+| InverseGalois.inverse_galois_problem | fixed | Wittenberg’s July 2022 notes call PSL_2(F_27) open. Dieulefait, Florit, and Vila (2022) realized PSL_2(F_{3^3}). The card now cites Zywina’s August 2025 list, which still includes Sz(8). |
+| wpc-berman-hartmanis-conjecture | OK | Agrawal, Proposition 3.5 and Mahaney’s Theorem 3.7. |
+| wpc-evasiveness-conjecture | OK | Karp’s conjecture in Miller’s notes. Prime-power case is Kahn–Saks–Sturtevant. Rivest–Vuillemin: Ω(n²). |
+| LittlewoodConjecture.littlewood_conjecture | OK | Theorem 1.5: exceptions have Hausdorff dimension 0. |
+| ReconstructionConjecture.reconstruction_conjecture | fixed | Theorem 3.1 is stated for at least 4 vertices. Part (a) is at most 13 vertices. The card no longer says 3 to 13. |
+| BealConjecture.beal_conjecture | OK | Beal Bank: unsolved, $1,000,000, AMS. |
+| EllipticCurveRank.RatEllipticCurve.unbounded_rank_conjecture | OK | Folklore unbounded rank. The model’s prediction is rank at most 21 for all but finitely many curves. |
+| Irrational.irrational_e_plus_pi | OK | arXiv:2606.17303 states that irrationality of e + π remains open and does not claim a proof. |
+| square-lattice-saw-connective-constant | OK | Couronné: μ ≤ 2.662342426, published 2025. Jensen: μ > 2.625622. Tomar’s tighter claim stays off the card. |
+| lieb-oxford-inequality-optimal-constant | OK | Lewin–Lieb–Seiringer: numerical ceiling 1.58, lower bound above 1.44. Pálsson’s December 2026 claim is labeled a preprint. |
+| wpc-heesch-problem | OK | Bašić: a figure of Heesch number 6. Euclidean boundedness remains open. The hyperbolic plane is a different theorem. |
+| VizingConjecture.vizing_conjecture | OK | Conjecture γ(G □ H) ≥ γ(G)γ(H). Claw-free factor is a proved class in the survey. |
+| Rule30.centerColumn_frequency_half | OK | Wolfram: $30,000 for three questions. Equal frequency is one of them. |
+| wpc-sha-finite | OK | Wiles: Sha is conjectured finite and not known in general. |
+| GracefulLabeling.graceful_tree_conjecture | fixed | Gallian, 6 November 2026, still says the conjecture is open for maximum degree 3. The sentence that the survey names no network system was removed: the same survey cites MPLS routing. A proof is not claimed to change those platforms. |
+| TotalColoringConjecture.total_coloring_conjecture | OK | Conjecture Δ + 2. Molloy–Reed: Δ + 10^{26} for large Δ. No published replacement of that constant. |
+| BatemanHornConjecture.bateman_horn_conjecture | fixed | The caption named “Knuth.” The authors are Aletheia-Zomlefer, Fukshansky, and Garcia. The only proved case is still the prime-number theorem for arithmetic progressions. |
+| HardyLittlewood.first_hardy_littlewood_conjecture | OK | Asymptotic for prime constellations. Incompatible with the second conjecture. |
+| Schinzel.schinzel_conjecture | OK | Hypothesis H is the qualitative statement in the survey. |
+| Dickson.dickson_conjecture | OK | Infinitude for admissible linear systems. One polynomial is Dirichlet. |
+| wpc-entropy-influence-conjecture | OK | Conjecture Ent(f) < c I(f). Theorem: an extra sum Σ I_k(f) log(1/I_k(f)). |
+| wpc-list-edge-colouring-conjecture | OK | Kahn: χ′_ℓ ∼ χ′_* as the fractional index tends to infinity. Exact equality remains the conjecture. |
+| cubic-lattice-bond-percolation-threshold | OK | The paper’s comparison p_c(Z^3) ≤ p_c(triangular) ≤ 0.3473. No sharper proved ceiling was found to replace it. |
+| klarner-constant-polyomino-growth | OK | Barequet–Shalah, Algorithmica 2022: λ_2 ≤ 4.5252. Exact value still unknown. |
+| Exponentials.four_exponentials_conjecture | OK | Waldschmidt: a homogeneous quadratic relation among logs is trivial. The example (log 2)(log 9) = (log 4)(log 3) is in the notes. |
+| Bunyakovsky.bunyakovsky_conjecture | fixed | Hero figure changed from “quadratics” to “degree > 1.” The survey says the conjecture is open for quadratic and cubic polynomials. |
+| PrimesAndPerfectSquares.infinite_prime_sq_add_one | fixed | The conditional count is (0.68640…) Li(√(x−1)), the identity in the survey, not Li(√x). |
+| wpc-separating-words | fixed | The card keeps Chase’s published O(n^{1/3} log^7 n). Xu (arXiv:2609.08191) and Bathie (arXiv:2612.13417) are labeled as 2026 preprints. Bathie’s note says the proof was model-written and not fully checked. |
+| wpc-x-plus-y-sorting | OK | Classic unsolved o(n² log n) RAM question. Fredman: O(n²) comparisons. |
+| wpc-mortality-2x2 | OK | Heckman: decidable with at most one invertible matrix. Undecidable for 3×3. |
+| Hall.hall_conjecture | OK | D’Mello: ratios conjectured bounded. Elkies: any bound exceeds 46.6. |
+| deep-water-stokes-wave-limiting-steepness | OK | Quoted numerical steepness 0.14106348398…. Not a proved enclosure. |
+| two-electron-atom-critical-nuclear-charge | OK | Burton’s digits 0.91102822407725573(4) are numerical. |
+| planar-xy-model-bkt-temperature | OK | Power-law lower bound. No critical temperature is evaluated. |
+| lorenz-attractor-largest-lyapunov-exponent | OK | Oeri–Goluskin: maximal exponent over trajectories, sharp to five digits. The page asks for the SRB average. |
+| honeycomb-lattice-monomer-dimer-entropy | OK | The paper calls the monomer-dimer model an unsolved lattice model. |
+| pythagorean-three-body-problem-escape-proof | OK | For mass below 10 solar masses the relativistic runs match Newton. Convergence is not a proof of permanent escape. |
+| wpc-mumford-tate-conjecture | OK | Ullmo–Yafaev: the three generalised conjectures are equivalent. |
+| wpc-final-state-conjecture | OK | Klainerman–Szeftel: Kerr stability for small angular momentum. The page asks for generic data. |
+
+Checks that did not force a replacement: odd-perfect extensions past 10^{1500} remain unpublished; the cubic bond ceiling 0.3473 is still the comparison proved in the cited paper; Klarner’s 4.5252 is the published square-lattice ceiling; Heesch number 6 is still the Euclidean record; R(5,5) is still 43–46.

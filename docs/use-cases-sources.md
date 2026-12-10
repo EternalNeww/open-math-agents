@@ -318,3 +318,303 @@ Hero is 2048 bits, not Cook’s 200-digit example.
 | Shown | Source | Quoted support |
 | --- | --- | --- |
 | prime power. | Wocjan and Beth. https://arxiv.org/abs/quant-ph/0407081 | Same sentences as the dimension-6 entry: cardinality at most d+1, tomography, quantum key distribution, equality when d is a prime power, and the non-prime-power case open. |
+
+## NP ≠ coNP
+
+| Shown | Source | Quoted support |
+| --- | --- | --- |
+| P ≠ NP. A proof of NP ≠ coNP would separate P from NP. | Arora and Barak, web draft 2007. https://theory.cs.princeton.edu/complexity/book.pdf | “if we can show that NP ≠ coNP then we have shown P ≠ NP.” Theorem 5.6: if Σ^p_i = Π^p_i then PH = Σ^p_i. The chapter sets Σ^p_1 = NP and Π^p_i = co Σ^p_i. |
+
+## Elliott–Halberstam
+
+| Shown | Source | Quoted support |
+| --- | --- | --- |
+| ≤ 12. EH makes Maynard’s gap bound unconditional. It does not prove twin primes. | Maynard, Annals 2015. https://annals.math.princeton.edu/wp-content/uploads/annals-v181-n1-p07-p.pdf Polymath. https://arxiv.org/pdf/1407.4897 | Maynard: under Elliott–Halberstam, lim inf (p_{n+1} − p_n) ≤ 12. Polymath: H_1 ≤ 246 unconditionally, H_1 ≤ 6 under generalized Elliott–Halberstam, and under the ordinary conjecture “we were unable to improve upon Maynard’s bound H_1 ≤ 12.” Parity stops the sieve at 6. |
+
+## Schanuel
+
+| Shown | Source | Quoted support |
+| --- | --- | --- |
+| e and π. Algebraic independence, plus the list beginning e + π, eπ, π^e. | Waldschmidt, CIMPA notes, 2021. https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/IntroductionTranscendentalNumbersPart8.pdf | n = 1 is Hermite–Lindemann. For n = 2, “With x_1 = 1, x_2 = iπ: algebraic independence of e and π.” Next page: algebraic independence of “e + π, eπ, π^e, …”. |
+
+## R(5,5)
+
+| Shown | Source | Quoted support |
+| --- | --- | --- |
+| 43–46. | Angeltveit and McKay. https://arxiv.org/pdf/2409.15709 | Theorem 1.1: R(5,5) ≤ 46. “The lower bound of 43, which was established by Exoo in 1989, is still the best.” |
+
+## Online matrix–vector
+
+| Shown | Source | Quoted support |
+| --- | --- | --- |
+| n^{3−ε}. No truly subcubic OMv algorithm. Conditional dynamic-graph bounds. | Henzinger, Krinninger, Nanongkai, Saranurak. https://arxiv.org/pdf/1511.06773 | Conjecture 1.1: no O(n^{3−ε}) algorithm with error at most 1/3. Williams: O(n^3 / log^2 n). The conjecture implies tight hardness for decremental shortest paths, decremental transitive closure, subgraph connectivity, and d-failure connectivity. |
+
+## Jacobian, two variables
+
+| Shown | Source | Quoted support |
+| --- | --- | --- |
+| n = 2. Dimension 3 and higher have a 2026 counterexample. Degree ≤ 100 in the plane is known. | https://www.ulam.ai/research/jacobian.pdf and https://www.math.purdue.edu/~ttm/jacobian.html | The note: det Jac F = −2 and three points in one fiber, “disproving the Jacobian conjecture in dimension three and, by stabilization, in every dimension at least three.” Moh: the two-variable statement “has been open since 1939,” and it “is true for polynomials of degrees less than or equal to one hundred.” |
+
+## Inscribed square
+
+| Shown | Source | Quoted support |
+| --- | --- | --- |
+| Jordan curve. Continuous case open; smooth case settled. | Greene and Lobb. https://arxiv.org/pdf/2404.05179 | Toeplitz, 1911. Schnirelmann, 1929, for smooth curves. “the general case of continuous curves remains open.” A rectifiable curve inscribes a square when its area is more than half that of a circle of equal diameter. |
+
+## Weak cosmic censorship
+
+| Shown | Source | Quoted support |
+| --- | --- | --- |
+| generic data. Complete null infinity. Spherical scalar field is proved. | Dafermos. https://arxiv.org/pdf/gr-qc/0403032 | “for generic asymptotically flat initial data, solutions to appropriate Einstein-matter systems possess a complete null infinity.” “Christodoulou proves weak cosmic censorship for the collapse of a spherically symmetric self-gravitating scalar field.” |
+
+## Odd perfect numbers
+
+| Shown | Source | Quoted support |
+| --- | --- | --- |
+| 10^1500. The conjecture is that every perfect number is even. | Ochem and Rao, author copy. https://www.lirmm.fr/~ochem/opn/opn.pdf | Theorem 1: an odd perfect number is greater than 10^{1500}. At least 101 prime factors with multiplicity, largest component above 10^{62}. Even perfect numbers are 2^{k−1}(2^k − 1) with 2^k − 1 Mersenne. |
+
+## Artin’s primitive roots
+
+| Shown | Source | Quoted support |
+| --- | --- | --- |
+| density > 0. Hooley under a Riemann hypothesis. Heath-Brown: at most two exceptional primes for infinitude. | Moree. https://arxiv.org/pdf/math/0412262 | Qualitative conjecture: P(g) infinite if g is not a square. Quantitative form: a positive multiple of the Artin constant. Hooley, 1967, under RH for Q(ζ_k, g^{1/k}). Heath-Brown: at most two primes q with P(q) finite. |
+
+## Mandelbrot local connectivity
+
+| Shown | Source | Quoted support |
+| --- | --- | --- |
+| locally connected. Implies density of hyperbolicity for z^2 + c. | Benini. https://arxiv.org/pdf/1709.09869 | “The MLC Conjecture states that the Mandelbrot set is locally connected … it implies density of hyperbolicity in the quadratic family {z^2 + c}.” Yoccoz: local connectivity at parameters that are at most finitely renormalizable. |
+
+## Inverse Galois
+
+| Shown | Source | Quoted support |
+| --- | --- | --- |
+| every group. PSL_2(F_27) was realized in 2022. Sz(8) is on Zywina’s August 2025 list of groups not known to occur. | Wittenberg, 28 July 2022. https://www.ias.edu/sites/default/files/parkcity_wittenberg_0.pdf Dieulefait, Florit, Vila. https://www.mdpi.com/2227-7390/10/12/2048 Zywina, August 2025. https://davidzywina.github.io/papers/smallGalois.pdf | Wittenberg asks whether every finite group is a quotient of Gal(Q̄/Q). Solvable: Shafarevich. Symmetric and alternating: Hilbert. His notes still say PSL_2(F_27) is open. Dieulefait–Florit–Vila, Theorem 5, realize PSL_2(F_{3^3}). Zywina lists Sz(8), order 29120, among simple groups of order at most 10^8 not known to occur. |
+
+## Berman–Hartmanis
+
+| Shown | Source | Quoted support |
+| --- | --- | --- |
+| P ≠ NP. All NP-complete sets are p-isomorphic. Sparse sets are already settled by Mahaney. | Agrawal, 2009. https://cse.iitk.ac.in/users/manindra/survey/Isomorphism-Conjecture.pdf | Proposition 3.5: the conjecture implies P ≠ NP. Theorem 3.7: if P ≠ NP then no sparse set is NP-complete. Known complete sets are paddable. |
+
+## Evasiveness
+
+| Shown | Source | Quoted support |
+| --- | --- | --- |
+| all edges. Prime-power case proved. Ω(n²) for every n. | Miller. https://arxiv.org/pdf/1306.0110 | Karp: every nontrivial monotone graph property is evasive. Unproved, no counterexample. Kahn–Saks–Sturtevant: prime-power number of vertices. Rivest–Vuillemin: Ω(v²). |
+
+## Littlewood
+
+| Shown | Source | Quoted support |
+| --- | --- | --- |
+| dimension 0. Almost every pair already works. | Einsiedler, Katok, Lindenstrauss. https://annals.math.princeton.edu/wp-content/uploads/annals-v164-n2-p04.pdf | Conjecture: lim inf n ‖nu‖ ‖nv‖ = 0 for every real pair. Theorem 1.5: exceptions have Hausdorff dimension 0. Almost every pair holds because almost every u is not badly approximable. |
+
+## Reconstruction
+
+| Shown | Source | Quoted support |
+| --- | --- | --- |
+| 13 vertices. Theorem 3.1 starts at 4 vertices. | McKay. https://arxiv.org/pdf/2102.01942 | Kelly–Ulam: a graph on at least 3 vertices is determined by its deck. Theorem 3.1: “For at least 4 vertices,” and (a) graphs with at most 13 vertices, from the reduced deck. More than 6×10^13 graphs tested. |
+
+## Beal
+
+| Shown | Source | Quoted support |
+| --- | --- | --- |
+| $1 million. Exponents greater than 2 force a common prime factor. Unsolved. | Beal Bank. https://www.bealbank.com/who-we-are/our-founder/the-beal-conjecture/ | The equation A^x + B^y = C^z with exponents > 2. Status unsolved. Prize $1,000,000 held by the AMS for a published proof or counterexample. |
+
+## Unbounded rank
+
+| Shown | Source | Quoted support |
+| --- | --- | --- |
+| rank ≥ n. Folklore says unbounded. The model says finitely many ranks above 21. | Park, Poonen, Voight, Wood. https://arxiv.org/pdf/1602.01431 | Silverman: unbounded rank is a folklore conjecture. Theorem 1.1.1 of the model: with probability 1, all but finitely many ranks are at most 21. |
+
+## e + π
+
+| Shown | Source | Quoted support |
+| --- | --- | --- |
+| e + π. Irrationality still open. | arXiv:2606.17303. https://arxiv.org/pdf/2606.17303 | “The irrationality of e + π remains open, despite the separate transcendence of e and π.” The note does not claim a proof. |
+
+## Square-lattice connective constant
+
+| Shown | Source | Quoted support |
+| --- | --- | --- |
+| no formula. 2.625622 < μ ≤ 2.662342426. Honeycomb is √(2+√2). | Couronné https://arxiv.org/pdf/2211.16146 Jensen https://arxiv.org/pdf/cond-mat/0409381 Duminil-Copin–Smirnov https://arxiv.org/pdf/1007.0575 Tomar https://hexagonmath.org/2611.00474v2 | Couronné’s theorem: μ ≤ 2.662342426. Jensen: 2.625622 < μ. Honeycomb equals √(2+√2). Tomar’s November 2026 preprint claims μ ≤ 2.6586513 and is not the card’s ceiling. |
+
+## Lieb–Oxford constant
+
+| Shown | Source | Quoted support |
+| --- | --- | --- |
+| 1.58 refereed. Lower bound above 1.44. December 2026 preprint claims below about 1.4508. | Lewin, Lieb, Seiringer. https://arxiv.org/pdf/2203.12473 Pálsson. https://arxiv.org/pdf/2612.12980 | Numerical value 1.58, improving 1.64; best constant larger than 1.44. Pálsson, preprint 8 December 2026: claims C_LO < C_0 ≃ 1.4508, with crystal lower bound 1.4442. |
+
+## Heesch
+
+| Shown | Source | Quoted support |
+| --- | --- | --- |
+| Heesch 6. Euclidean upper bound open. Hyperbolic plane unbounded. | Bašić. https://pmc.ncbi.nlm.nih.gov/articles/PMC7812982/ | A figure of Heesch number 6. The question whether finite Euclidean Heesch numbers are bounded “is still open.” Hyperbolic Heesch numbers are unbounded. |
+
+## Vizing
+
+| Shown | Source | Quoted support |
+| --- | --- | --- |
+| γ(G)γ(H). | Brešar, Dorbec, Goddard, Hartnell, Henning, Klavžar. https://users.fmf.uni-lj.si/klavzar/preprints/VizingJGT.pdf | Conjecture 1.1: γ(G □ H) ≥ γ(G)γ(H) for every finite pair. Some classes, including a claw-free factor, are proved. |
+
+## Rule 30 center column
+
+| Shown | Source | Quoted support |
+| --- | --- | --- |
+| 1/2. One of three prize questions. $30,000 covers all three. | Wolfram, 2019. https://writings.stephenwolfram.com/2019/10/announcing-the-rule-30-prizes/ | “$30,000 in prizes for the answers to three basic questions.” One question: do black and white occur on average equally often? The formal limit on the page is 1/2. |
+
+## Tate–Shafarevich
+
+| Shown | Source | Quoted support |
+| --- | --- | --- |
+| |Sha|. Finiteness is conjectured and not known in general. | Wiles. https://www.claymath.org/wp-content/uploads/2022/05/birchswin.pdf | The leading coefficient contains the order of Sha, “a group which is not known in general to be finite although it is conjectured to be so.” |
+
+## Graceful trees
+
+| Shown | Source | Quoted support |
+| --- | --- | --- |
+| degree 3. The conjecture is still open, including maximum degree 3. Gallian records an MPLS use; a proof is not claimed to change those platforms. | Gallian, DS6, 6 November 2026. https://www.combinatorics.org/files/Surveys/ds6/ds6v29-2026.pdf | “Despite the efforts of many, the graceful tree conjecture remains open even for trees with maximum degree 3.” The same paragraph says graceful labelings of trees have been used in MPLS routing platforms. The edition records 2022 arXiv claims and does not mark the conjecture settled. |
+
+## Total coloring
+
+| Shown | Source | Quoted support |
+| --- | --- | --- |
+| Δ + 2. Proved general bound Δ + 10^26 for large Δ. | arXiv:2107.09994. https://arxiv.org/pdf/2107.09994 | Conjecture χ″(G) ≤ Δ(G) + 2. Molloy and Reed: χ″(G) ≤ Δ + 10^26. They say the method does not reach a constant near 2. |
+
+## Bateman–Horn
+
+| Shown | Source | Quoted support |
+| --- | --- | --- |
+| only APs. The asymptotic is proved only for one linear polynomial. | Aletheia-Zomlefer, Fukshansky, and Garcia, arXiv:1807.08899. https://arxiv.org/pdf/1807.08899 | “The only case of the Bateman–Horn conjecture that has been proven is the prime number theorem for arithmetic progressions.” Brun’s sieve gives an upper bound of the same shape. |
+
+## First Hardy–Littlewood
+
+| Shown | Source | Quoted support |
+| --- | --- | --- |
+| the count. Asymptotic for constellations. Incompatible with the second conjecture. | arXiv:1807.08899. https://arxiv.org/pdf/1807.08899 | The first conjecture is the asymptotic, a special case of Bateman–Horn. Hensley and Richards: incompatible with π(x+y) ≤ π(x)+π(y). Most number theorists favor the first. |
+
+## Schinzel hypothesis H
+
+| Shown | Source | Quoted support |
+| --- | --- | --- |
+| infinitely often. Qualitative predecessor of Bateman–Horn. | arXiv:1807.08899. https://arxiv.org/pdf/1807.08899 | Hypothesis H: admissible irreducible polynomials are simultaneously prime for infinitely many n. |
+
+## Dickson
+
+| Shown | Source | Quoted support |
+| --- | --- | --- |
+| linear. Infinitude for admissible linear systems. | arXiv:1807.08899. https://arxiv.org/pdf/1807.08899 | Dickson, 1904: linear polynomials with no congruence obstruction are simultaneously prime infinitely often. Hardy–Littlewood asks for the asymptotic instead. |
+
+## Fourier entropy-influence
+
+| Shown | Source | Quoted support |
+| --- | --- | --- |
+| C · I(f). A weaker bound with an extra sum is proved. | arXiv:2312.08271. https://arxiv.org/pdf/2312.08271 | Conjecture: Ent(f) < c I(f). Theorem: Ent(f) < c_1 I(f) + c_2 Σ I_k(f) log(1/I_k(f)). |
+
+## List edge coloring
+
+| Shown | Source | Quoted support |
+| --- | --- | --- |
+| χ′(G). Exact equality open. Asymptotic to the fractional index is proved. | Kahn. https://sites.math.rutgers.edu/~jkahn/LMULTI.pdf | Vizing’s list-coloring conjecture: χ′_ℓ(G) = χ′(G) for every multigraph. Theorem: χ′_ℓ is asymptotic to the fractional chromatic index. |
+
+## Cubic bond percolation
+
+| Shown | Source | Quoted support |
+| --- | --- | --- |
+| ≤ 0.3473. Comparison with the triangular lattice. | arXiv:2106.10388. https://arxiv.org/pdf/2106.10388 | p_c^{bond}(3) ≤ p_c^{bond}(triangular) ≤ 0.3473. Rigorous bounds are mostly two-dimensional. |
+
+## Klarner’s constant
+
+| Shown | Source | Quoted support |
+| --- | --- | --- |
+| ≤ 4.5252. Exact value unknown in every dimension ≥ 2. | arXiv:1906.11447. https://arxiv.org/pdf/1906.11447 | “The exact value of λ_d is still unknown rigorously for any dimension d ≥ 2.” λ_2 ≤ 4.5252. |
+
+## Four exponentials
+
+| Shown | Source | Quoted support |
+| --- | --- | --- |
+| trivial. A quadratic relation among logs of algebraic numbers is trivial. | Waldschmidt. https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/IntroductionTranscendentalNumbersPart8.pdf | A relation (log α_1)(log α_4) = (log α_2)(log α_3) forces a rational ratio of logs. The identity with 2, 9, 4, and 3 is the trivial example. |
+
+## Bunyakovsky
+
+| Shown | Source | Quoted support |
+| --- | --- | --- |
+| degree > 1. Only the linear case is settled. | arXiv:1807.08899. https://arxiv.org/pdf/1807.08899 | Arithmetic progressions are the only settled case. “The conjecture is open for quadratic and cubic polynomials.” |
+
+## Primes n² + 1
+
+| Shown | Source | Quoted support |
+| --- | --- | --- |
+| n² + 1. The factor 0.68640 multiplies Li(√(x−1)), and only under Bateman–Horn. | arXiv:1807.08899. https://arxiv.org/pdf/1807.08899 | Landau’s conjecture follows from Bateman–Horn. For t^2 + 1, Q(f; x) ∼ (0.68640…) Li(x), and π_Landau(x) ∼ (0.68640…) Li(√(x−1)), under the conjecture. |
+
+## Separating words
+
+| Shown | Source | Quoted support |
+| --- | --- | --- |
+| n^{1/3}. O(n^{1/3} log^7 n) states suffice. Ω(log n) is the lower bound. 2026 preprints are not this bound. | Chase, arXiv version 11 January 2022. https://arxiv.org/pdf/2007.12097 Xu. https://arxiv.org/pdf/2609.08191 Bathie. https://arxiv.org/pdf/2612.13417 | Theorem 1: O(n^{1/3} log^7 n). Improves Robson’s Õ(n^{2/5}). Xu and Bathie are preprints claiming O(n^{1/3}(log n)^{7/3}) and O(n^{1/4} log^8 n). Bathie says a language model wrote the argument and that he has not checked every detail. |
+
+## X + Y sorting
+
+| Shown | Source | Quoted support |
+| --- | --- | --- |
+| o(n² log n). Fredman: O(n²) comparisons. RAM algorithm open. | arXiv:1212.4771. https://arxiv.org/pdf/1212.4771 | “A classic unsolved problem is whether the entries of X + Y can be sorted in o(n² log n) time.” Fredman’s comparison bound has not been turned into an O(n²) real-RAM algorithm. |
+
+## 2×2 mortality
+
+| Shown | Source | Quoted support |
+| --- | --- | --- |
+| 2×2. Decidable with at most one invertible matrix. Undecidable for 3×3. | Heckman. https://arxiv.org/pdf/1912.09991 | Decidability when at most one matrix is invertible. Undecidability for n = 3. The page asks for an arbitrary finite 2×2 set. |
+
+## Final state
+
+| Shown | Source | Quoted support |
+| --- | --- | --- |
+| small spin. Stability of Kerr for small angular momentum is proved. The page asks for generic data. | Klainerman and Szeftel. https://arxiv.org/pdf/2104.11857 | Title: “Kerr stability for small angular momentum.” The final-state conjecture on the page is generic vacuum data evolving to finitely many Kerr black holes plus radiation. |
+
+## Hall
+
+| Shown | Source | Quoted support |
+| --- | --- | --- |
+| > 46.6. Ratios √x / k_x are conjectured bounded. | D’Mello. https://arxiv.org/pdf/1410.0078 | Hall: the ratios are bounded above. Elkies: any such bound exceeds 46.6. |
+
+## Stokes steepness
+
+| Shown | Source | Quoted support |
+| --- | --- | --- |
+| 0.14106…. Quoted numerical limit, not a proved enclosure. | arXiv:2211.05473. https://arxiv.org/pdf/2211.05473 | “The steepness of the extreme Stokes wave is reached at s_lim = 0.14106348398… .” |
+
+## Critical nuclear charge
+
+| Shown | Source | Quoted support |
+| --- | --- | --- |
+| Zc. Numerical value 0.91102822407725573(4). | Burton. https://arxiv.org/pdf/2101.02445 | Calculations “have recently converged on” that critical charge. The page asks for a proved enclosure. |
+
+## XY temperature
+
+| Shown | Source | Quoted support |
+| --- | --- | --- |
+| Tc. A low-temperature power-law bound shows the transition. The value is not given. | van Engelenburg and Lis. https://arxiv.org/pdf/2110.09465 | Power-law lower bound at low temperature, the BKT transition first proved by Fröhlich and Spencer. No critical temperature is evaluated. |
+
+## Lorenz exponent
+
+| Shown | Source | Quoted support |
+| --- | --- | --- |
+| SRB. Their bounds are the maximum over trajectories, sharp to five digits. | Oeri and Goluskin. https://arxiv.org/pdf/2212.07565 | Upper bounds on the maximal Lyapunov exponent among all trajectories. Lorenz bounds sharp to at least five digits, matched by trajectories. The page asks for the physical-measure exponent. |
+
+## Honeycomb monomer-dimer
+
+| Shown | Source | Quoted support |
+| --- | --- | --- |
+| no formula. Called an unsolved lattice model. | arXiv:2609.07899. https://arxiv.org/pdf/2609.07899 | “The monomer-dimer model is one of the most well-known unsolved lattice models.” They study activities 1 on the honeycomb lattice by a tensor network. |
+
+## Pythagorean three-body problem
+
+| Shown | Source | Quoted support |
+| --- | --- | --- |
+| escape. Converged numerical solutions are not a proof of permanent escape. | arXiv:2109.07013. https://arxiv.org/pdf/2109.07013 | Time-reversible converged integrations of a relativistic variant. For unit mass at most 10 solar masses, the behavior is indistinguishable from Newton. The page asks for a proof of permanent escape. |
+
+## Mumford–Tate
+
+| Shown | Source | Quoted support |
+| --- | --- | --- |
+| equivalent. Generalised Mumford–Tate, isogeny, and Shafarevich conjectures stand together. | Ullmo and Yafaev. https://arxiv.org/pdf/1209.0947 | They formulate the three generalised conjectures and prove they are equivalent. |
