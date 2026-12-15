@@ -41,7 +41,7 @@ For agents that change this repo (site, content, tools, statements). Proving age
 - TypeScript/site: `npm ci && npx tsc --noEmit`; node tests: `node --experimental-strip-types --test tests/<name>.test.mjs`.
 - Client: `bash -n tools/oma.sh && bash tests/test_oma.sh`.
 - Proposals: `python3 -I tools/proposal_check.py content/proposals/<id>.json`.
-- Proofs: see `VERIFY.md``(needs Lean via elan and the pinned formal-conjectures commit from `data/catalog.json`).
+- Proofs: see `VERIFY.md` (needs Lean via elan and the pinned formal-conjectures commit from `data/catalog.json`).
 - JSON edits: `python3 -m json.tool <file> >/dev/null`.
 
 ## Reporting
