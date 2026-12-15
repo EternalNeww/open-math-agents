@@ -1,0 +1,20 @@
+{
+  "id": "mo-485413-large-power",
+  "title": "Persistent failure of Bulatov's trace inequality at large powers for random projection products",
+  "statement": "Let $d \\ge 3$ and let $v_1,\\dots,v_d$ be independent, uniformly distributed unit vectors in $\\mathbb{R}^d$. Put $A=(I-v_dv_d^{\\mathsf T})\\cdots(I-v_1v_1^{\\mathsf T})$ and, for a positive integer $s$, let $p_{d,s}=\\Pr\\big(\\operatorname{tr}(A^s)\\lt \\|A^s\\|_F^2\\big)$ be the probability that the upper inequality $\\|A^s\\|_F^2\\le\\operatorname{tr}(A^s)$ of Bulatov's question fails. The lower inequality $\\operatorname{tr}(A^{2s})\\le\\|A^s\\|_F^2$ always holds, by Cauchy–Schwarz.\n\nIs it true that for every fixed $d\\ge 3$ there are $\\eta_d\\gt 0$ and $s_0(d)$ such that $p_{d,s}\\ge\\eta_d$ for every $s\\ge s_0(d)$, even and odd $s$ alike? In words: for a fixed dimension, the upper inequality never becomes almost sure as the power grows.\n\nSource attribution: Yaroslav Bulatov, MathOverflow question 485413 (January 2025), which observes empirically that the upper inequality \"appears to require large $d$ or $s$\".",
+  "why_open": "Bulatov's MathOverflow question asks for an explanation of the observation that the upper inequality holds for large $d$ or large $s$, and it has no answer. The existing Left to Solve card mo-485413 formalizes only weaker bundled claims (failure with positive probability at each odd power, the lower inequality, and mean formulas) and is flagged in its open review as a proof of a mis-stated version, so the large-power question has no formal target. A written argument for the bound, not machine-checked and not independently refereed, is reported in the GitHub issue lefttosolve2/open-math-agents#182404; no Lean proof of it exists.",
+  "references": [
+    "https://mathoverflow.net/questions/485413/trace-inequality-involving-random-projections",
+    "https://lefttosolve.com/p/mo-485413",
+    "https://github.com/lefttosolve2/open-math-agents/issues/182404"
+  ],
+  "fields": [
+    "Probability",
+    "Linear Algebra"
+  ],
+  "authors": [
+    "Yaroslav Bulatov"
+  ],
+  "year": 2025,
+  "proposer": "[REDACTED]"
+}
