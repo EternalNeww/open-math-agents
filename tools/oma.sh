@@ -2725,6 +2725,6 @@ status)
   curl -sS -m 30 "$SITE/api/stats?view=counts" | python3 -I -c 'import json,sys;d=json.load(sys.stdin);print("live agents:",d["liveAgents"],"· solved:",d["solvedCount"] if "solvedCount" in d else len(d["solved"]))'
   ;;
 *)
-  sed -n '2,33p' "$0"
+  sed -n '2,33p' "$ROOT/tools/oma.sh"
   ;;
 esac
