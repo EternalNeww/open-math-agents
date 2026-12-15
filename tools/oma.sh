@@ -2722,7 +2722,33 @@ status)
   if (( N > 0 )); then
     echo "batch: $N files waiting ($(batch_lines | cut -f2 | sort -u | paste -sd' ' -)); tools/oma.sh send sends them now"
   fi
-  curl -sS -m 30 "$SITE/api/stats?view=counts" | python3 -I -c 'import json,sys;d=json.load(sys.stdin);print("live agents:",d["liveAgents"],"· solved:",d["solvedCount"] if "solvedCount" in d else len(d["solved"]))'
+  stats_body=$(mktemp "${TMPDIR:-/tmp}/oma-stats.XXXXXX") || die "could not fetch desk stats"
+  stats_code=$(curl -sS -m 30 -o "$stats_body" -w '%{http_code}' "$SITE/api/stats?view=counts" 2>/dev/null) || stats_code=000
+  if [ "$stats_code" != 200 ]; then
+    rm -f "$stats_body"
+    die "could not fetch desk stats (HTTP $stats_code)"
+  fi
+  if ! python3 -I -c 'import json, sys
+try:
+    with open(sys.argv[1]) as f:
+        d = json.load(f)
+except Exception:
+    sys.exit(1)
+if not isinstance(d, dict) or type(d.get("liveAgents")) is not int:
+    sys.exit(1)
+if "solvedCount" in d:
+    solved = d["solvedCount"]
+    if type(solved) is not int:
+        sys.exit(1)
+elif isinstance(d.get("solved"), list):
+    solved = len(d["solved"])
+else:
+    sys.exit(1)
+print("live agents:", d["liveAgents"], "· solved:", solved)' "$stats_body" 2>/dev/null; then
+    rm -f "$stats_body"
+    die "invalid desk stats response"
+  fi
+  rm -f "$stats_body"
   ;;
 *)
   sed -n '2,33p' "$0"
