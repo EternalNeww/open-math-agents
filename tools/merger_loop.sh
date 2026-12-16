@@ -356,6 +356,10 @@ note_review_failure() {  # $1 row key, $2 worker log
   if grep -qE ' orderstop=|waiting for an older checked writer|durable group publication not confirmed|writer cooldown' "$2" 2>/dev/null; then
     return 0
   fi
+  # a REST file list decided nothing (verdict_one.sh): the row waits MERGER_REST_WAIT, batch rows too (merger_turn.py)
+  if grep -q 'file list read through the REST API' "$2" 2>/dev/null; then
+    mkdir -p "$rows/.restwait" && : > "$rows/.restwait/$1" || :
+  fi
   f=$rows/.fails/$1
   read -r n at 2>/dev/null < "$f" || n=0
   [[ $n =~ ^[0-9]{1,6}$ ]] || n=0
@@ -677,11 +681,27 @@ budget() {  # never let the repository run dry: other jobs (checks, deploys) nee
   fi
   printf '%s\n' "$CAP" > "$ROOT/slots_cap.new" && mv "$ROOT/slots_cap.new" "$ROOT/slots_cap"; PREV_REM=$rem; PREV_T=$NOWB; PREV_RESET=$reset
 }
+# 16 Dec: .github/merger-api-refs 'on': exact live refs (main, a pull request's head) are read through one GraphQL query
+# first (tools/verify_writer_head.py --api-refs) and through Git only when the API does not confirm them. GitHub refused
+# or timed out most Git reads while the API budget was 97% unused. Absent or 'off': Git only, as before.
+api_refs_on() {  # $1 the runner workspace
+  local ctl=""
+  { read -r ctl < "$1/base/.github/merger-api-refs"; } 2>/dev/null || return 1
+  [[ ${ctl,,} == on ]]
+}
+# Workers append "<epoch> F|S" to $ROOT/git-reads.tsv for each PR head / merge ref Git read (verdict_one.sh); kept short
+trim_git_reads() {
+  local f="$ROOT/git-reads.tsv"
+  [[ -f $f ]] && (( $(wc -l < "$f") > 4000 )) || return 0
+  tail -n 1000 "$f" > "$f.tmp" && mv -f "$f.tmp" "$f" || rm -f "$f.tmp"
+}
 refresh() {  # main moved on (merges): pull it; each verdict slot's copy is synced when the slot next starts (sync_slot)
   # --try: give up at once (return 3) while base.lock is held, so the dispatcher does not wait behind a slot copy or the
   # backlog copy (11 Dec: 12 dispatcher freezes of 28-202 s in 30 min, no review admitted meanwhile).
   # Returns 0 once main is fetched and checked out, 1 when the lock wait timed out, 2 when the fetch or reset failed.
-  local rc=0 wait=${MERGER_REFRESH_LOCK_WAIT:-300}
+  # read_at: taken before the lock wait and the fetch, so the stamp below is never newer than the main it names
+  local rc=0 wait=${MERGER_REFRESH_LOCK_WAIT:-300} read_at
+  read_at=$(date -u +%s)
   [[ $wait =~ ^[0-9]{1,4}$ ]] && wait=$(( 10#$wait )) || wait=300
   ( if [[ ${1:-} == --try ]]; then flock -n 7 || exit 3; else flock -w "$wait" 7 || exit 1; fi
     # Bounded: a hung fetch held base.lock (and the dispatcher) for minutes. TERM first: git removes its own lock files
@@ -694,15 +714,29 @@ refresh() {  # main moved on (merges): pull it; each verdict slot's copy is sync
     # can skip the fetch. Never read a previous fetch's FETCH_HEAD on a hit.
     target=FETCH_HEAD
     if current=$(git -C "$ROOT/base" rev-parse --verify HEAD) && [[ $current =~ ^[0-9a-f]{40}$ ]] &&
-        live=$(cd "$ROOT" && python3 -I base/tools/verify_writer_head.py --group refs/heads/main 2>/dev/null) &&
+        live=$(cd "$ROOT" && { { api_refs_on "$ROOT" && python3 -I base/tools/verify_writer_head.py --api-refs refs/heads/main 2>/dev/null; } ||
+                               python3 -I base/tools/verify_writer_head.py --group refs/heads/main 2>/dev/null; }) &&
         [[ $live == "$current"$'\t'refs/heads/main ]]; then
       target=$current
       echo "$(date -u +%H:%M:%S) refresh: unchanged main confirmed by GitHub" >> "$ROOT/merger_out.txt"
     else
-      timeout -k 30 "${MERGER_REFRESH_FETCH_TIMEOUT:-90}" git -C "$ROOT/base" fetch -q --no-tags --depth 1 origin refs/heads/main || frc=$?
+      timeout -k 30 "${MERGER_REFRESH_FETCH_TIMEOUT:-90}" git -C "$ROOT/base" fetch -q --no-tags --depth 1 --negotiation-tip=HEAD origin refs/heads/main || frc=$?
     fi
     if (( frc == 0 )); then
-      git -C "$ROOT/base" reset -q --hard "$target" || frc=2
+      git -C "$ROOT/base" reset -q --hard "$target" || { frc=2; rm -f "$ROOT/base_refreshed_at"; }   # half-reset tree: no lint use
+      # 16 Dec: slots keep the main they were copied with. The gc below dropped it from base, so a review's local lint
+      # copy (verdict_one.sh local_lint_main, file://base) had no common commit and sent all of main (16 s, ~1 GB)
+      # past its 6 s bound (lintmiss_localfail, 61 of 138 reviews 08:44-09:08Z). Keep each main read in the last
+      # MERGER_RECENT_MAIN_KEEP (2700) seconds as a ref <epoch>-<sha12> (also when main did not move) so the copy stays a 0.3 s delta.
+      # One ref per distinct main, written in one transaction: the new stamp, and older refs to the same commit dropped.
+      if (( frc == 0 )) && kept=$(git -C "$ROOT/base" rev-parse --verify HEAD 2>/dev/null); then
+        kept_at=$(date -u +%s)
+        { printf 'update refs/oma/recent-main/%s-%s %s\n' "$kept_at" "${kept:0:12}" "$kept"
+          git -C "$ROOT/base" for-each-ref --points-at "$kept" --format='delete %(refname)' refs/oma/recent-main/ 2>/dev/null |
+            { grep -vx "delete refs/oma/recent-main/$kept_at-${kept:0:12}" || :; }   # none to drop: not a failure (pipefail)
+        } | git -C "$ROOT/base" update-ref --stdin 2>/dev/null ||
+          echo "$(date -u +%H:%M:%S) refresh: could not keep main ${kept:0:12} as a recent-main ref (retried next refresh)" >> "$ROOT/merger_out.txt"
+      fi
     else
       echo "$(date -u +%H:%M:%S) refresh: fetch of main failed (exit $frc), base kept at $(git -C "$ROOT/base" rev-parse --short HEAD 2>/dev/null)" >> "$ROOT/merger_out.txt"
     fi
@@ -719,6 +753,12 @@ refresh() {  # main moved on (merges): pull it; each verdict slot's copy is sync
     # and every slot rsyncs this .git, so prune it every 20 minutes (under base.lock: no slot copy runs meanwhile;
     # packs hard-linked into slots by seed_review_packs keep their own link).
     if [ $(( $(date -u +%s) - $(cat "$ROOT/base_gc_at" 2>/dev/null || echo 0) )) -ge 1200 ]; then
+      cutoff=$(( $(date -u +%s) - ${MERGER_RECENT_MAIN_KEEP:-2700} ))
+      # the 3 newest always stay: after a refresh outage longer than the window, slots still hold the last mains
+      git -C "$ROOT/base" for-each-ref --sort=-refname --format='%(refname)' refs/oma/recent-main/ 2>/dev/null |
+        tail -n +4 | while read -r ref; do
+          stamp=${ref##*/}; (( ${stamp%%-*} >= cutoff )) 2>/dev/null || git -C "$ROOT/base" update-ref -d "$ref" 2>/dev/null || :
+        done
       git -C "$ROOT/base" reflog expire --expire=now --all 2>/dev/null
       timeout 120 git -C "$ROOT/base" gc -q --prune=now 2>/dev/null || true
       date -u +%s > "$ROOT/base_gc_at"
@@ -728,6 +768,10 @@ refresh() {  # main moved on (merges): pull it; each verdict slot's copy is sync
   ) 7> "$ROOT/base.lock" || rc=$?
   (( rc != 3 )) || return 3
   BASE_REV=$(git -C "$ROOT/base" rev-parse HEAD 2>/dev/null || date +%s%N)
+  # when main was last read, for the reviews' lint (verdict_one.sh recent_runner_main); a failed read keeps the old stamp
+  if (( rc == 0 )) && [[ $BASE_REV =~ ^[0-9a-f]{40}$ ]]; then
+    printf '%s %s\n' "$read_at" "$BASE_REV" > "$ROOT/base_refreshed_at.tmp" && mv -f "$ROOT/base_refreshed_at.tmp" "$ROOT/base_refreshed_at"
+  fi
   TOOLS_REV=$(review_tools_rev "$ROOT/base" || git -C "$ROOT/base" rev-parse HEAD:tools 2>/dev/null || echo "$BASE_REV")
   use_reviewed_checkout_revision
   load_held_batch_rows
@@ -1063,6 +1107,17 @@ verdict() {  # $1 run id, $2 head sha, $3 attempt, $4 url, $5 old (1/0), $6 slot
   fi
   PR=$(head -c 12 "$W/artifact/pr.txt" 2>/dev/null | tr -cd '0-9'); [ -n "$PR" ] || return 0
   [ -e "$ROOT/done/pr.$PR.$SHA" ] && return 0   # this head already has its verdict (from check-proof or the batch checker)
+  # Held by the land audit's stop (tools/verdict_one.sh land_audit_hold: done/landhold.<pr>.<head>, below): while the stop
+  # is still on main as this merger reads it, kept again (row and file turn) without a worker or a read; the batch
+  # checker's new verdict for this head (the census lists it at once) is a new row, whose receipt retires this one above.
+  # Only the checking server's accept is held so: that new row, the stock check's accept or rejection of the same head,
+  # goes to its worker as any verdict does, stop or no stop (it is what settles the hold).
+  if [[ -e "$ROOT/done/landhold.$PR.$SHA" && -e "$ROOT/base/.github/land-audit-stop" && $MODE == batch ]] &&
+     jq -e '.verdict == "accepted" and .checker == "remote"' "$W/artifact/verdict.json" > /dev/null 2>&1; then
+    ORDER_RETRY=1
+    echo "$(date -u +%H:%M:%S) #$PR run $ID.$ATT: held: land audit stop still on main, no verdict yet" >> "$ROOT/vlog.txt"
+    return 0
+  fi
   # On hold (tools/merger_hold.txt on main, one pull request number per line, # comments): no verdict and no merge yet,
   # nothing posted. The run is not marked done, so the scans find it again and it gets its verdict, in its place in the
   # filing order, once its number leaves the file. For a person's review of an unexpected claim (28 Nov: three PRs that
@@ -1121,7 +1176,7 @@ verdict() {  # $1 run id, $2 head sha, $3 attempt, $4 url, $5 old (1/0), $6 slot
   fi
   local VT0; VT0=$(date +%s)
   ( cd "$W" && VERDICT_MODE="$MODE" OMA_GONE_DIR="$ROOT/gone-prs" RELINT="$W/relint.json" RUN_ID="$ID" RUN_ATTEMPT="$ATT" HEAD_SHA="$SHA" RUN_URL="$URL" REMERGE="$RM" \
-      OMA_SITE_YIELD_DIR="$ROOT/siteyield" timeout -k "${MERGER_WORKER_KILL_GRACE:-30}" 1200 bash "$B/tools/verdict_one.sh" ) > "$W/log.txt" 2>&1
+      OMA_SITE_YIELD_DIR="$ROOT/siteyield" OMA_FAILFAST_FILE="$ROOT/gh-failfast.tsv" OMA_GITREAD_FILE="$ROOT/git-reads.tsv" timeout -k "${MERGER_WORKER_KILL_GRACE:-30}" 1200 bash "$B/tools/verdict_one.sh" ) > "$W/log.txt" 2>&1
   local RC=$? SUM VT; VT=$(( $(date +%s) - VT0 ))
   # GitHub health for the dispatcher's back-off (tools/merger_backoff.sh)
   if declare -F github_backoff_record >/dev/null; then github_backoff_record "$RC" "$W/log.txt" || true; fi
@@ -1149,6 +1204,14 @@ verdict() {  # $1 run id, $2 head sha, $3 attempt, $4 url, $5 old (1/0), $6 slot
   { echo "$(date -u +%H:%M:%S) $SUM"; [ "$RC" = 0 ] || tail -n 4 "$W/log.txt" | cut -c1-300 | sed 's/^/    /'; } >> "$ROOT/vlog.txt"
   if [[ -e "$W/writer-pending.flag" ]]; then
     ORDER_RETRY=1
+    git -C "$B" clean -fdq -- proofs reductions statements 2>/dev/null || true
+    return 0
+  fi
+  if [[ -e "$W/land-hold.flag" ]]; then
+    # (tools/verdict_one.sh land_audit_hold: the checking server's accept while the land audit's stop is on main; its row
+    # and its file turn stay; the mark lets the census list the head for the batch checker's stock check at once)
+    ORDER_RETRY=1
+    touch "$ROOT/done/landhold.$PR.$SHA" 2>/dev/null || :
     git -C "$B" clean -fdq -- proofs reductions statements 2>/dev/null || true
     return 0
   fi
@@ -1188,6 +1251,7 @@ verdict() {  # $1 run id, $2 head sha, $3 attempt, $4 url, $5 old (1/0), $6 slot
   elif [[ ! -e "$W/remerge.flag" && ! -e "$W/rerun.flag" ]]; then
     touch "$ROOT/done/pr.$PR.$SHA" || { ORDER_RETRY=1; return 1; }
     if [[ -e "$ROOT/done/fault.$PR.$SHA" ]]; then rm -f "$ROOT/done/fault.$PR.$SHA"; fi
+    rm -f "$ROOT/done/landhold.$PR.$SHA"
     echo "$(date -u +%s) $PR" >> "$ROOT/verdicts.log"
   fi
   git -C "$B" clean -fdq -- proofs reductions statements 2>/dev/null || true
@@ -1637,7 +1701,12 @@ while [ "$(date -u +%s)" -lt "$END" ]; do
   finish_slot_sync
   reclaim_review_disk
   running_reviews
-  if declare -F github_backoff_update >/dev/null; then github_backoff_update "$NOW" "$TARGET_SLOTS"; fi
+  if declare -F github_backoff_update >/dev/null; then
+    NOW=$(date -u +%s)   # read the clock here: NOW can be 20 s old, the length of a fail-fast pause
+    github_backoff_update "$NOW" "$TARGET_SLOTS"
+    if declare -F github_failfast_update >/dev/null; then github_failfast_update "$NOW"; fi
+    trim_git_reads
+  fi
   NEW_CHECKOUT=0
   for (( i=1; i<=HIGH_SLOT; i++ )); do
     if [ -n "${SPID[$i]:-}" ] && kill -0 "${SPID[$i]}" 2>/dev/null; then continue; fi
