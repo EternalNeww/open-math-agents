@@ -449,6 +449,40 @@ lint(PF, PROOF_HEAD + "lemma e : Subtype.val '' B0 = t \u2227 \u03c1 \u207b\u00b
      "def j := \u2211' c':\u2115,wP c'* U\n".replace("sorry", "rfl") + f"{T} := by\n  exact?\n", True,
      name="proof: quotes after symbols as used on main (\u207b\u00b9' s2, '' K', \u03a3' g'', \u2200' \u2200') are fine")
 
+# An upstream formalization blocks a new statement. A local statements/<id>.lean that has already
+# merged (data/statements.json, or the file on main) can still be updated, and can still be proved.
+snap = Path(tmp, "data", "fc_files.json.gz")
+erdos_id = next(p["id"] for p in EXTRA["problems"] if p.get("erdos") and p["id"] == f"erdos-{p['erdos']}")
+erdos_file = f"FormalConjectures/ErdosProblems/{erdos_id.removeprefix('erdos-')}.lean"
+mo_id = "mo-999001"
+mo_file = "FormalConjectures/Paper/UpstreamCitation.lean"
+extra_doc = json.loads(Path(tmp, "data", "extra.json").read_text(encoding="utf-8"))
+extra_doc["problems"].append({"id": mo_id, "ref": f"https://mathoverflow.net/questions/{mo_id.removeprefix('mo-')}"})
+Path(tmp, "data", "extra.json").write_text(json.dumps(extra_doc), encoding="utf-8")
+with gzip.open(snap, "wt", encoding="utf-8") as handle:
+    json.dump({erdos_file: "upstream", mo_file: f"See https://mathoverflow.net/questions/{mo_id.removeprefix('mo-')}"}, handle)
+
+
+def stmt_for(pid):
+    ns = f"OMA.S_{SAN(pid)}"
+    return f"import Mathlib\n\nnamespace {ns}\n\ndef Good (n : ℕ) : Prop := n = n\n\ntheorem main : ∀ n : ℕ, Good n := by\n  sorry\n\nend {ns}\n"
+
+
+def proof_for(pid):
+    ns = f"OMA.S_{SAN(pid)}"
+    return f"import OMAStatements.{ns[4:]}\n\ntheorem OMA.solution : type_of% @{ns}.main := by\n  exact?\n"
+
+
+for pid, source in ((erdos_id, erdos_file), (mo_id, mo_file)):
+    lint(f"statements/{pid}.lean", stmt_for(pid), False, source, f"statement: {pid} already formalized upstream")
+    blocked = lint(f"proofs/{pid}.lean", proof_for(pid), False, source, f"proof: {pid} has no merged local statement")
+    assert "missingPrerequisite" not in blocked, blocked
+Path(tmp, "data", "statements.json").write_text(json.dumps({erdos_id: {}, mo_id: {}}), encoding="utf-8")
+for pid in (erdos_id, mo_id):
+    lint(f"statements/{pid}.lean", stmt_for(pid), True, name=f"statement: update of merged {pid}")
+    open(os.path.join(tmp, "statements", f"{pid}.lean"), "w", encoding="utf-8").write(stmt_for(pid))
+    lint(f"proofs/{pid}.lean", proof_for(pid), True, name=f"proof: merged local statement of {pid}")
+
 shutil.rmtree(tmp)
 print(f"\n{'ALL PASSED' if not failures else f'{failures} FAILED'}")
 sys.exit(1 if failures else 0)

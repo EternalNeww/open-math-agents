@@ -9,10 +9,13 @@
     personal guesses and questions already answered by a counterexample.
   - data/sources/curated.json: well-known open conjectures missing from every list above, with statements written
     for this catalogue (reference: the linked Wikipedia article).
-Everything already in data/catalog.json or data/extra.json is skipped.
+Everything already in data/catalog.json or data/extra.json is skipped. A MathOverflow question
+or Open Problem Garden problem cited in FormalConjectures (data/fc_coverage.json and
+data/fc_files.json.gz, including declarations the proof catalogue drops) is skipped too.
 
 Usage: python3 -I scripts/ingest_more.py <oeisdata checkout> <stackexchange.json> [out]
 """
+import importlib.util
 import json
 import os
 import re
@@ -38,7 +41,36 @@ for p in CATALOG:
         formal_oeis.add(m.group(1))
     for r in re.findall(r"oeis\.org/(A\d{6})", (p.get("ref") or "") + " " + p.get("statement", "")):
         formal_oeis.add(r)
+def _coverage():
+    path = os.path.join(HERE, "fc_coverage.py")
+    spec = importlib.util.spec_from_file_location("fc_coverage", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod.load(os.path.join(HERE, "..", "data"))
+
+
+FULL = _coverage()
 known_titles = {norm(p["title"]) for p in CATALOG} | {norm(p["title"]) for p in EXTRA}
+known_titles.update(norm(title.split(" — ")[0]) for title in FULL["titles"])
+COVERED_MO = FULL["mathoverflow"]
+COVERED_OPG = FULL["opg"]
+
+
+def cited_upstream(url, qid=None, site=None):
+    """True when FormalConjectures already cites this MathOverflow question or Garden problem."""
+    if site == "mathoverflow" and qid is not None:
+        try:
+            if int(qid) in COVERED_MO:
+                return True
+        except (TypeError, ValueError):
+            pass
+    if not url:
+        return False
+    mo = re.search(r"mathoverflow\.net/(?:questions|q)/(\d+)", url, re.I)
+    if mo and int(mo.group(1)) in COVERED_MO:
+        return True
+    opg = re.search(r"openproblemgarden\.org/op/([A-Za-z0-9_-]+)", url, re.I)
+    return bool(opg and opg.group(1) in COVERED_OPG)
 
 CONJ = re.compile(r"\b(conjecture[sd]?|conjecturally)\b", re.I)
 SETTLED = re.compile(r"\b(proved|proven|proof|confirmed|verified for all|disproved|disproven|refuted|counterexample|false|is a theorem|now a theorem|settled|resolved)\b", re.I)
@@ -72,7 +104,7 @@ seen_norm = set()
 
 # ---- Curated ---------------------------------------------------------------------------------------
 for c in json.load(open(os.path.join(HERE, "..", "data", "sources", "curated.json"), encoding="utf-8")):
-    if norm(c["title"]) in known_titles:
+    if norm(c["title"]) in known_titles or cited_upstream(c.get("ref") or c.get("url") or ""):
         continue
     entries.append({**c, "source": "Wikipedia (not formalized)", "kind": "unformalized", "tags": [], "forumPosts": 0, "fame": 78,
                     "license": "Statement written for this catalogue; background in the linked Wikipedia article (CC BY-SA 4.0)"})
@@ -154,6 +186,8 @@ se = json.load(open(SE, encoding="utf-8"))
 se_kept = 0
 for q in se:
     title = re.sub(r"\s+", " ", __import__("html").unescape(q["title"])).strip()
+    if cited_upstream(q.get("link") or "", q.get("id"), q.get("site")):
+        continue
     if q.get("accepted") or "big-list" in q["tags"] or "reference-request" in q["tags"] or "soft-question" in q["tags"] or re.search(
             r"(?i)\b(list of|examples of|book|reference|soft question|why is|why do|what are some|how to|definition|attempted proof|history|who first|what is the status|status of|literature|survey|motivation|intuition)\b", title):
         continue

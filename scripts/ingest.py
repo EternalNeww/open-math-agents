@@ -6,7 +6,12 @@ Usage:
 
 Every entry is one Lean declaration that is still `sorry` upstream: a precise, machine-checkable
 target. Nothing here is hand-written; rerun the script to refresh.
+
+Also writes data/fc_coverage.json from every parsed declaration, before the sorry / formal_proof
+filter, so later imports can see Erdős numbers, titles, wiki pages and cited question URLs that
+this catalogue intentionally omits.
 """
+import importlib.util
 import json
 import math
 import os
@@ -299,9 +304,19 @@ def kind_of(cat):
     return "warmup"
 
 
+def _coverage_module():
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fc_coverage.py")
+    spec = importlib.util.spec_from_file_location("fc_coverage", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
 def main():
     sha = subprocess.run(["git", "-C", FC, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
     em_all = erdos_meta()
+    covmod = _coverage_module()
+    coverage = covmod.empty()
     entries = []
     root = os.path.join(FC, "FormalConjectures")
     for dirpath, _, files in os.walk(root):
@@ -311,9 +326,25 @@ def main():
             path = os.path.join(dirpath, fn)
             rel = os.path.relpath(path, FC)
             try:
-                entries += parse_file(path, rel)
+                text = open(path, encoding="utf-8").read()
+            except OSError as ex:
+                print("skip", rel, ex, file=sys.stderr)
+                continue
+            # Record the file before the sorry / formal_proof filter drops proved declarations.
+            covmod.observe_text(coverage, rel, text)
+            try:
+                parsed = parse_file(path, rel)
             except Exception as ex:  # one bad file must not kill the catalogue
                 print("skip", rel, ex, file=sys.stderr)
+                continue
+            for entry in parsed:
+                covmod.observe_decl(coverage, entry)
+            entries += parsed
+    cov_path = os.path.join(os.path.dirname(os.path.abspath(OUT)), "fc_coverage.json")
+    with open(cov_path, "w", encoding="utf-8") as handle:
+        json.dump(covmod.dump(coverage), handle, ensure_ascii=False, separators=(",", ":"))
+    print(f"coverage: {len(coverage['erdos'])} Erdős files, {len(coverage['mathoverflow'])} MathOverflow URLs, "
+          f"{len(coverage['titles'])} titles -> {cov_path}", file=sys.stderr)
     seen = set()
     catalog = []
     for e in entries:

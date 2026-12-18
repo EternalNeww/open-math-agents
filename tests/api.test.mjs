@@ -3,6 +3,12 @@
 // Creates data under handles "oma-test-*" and reductions "OMATEST*"; delete them afterwards (tests/cleanup.sql).
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { gzipSync } from "node:zlib";
+import { fileURLToPath } from "node:url";
 
 const BASE = process.env.BASE ?? "http://localhost:3123";
 const VSECRET = process.env.OMA_VERDICT_SECRET;
@@ -76,6 +82,87 @@ test("status: solved problems are gone, claimed ones are flagged and never hande
     if (r.status !== 200) continue;
     assert.ok(!["NavierStokes.navier_stokes_existence_and_smoothness_R3", "NavierStokes.navier_stokes_existence_and_smoothness_periodic", "Hilbert5.hilbert_smith_conjecture"].includes(r.body.problem.id), "claimed problems are not handed out by default");
     await post(`/api/desk/release?lease=${r.body.lease}&reason=other`);
+  }
+});
+
+const UPSTREAM_LOCAL = [
+  "erdos-130", "erdos-260", "erdos-289", "erdos-306", "erdos-341", "erdos-486", "erdos-521", "erdos-684", "erdos-836", "erdos-952", "erdos-1054", "erdos-1097", "erdos-1150",
+  "erdos-172", "erdos-181", "erdos-371", "erdos-431", "erdos-520", "erdos-550", "erdos-689", "erdos-796", "erdos-970", "erdos-1188", "erdos-1212",
+  "mo-1973", "mo-508648", "mo-508539", "mo-21003", "mo-37923", "mo-311325", "mo-434111", "mo-507128", "mo-418260",
+];
+
+test("upstream coverage keeps a merged local statement and does not list a duplicate", () => {
+  const cwd = mkdtempSync(path.join(tmpdir(), "oma-upstream-"));
+  try {
+    for (const dir of ["scripts", "lib", "data", "public", "content", "statements"]) mkdirSync(path.join(cwd, dir));
+    const repo = path.dirname(fileURLToPath(import.meta.url));
+    for (const file of ["scripts/build_data.mjs", "lib/levelcore.ts"])
+      writeFileSync(path.join(cwd, file), readFileSync(path.join(repo, "..", file)));
+    const write = (file, value) => writeFileSync(path.join(cwd, file), file.endsWith(".gz") ? gzipSync(JSON.stringify(value)) : JSON.stringify(value));
+    write("data/catalog.json", { meta: { upstream: "https://github.com/google-deepmind/formal-conjectures", upstreamCommit: "abc", license: "Apache-2.0" }, problems: [] });
+    write("data/extra.json", { meta: {}, problems: [
+      { id: "erdos-260", title: "Erdős Problem 260", source: "Erdős Problems (not formalized)", kind: "unformalized", erdos: 260, fields: ["Combinatorics"], difficulty: 60, ref: "https://www.erdosproblems.com/260" },
+      { id: "erdos-999", title: "Erdős Problem 999", source: "Erdős Problems (not formalized)", kind: "unformalized", erdos: 999, fields: ["Combinatorics"], difficulty: 60, ref: "https://www.erdosproblems.com/999" },
+      { id: "erdos-1", title: "Erdős Problem 1", source: "Erdős Problems (not formalized)", kind: "unformalized", erdos: 1, fields: ["Combinatorics"], difficulty: 60, ref: "https://www.erdosproblems.com/1" },
+    ] });
+    write("data/extra2.json", { meta: {}, sources: [], licenses: {}, rows: [] });
+    write("data/extra3.json.gz", { meta: { total: 3 }, rows: [
+      [42, "Cited upstream", ["Combinatorics"], ["graph-theory"], 4, 10, 0, "2020", "A", "question 42"],
+      [43, "Own upstream file", ["Combinatorics"], ["graph-theory"], 4, 10, 0, "2020", "A", "question 43"],
+      [44, "Still unformalized", ["Combinatorics"], ["graph-theory"], 4, 10, 0, "2020", "A", "question 44"],
+    ] });
+    write("data/statements.json", { "erdos-260": { decl: "OMA.S_erdos_260.main", module: "OMAStatements.S_erdos_260", lean: "theorem main : True", file: "statements/erdos-260.lean" } });
+    writeFileSync(path.join(cwd, "statements", "erdos-260.lean"), "import Mathlib\n");
+    writeFileSync(path.join(cwd, "statements", "mo-42.lean"), "import Mathlib\n");
+    write("data/status_overrides.json", { entries: [] });
+    write("content/open_review.json", {});
+    write("data/fc_files.json.gz", {
+      "FormalConjectures/ErdosProblems/260.lean": "theorem erdos_260",
+      "FormalConjectures/ErdosProblems/999.lean": "theorem erdos_999",
+      "FormalConjectures/Paper/Reed.lean": "https://mathoverflow.net/questions/42",
+      "FormalConjectures/Mathoverflow/43.lean": "theorem mo_43",
+    });
+    execFileSync(process.execPath, ["scripts/build_data.mjs"], { cwd });
+    const cards = JSON.parse(readFileSync(path.join(cwd, "data/gen/cards.json"), "utf8"));
+    const row = (id) => cards.rows.find((r) => r[0] === id);
+    const sourceOf = (id) => cards.sources[row(id)[2]];
+    const kept = row("erdos-260");
+    assert.ok(kept, "merged local statement stays in the catalogue");
+    assert.equal(sourceOf("erdos-260"), "Erdős Problems");
+    assert.equal(cards.kinds[kept[3]], "open");
+    assert.equal(kept[6], 58, "fame stays on the imported source, not the relabelled one");
+    assert.equal(kept[8], 0, "the local statement is a core problem, so its proof still targets it");
+    assert.equal(sourceOf("erdos-1"), "Erdős Problems (not formalized)");
+    assert.equal(row("erdos-999"), undefined);
+    const cited = row("mo-42");
+    assert.ok(cited);
+    assert.equal(sourceOf("mo-42"), "MathOverflow");
+    assert.equal(cards.kinds[cited[3]], "open");
+    assert.equal(row("mo-43"), undefined);
+    assert.equal(sourceOf("mo-44"), "MathOverflow (not formalized)");
+    assert.equal(cards.kinds[row("mo-44")[3]], "unformalized");
+    assert.deepEqual(cards.retiredUpstreamFiles, {
+      "erdos-999": "FormalConjectures/ErdosProblems/999.lean",
+      "mo-43": "FormalConjectures/Mathoverflow/43.lean",
+    });
+  } finally {
+    rmSync(cwd, { recursive: true, force: true });
+  }
+});
+
+test("built catalogue strips (not formalized) from upstream problems that already have a local statement", () => {
+  const cardsPath = fileURLToPath(new URL("../data/gen/cards.json", import.meta.url));
+  assert.ok(existsSync(cardsPath), "run node scripts/build_statements.mjs && node scripts/build_data.mjs first");
+  const cards = JSON.parse(readFileSync(cardsPath, "utf8"));
+  const repo = fileURLToPath(new URL("..", import.meta.url));
+  const byId = new Map(cards.rows.map((r) => [r[0], r]));
+  for (const id of UPSTREAM_LOCAL) {
+    assert.ok(existsSync(path.join(repo, "statements", `${id}.lean`)), `${id} statement file`);
+    const row = byId.get(id);
+    assert.ok(row, `${id} stays listed`);
+    assert.equal(cards.sources[row[2]].includes("(not formalized)"), false, cards.sources[row[2]]);
+    assert.notEqual(cards.kinds[row[3]], "unformalized");
+    assert.equal(cards.retiredUpstreamFiles?.[id], undefined);
   }
 });
 

@@ -104,6 +104,8 @@ const cards = readCards(cardsText) as {
   sources: string[]; kinds: Kind[]; fieldLists: string[][]; rows: CardRow[];
   /** id → [former kind index, until] for reclassified problems (scripts/build_data.mjs). */
   was?: Record<string, [number, string]>;
+  /** id → FormalConjectures path for an extra row already stated upstream and not given a local statement. */
+  retiredUpstreamFiles?: Record<string, string>;
 };
 
 // The build interns fields and drops empty tails, avoiding two transient arrays per card.
@@ -259,6 +261,24 @@ export function resolveId(raw: string): string | null {
     }
   }
   return under[0] ?? null;
+}
+
+const ERDOS_BOOKMARK = /^erdos[-_]?(\d{1,4})$/i;
+/**
+ * The pinned Lean file for an extra problem FormalConjectures already states, when this catalogue has no local
+ * statement to keep. Old links redirect there instead of handing the problem out as a new formalization.
+ * Null when the id is still listed (a merged statements/<id>.lean) or names some other catalogue problem.
+ */
+export function retiredUpstreamSource(id: string): string | undefined {
+  const files = cards.retiredUpstreamFiles;
+  if (!files) return;
+  let file = files[id];
+  if (!file) {
+    const erdos = ERDOS_BOOKMARK.exec(id);
+    if (erdos) file = files[`erdos-${Number(erdos[1])}`];
+  }
+  if (!file || settledEntry(id) || resolveId(id)) return;
+  return `${META.upstream}/blob/${META.upstreamCommit}/${file}`;
 }
 
 const VARIANT_STATES = new Map(Object.entries(variantStatesRaw as unknown as Record<string, string>));

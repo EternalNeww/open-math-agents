@@ -23,6 +23,7 @@ const catalog = D("catalog.json");
 const extra = D("extra.json");
 const e2 = D("extra2.json");
 const statements = D("statements.json");
+const files = JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(ROOT, "data", "fc_files.json.gz"))).toString("utf8"));
 const overrides = D("status_overrides.json").entries;
 const e3 = JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(ROOT, "data", "extra3.json.gz"))).toString("utf8"));
 
@@ -79,18 +80,69 @@ function fameOf(p) {
   if (p.kind === "warmup") f -= 20;
   return Math.max(1, Math.min(100, Math.round(f)));
 }
+// A merged statements/<id>.lean is the local target. statements.json is rebuilt from those files
+// before this script; a file that is already on disk still counts if that rebuild was skipped.
+function statementRecord(id) {
+  if (statements[id]) return statements[id];
+  const file = `statements/${id}.lean`;
+  if (!fs.existsSync(path.join(ROOT, file))) return null;
+  const san = "S_" + id.replace(/[^A-Za-z0-9]/g, "_");
+  return { decl: `OMA.${san}.main`, module: `OMAStatements.${san}`, lean: "", file };
+}
 const formalized = (p) => {
-  const st = statements[p.id];
+  const st = statementRecord(p.id);
   return st ? { ...p, kind: "open", category: "research open (formalized here)", decl: st.decl, module: st.module, lean: st.lean, file: st.file, formalizedHere: true } : p;
 };
 
+// Pinned FormalConjectures files cover declarations the proof catalogue drops (no sorry, or a
+// linked proof). An extra row for one of those is not a new formalization task.
+const MO_URL_RE = /mathoverflow\.net\/(?:questions|q)\/(\d+)/gi;
+const OPG_URL_RE = /openproblemgarden\.org\/op\/([A-Za-z0-9_-]+)/gi;
+const upstreamMo = new Map();
+const upstreamOpg = new Map();
+for (const file of Object.keys(files)) {
+  const dedicated = /^FormalConjectures\/Mathoverflow\/(\d+)\.lean$/.exec(file);
+  if (dedicated) upstreamMo.set(dedicated[1], file);
+}
+for (const [file, text] of Object.entries(files)) {
+  if (typeof text !== "string") continue;
+  for (const match of text.matchAll(MO_URL_RE)) if (!upstreamMo.has(match[1])) upstreamMo.set(match[1], file);
+  for (const match of text.matchAll(OPG_URL_RE)) if (!upstreamOpg.has(match[1])) upstreamOpg.set(match[1], file);
+}
+function upstreamPath(p) {
+  if (typeof p.erdos === "number" && p.id === `erdos-${p.erdos}`) {
+    const file = `FormalConjectures/ErdosProblems/${p.erdos}.lean`;
+    if (Object.hasOwn(files, file)) return file;
+  }
+  const mo = /^mo-(\d+)$/.exec(p.id);
+  if (mo && upstreamMo.has(mo[1])) return upstreamMo.get(mo[1]);
+  const opg = /openproblemgarden\.org\/op\/([A-Za-z0-9_-]+)/i.exec(p.ref || "");
+  if (opg && upstreamOpg.has(opg[1])) return upstreamOpg.get(opg[1]);
+  return null;
+}
+const retiredUpstreamFiles = {};
+let keptUpstream = 0;
+// Fame and the level tie-break use the source the row was imported with. Stripping
+// "(not formalized)" must not move the problem in the catalogue order.
+function publishExtra(p) {
+  const covered = upstreamPath(p);
+  const fame = p.fame ?? fameOf(p);
+  if (!covered) return formalized({ ...p, fame });
+  if (!statementRecord(p.id)) {
+    retiredUpstreamFiles[p.id] = covered;
+    return null;
+  }
+  keptUpstream++;
+  return formalized({ ...p, fame, source: p.source.replace(/ \(not formalized\)$/, "") });
+}
+
 const core = [
   ...catalog.problems.map(millenniumSource).map((p) => ({ ...settledUpstream(textbookIsKnown(p)), fame: fameOf(textbookIsKnown(p)) })),
-  ...extra.problems.map((p) => formalized({ ...p, fame: fameOf(p) })),
-  ...e2.rows.map(([id, title, si, fields, statement, ref, authors, fame, difficulty, tags, area, posts]) => formalized({
+  ...extra.problems.map((p) => publishExtra(p)).filter(Boolean),
+  ...e2.rows.map(([id, title, si, fields, statement, ref, authors, fame, difficulty, tags, area, posts]) => publishExtra({
     id, title, source: e2.sources[si], kind: "unformalized", category: "unformalized", fields, tags, statement, ref, authors, fame, difficulty,
     area, decl: "", lean: "", module: "", file: "", line: 0, prize: null, erdos: null, erdosState: null, forumPosts: posts, license: e2.licenses[e2.sources[si]],
-  })),
+  })).filter(Boolean),
   ...communityProposals().map((p) => formalized(p)),
 ];
 
@@ -118,15 +170,19 @@ function communityProposals() {
 // MathOverflow long tail (data/extra3.json.gz), minus questions already listed.
 const seen = new Set(core.map((p) => p.id));
 const MO_LICENSE = "Question text by its MathOverflow author (CC BY-SA); see the link";
-let mo = e3.rows.filter((r) => !seen.has(`mo-${r[0]}`)).map(([qid, title, fields, tags, score, views, answers, created, author, text]) => ({
-  id: `mo-${qid}`, qid, title, source: "MathOverflow (not formalized)", kind: "unformalized", category: "unformalized", fields, tags,
-  statement: text, ref: `https://mathoverflow.net/questions/${qid}`, authors: author ? [author] : [], area: tags.slice(0, 4).join(", "),
-  fame: 25 + Math.min(35, Math.floor(score / 4)) + 8, difficulty: 55 + Math.min(15, Math.floor(score / 20)), decl: "", lean: "", module: "", file: "",
-  line: 0, prize: null, erdos: null, erdosState: null, forumPosts: answers, license: MO_LICENSE, asked: created,
-}));
+let mo = e3.rows.filter((r) => !seen.has(`mo-${r[0]}`)).flatMap(([qid, title, fields, tags, score, views, answers, created, author, text]) => {
+  const row = publishExtra({
+    id: `mo-${qid}`, qid, title, source: "MathOverflow (not formalized)", kind: "unformalized", category: "unformalized", fields, tags,
+    statement: text, ref: `https://mathoverflow.net/questions/${qid}`, authors: author ? [author] : [], area: tags.slice(0, 4).join(", "),
+    fame: 25 + Math.min(35, Math.floor(score / 4)) + 8, difficulty: 55 + Math.min(15, Math.floor(score / 20)), decl: "", lean: "", module: "", file: "",
+    line: 0, prize: null, erdos: null, erdosState: null, forumPosts: answers, license: MO_LICENSE, asked: created,
+  });
+  return row ? [row] : [];
+});
 // A MathOverflow question whose Lean statement has been merged becomes a provable problem: it moves to the core
 // tables, which hold Lean sources.
-for (let i = mo.length - 1; i >= 0; i--) if (statements[mo[i].id]) { const [p] = mo.splice(i, 1); delete p.qid; core.push(formalized(p)); }
+for (let i = mo.length - 1; i >= 0; i--) if (statementRecord(mo[i].id)) { const [p] = mo.splice(i, 1); delete p.qid; core.push(formalized(p)); }
+console.log(`upstream coverage: ${keptUpstream} local statements kept, ${Object.keys(retiredUpstreamFiles).length} duplicate formalizations not listed`);
 // Only unsolved problems are listed as open. A problem already settled elsewhere (found by the statement review,
 // content/open_review.json "known"; by the solved-elsewhere scan, data/settled_elsewhere.json; or marked solved in
 // data/status_overrides.json) is not an open problem: with a Lean statement it becomes a known result (formalize the
@@ -248,6 +304,7 @@ const rows = all.map((p) => [
 fs.mkdirSync(path.join(ROOT, "data", "gen"), { recursive: true });
 fs.writeFileSync(path.join(ROOT, "data", "gen", "cards.json"), JSON.stringify({
   meta: { ...catalog.meta, extra: extra.meta, extra2: e2.meta, extra3: e3.meta, moBuckets: MO_BUCKETS }, sources, kinds: KINDS, fieldLists, rows,
+  ...(Object.keys(retiredUpstreamFiles).length ? { retiredUpstreamFiles } : {}),
   // reclassified problems: id → [former kind index, until] (lib/points.ts `was`)
   ...(Object.keys(WAS).length ? { was: Object.fromEntries(Object.entries(WAS).map(([id, [k, until]]) => [id, [KINDS.indexOf(k), until]])) } : {}),
 }));
@@ -335,7 +392,6 @@ for (const p of core) {
   const extraText = [p.source, ...(p.fields ?? []), ...(p.tags ?? []), p.erdos ? `erdos ${p.erdos} erdős ${p.erdos}` : ""].join(" ");
   out.push(`INSERT INTO fts (id, title, statement, decl, extra) VALUES (${q(p.id)}, ${q(p.title)}, ${q(prefix((p.statement ?? "").replace(/[\\${}_^]/g, " "), PART))}, ${q((p.decl ?? "").replace(/[._]/g, " "))}, ${q(extraText)});`);
 }
-const files = JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(ROOT, "data", "fc_files.json.gz"))).toString("utf8"));
 for (const [p, content] of Object.entries(files)) parts(content).forEach((s, i) => out.push(`INSERT INTO upstream_file VALUES (${q(p)}, ${i}, ${q(s)});`));
 const version = `${catalog.meta.upstreamCommit.slice(0, 12)}-${core.length}-${Object.keys(statements).length}-${contentHash(out)}`;
 out.push(`INSERT OR REPLACE INTO meta VALUES ('version', ${q(version)});`);

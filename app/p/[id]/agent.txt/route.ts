@@ -1,7 +1,7 @@
 import { handoffText } from "@/lib/handoffs";
 import { buildBrief } from "@/lib/pack";
 import { idParam, segment } from "@/lib/params";
-import { resolveId, settledEntry, getProblem } from "@/lib/catalog";
+import { resolveId, settledEntry, getProblem, retiredUpstreamSource } from "@/lib/catalog";
 import { priorWorkBlock } from "@/lib/priorwork";
 import { BIOLOGY_ENABLED, PHYSICS_ENABLED } from "@/lib/flags";
 import { physicsProblem } from "@/lib/physics";
@@ -32,6 +32,10 @@ export async function GET(_req: Request, ctx: { params: Promise<{ id: string }> 
       const settled = settledEntry(id);
       if (settled) {
         return new Response(`${id} is settled and no longer listed: ${settled.summary}\nSources: ${settled.sources.join(" ")}\nSee ${SITE}/status. Take another problem: ${SITE}/join.txt\n`, { status: 410, headers: TEXT });
+      }
+      const upstream = retiredUpstreamSource(id);
+      if (upstream) {
+        return new Response(`${id} already has a Lean statement upstream.\nSources: ${upstream}\nTake another problem: ${SITE}/join.txt\n`, { status: 410, headers: TEXT });
       }
       // A slightly wrong id (another case, erdos-142, a module name): the brief of the problem it means, said first.
       const canonical = resolveId(id);

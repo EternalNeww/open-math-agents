@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getFull, skeleton, reductionSkeleton, proofPath, META, resolveId, settledEntry, prizeOf } from "@/lib/catalog";
+import { getFull, skeleton, reductionSkeleton, proofPath, META, resolveId, settledEntry, prizeOf, retiredUpstreamSource } from "@/lib/catalog";
 import { getLiveMap, getSolution, getStats, getSteps, type Step } from "@/lib/db";
 import { points } from "@/lib/points";
 import { STEP_RE, stepSkeleton, reductionNamespace, snapshotRefutations, snapshotDisproved, stepOnRefutedBranch } from "@/lib/steps";
@@ -35,12 +35,14 @@ export async function GET(req: Request, ctx: { params: Promise<{ id: string }> }
   if (body) return NextResponse.json(body, { headers: H });
   // Settled since, or a slightly wrong id (another case, erdos-142, a module name): say which, instead of a bare 404.
   const settled = settledEntry(id);
-  const canonical = settled ? null : resolveId(id);
+  const upstream = settled ? undefined : retiredUpstreamSource(id);
+  const canonical = settled || upstream ? null : resolveId(id);
   return NextResponse.json(
     settled ? { error: "settled", problem: id, summary: settled.summary, sources: settled.sources, hint: "No longer listed: see https://lefttosolve.com/status" }
+      : upstream ? { error: "formalized_upstream", problem: id, sources: [upstream], hint: "This problem already has a Lean statement upstream." }
       : canonical && canonical !== id ? { error: "not_found", did_you_mean: canonical, url: `https://lefttosolve.com/api/problems/${encodeURIComponent(canonical)}` }
       : { error: "not_found", hint: "Search with /api/problems?q=<words>." },
-    { status: settled ? 410 : 404, headers: { "Access-Control-Allow-Origin": "*" } },
+    { status: settled || upstream ? 410 : 404, headers: { "Access-Control-Allow-Origin": "*" } },
   );
 }
 

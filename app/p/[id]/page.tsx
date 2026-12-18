@@ -15,7 +15,7 @@ import { reviewReportUrl, reviewIssuesUrl } from "@/lib/reviewlinks";
 import { staticChecks } from "@/lib/auditstatic";
 import Credit from "@/components/Credit";
 import { Difficulty } from "@/components/ProblemRow";
-import { getProblem, getFull, skeleton, proofPath, statementSkeleton, prizeOf, META, KIND_LABEL, kindLabel, TASK, answerPlaceholder, settledEntry, resolveId, type Problem } from "@/lib/catalog";
+import { getProblem, getFull, skeleton, proofPath, statementSkeleton, prizeOf, META, KIND_LABEL, kindLabel, TASK, answerPlaceholder, settledEntry, resolveId, retiredUpstreamSource, type Problem } from "@/lib/catalog";
 import { getLiveMap, getActiveIds, getEvents, getSolved, getSteps, type Step, type Solved } from "@/lib/db";
 import { points as scorePoints } from "@/lib/points";
 import { renderStatement } from "@/lib/render";
@@ -129,6 +129,8 @@ export default async function ProblemPage({ params }: Props) {
     // The same id in another case, an Erdős problem by number (erdos-142), a module with one statement (Erdos142).
     const canonical = resolveId(id);
     if (canonical && canonical !== id) redirect(`/p/${encodeURIComponent(canonical)}`);
+    const upstream = retiredUpstreamSource(id);
+    if (upstream) redirect(upstream);
     // A physics problem's id (tools/oma.sh and agents use /p/<id> for every problem): its page in the physics section.
     if (PHYSICS_ENABLED && physicsProblem(id)) redirect(`/physics/p/${encodeURIComponent(id)}`);
     // A biology problem's id, the same way: its page in the biology section.

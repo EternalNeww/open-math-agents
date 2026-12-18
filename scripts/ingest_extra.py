@@ -6,10 +6,13 @@ Sources (each entry keeps a link to its source and an attribution):
     "List of conjectures" (open, and partly open) — text CC BY-SA 4.0, attributed on every page.
   - Open Problem Garden — metadata only (title, authors, area, importance, link); statements are not copied.
   - erdosproblems.com via teorth/erdosproblems — open problems that are not formalized yet (number, tags, prize, link).
-Everything already present in data/catalog.json (the Lean catalogue) is dropped, so a problem appears once.
+Everything already present in data/catalog.json (the Lean catalogue) or in the full FormalConjectures
+coverage (data/fc_coverage.json and data/fc_files.json.gz, including proved declarations the
+catalogue omits) is dropped, so a problem appears once.
 
 Usage: python3 -I scripts/ingest_extra.py <wp_unsolved.wiki> <wp_conjectures.wiki> <opg.json> <erdos problems.yaml> [out]
 """
+import importlib.util
 import json
 import math
 import os
@@ -39,13 +42,30 @@ def slug(s):
     return s[:80]
 
 
-# ---- what the Lean catalogue already covers ------------------------------------------------------
+def _coverage():
+    path = os.path.join(HERE, "fc_coverage.py")
+    spec = importlib.util.spec_from_file_location("fc_coverage", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod.load(os.path.join(HERE, "..", "data"))
+
+
+# ---- what FormalConjectures already covers ------------------------------------------------------
+# The proof catalogue omits a declaration that has no `sorry` or that links an external proof.
+# Coverage is the full snapshot (every Erdős file, title, wiki page and declaration name), not
+# only data/catalog.json. The filtered catalogue is still included: it is a subset, and a newer
+# catalogue must not lose a problem the snapshot has not caught up with.
 covered_titles, covered_wiki = set(), set()
+FULL = _coverage()
+for title in FULL["titles"]:
+    covered_titles.add(norm(title.split(" — ")[0]))
+for page in FULL["wiki"]:
+    covered_wiki.add(norm(page.replace("_", " ")))
 for p in CATALOG["problems"]:
     covered_titles.add(norm(p["title"].split(" — ")[0]))
     if p.get("ref") and "wikipedia.org/wiki/" in p["ref"]:
         covered_wiki.add(norm(p["ref"].split("/wiki/")[1].split("#")[0].replace("_", " ")))
-covered_erdos = {p["erdos"] for p in CATALOG["problems"] if p.get("erdos")}
+covered_erdos = {p["erdos"] for p in CATALOG["problems"] if p.get("erdos")} | set(FULL["erdos"])
 
 # Names the Lean files and declarations already use (e.g. Wikipedia/BergeFulkersonConjecture.lean,
 # Erdos508.HadwigerNelsonProblem): a new entry whose normalized title starts with one of them is covered.
@@ -58,14 +78,22 @@ GENERIC_FIRST = {"universal", "spherical", "triangular", "complete", "edge", "ge
                  "first", "second", "third", "strong", "weak", "large", "small", "new", "main", "lower", "upper", "the", "is", "exists",
                  "number", "graph", "set", "sets", "conjecture", "problem", "property", "no", "not"}
 covered_prefix = set()
+
+
+def note_name(n):
+    words = camel(n).replace("_", " ").split()
+    k = norm(" ".join(words))
+    # at least two words (eponyms like HadwigerNelson, BergeFulkerson) and no generic first word
+    if len(words) >= 2 and len(k) >= 9 and not GENERIC.match(k) and words[0].lower() not in GENERIC_FIRST:
+        covered_prefix.add(k)
+
+
+for n in FULL["names"]:
+    note_name(n)
 for p in CATALOG["problems"]:
-    names = [os.path.basename(p["file"])[:-5]] + p["decl"].split(".")
-    for n in names:
-        words = camel(n).replace("_", " ").split()
-        k = norm(" ".join(words))
-        # at least two words (eponyms like HadwigerNelson, BergeFulkerson) and no generic first word
-        if len(words) >= 2 and len(k) >= 9 and not GENERIC.match(k) and words[0].lower() not in GENERIC_FIRST:
-            covered_prefix.add(k)
+    note_name(os.path.basename(p["file"])[:-5])
+    for n in p["decl"].split("."):
+        note_name(n)
 dropped_by_prefix = []
 
 

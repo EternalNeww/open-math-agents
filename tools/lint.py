@@ -27,6 +27,7 @@ import io
 import json
 import os
 import re
+import subprocess
 import sys
 import tempfile
 from pathlib import Path
@@ -806,6 +807,111 @@ if MODE:
     lint_merged_or_code()
 
 
+@lru_cache(maxsize=1)
+def _fc_index():
+    """Pinned FormalConjectures files. None when the snapshot is not in this checkout."""
+    path = _data_dir / "fc_files.json.gz"
+    if not path.exists():
+        return None
+    try:
+        with gzip.open(path, "rt", encoding="utf-8") as handle:
+            files = json.load(handle)
+    except (OSError, ValueError):
+        return None
+    mo, opg = {}, {}
+    mo_re = re.compile(r"mathoverflow\.net/(?:questions|q)/(\d+)", re.I)
+    opg_re = re.compile(r"openproblemgarden\.org/op/([A-Za-z0-9_-]+)", re.I)
+    for rel in files:
+        dedicated = re.fullmatch(r"FormalConjectures/Mathoverflow/(\d+)\.lean", rel)
+        if dedicated:
+            mo.setdefault(dedicated.group(1), rel)
+    for rel, text in files.items():
+        if not isinstance(text, str):
+            continue
+        for n in mo_re.findall(text):
+            mo.setdefault(n, rel)
+        for slug in opg_re.findall(text):
+            opg.setdefault(slug, rel)
+    return {"files": files, "mo": mo, "opg": opg}
+
+
+@lru_cache(maxsize=1)
+def _extra_by_id():
+    if not os.path.exists(_extra_path):
+        return {}
+    try:
+        return {p["id"]: p for p in json.load(open(_extra_path, encoding="utf-8"))["problems"]}
+    except (OSError, ValueError, KeyError):
+        return {}
+
+
+@lru_cache(maxsize=1)
+def _merged_statement_ids():
+    path = _data_dir / "statements.json"
+    if not path.exists():
+        return frozenset()
+    try:
+        return frozenset(json.load(path.open(encoding="utf-8")))
+    except (OSError, ValueError):
+        return frozenset()
+
+
+def _statement_on_main(rel):
+    """True when the repo being linted already has this path on main (an update, not a new file)."""
+    try:
+        top = subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=True, text=True, timeout=5)
+    except (OSError, subprocess.TimeoutExpired):
+        return False
+    if top.returncode != 0 or os.path.abspath(top.stdout.strip()) != os.path.abspath(os.getcwd()):
+        return False
+    for ref in ("origin/main", "upstream/main", "main"):
+        try:
+            found = subprocess.run(["git", "cat-file", "-e", f"{ref}:{rel}"], capture_output=True, timeout=5)
+        except (OSError, subprocess.TimeoutExpired):
+            continue
+        if found.returncode == 0:
+            return True
+    return False
+
+
+def local_statement_merged(pid):
+    """A statements/<id>.lean already on main may be updated, and may take a proof."""
+    return pid in _merged_statement_ids() or _statement_on_main(f"statements/{pid}.lean")
+
+
+def upstream_formalization(pid):
+    """The FormalConjectures path that already states this extra problem, or None.
+
+    A new statements/<id>.lean for that path would duplicate the upstream statement.
+    Proofs of a local statements/<id>.lean that has already merged stay allowed.
+    """
+    idx = None
+    erdos = re.fullmatch(r"erdos-([1-9]\d*)", pid)
+    if erdos and pid in EXTRA:
+        idx = _fc_index()
+        if not idx:
+            return None
+        path = f"FormalConjectures/ErdosProblems/{erdos.group(1)}.lean"
+        return path if path in idx["files"] else None
+    mo = re.fullmatch(r"mo-([1-9]\d*)", pid)
+    if mo and (pid in EXTRA or is_extra(pid)):
+        idx = _fc_index()
+        if not idx:
+            return None
+        return idx["mo"].get(mo.group(1))
+    if pid.startswith("opg-") and pid in EXTRA:
+        idx = _fc_index()
+        prob = _extra_by_id().get(pid)
+        if not idx or not prob:
+            return None
+        ref = prob.get("ref") or ""
+        slug = re.search(r"openproblemgarden\.org/op/([A-Za-z0-9_-]+)", ref, re.I)
+        if not slug:
+            return None
+        return idx["opg"].get(slug.group(1))
+    return None
+
+
 # ---- which kind of file ------------------------------------------------------------------------
 ms = re.fullmatch(r"statements/([A-Za-z0-9_.'\-]+)\.lean", rel)
 mp = re.fullmatch(r"proofs/([A-Za-z0-9_.'\-]+)\.lean", rel)
@@ -814,14 +920,20 @@ if ms:
     pid = ms.group(1)
     ftype = "statement"
     target = {"kind": "statement", "import": "Mathlib", "statement": "", "decl": None}
-    if not is_extra(pid):
+    source = upstream_formalization(pid)
+    if source and not local_statement_merged(pid):
+        errors.append(f"{pid} is already formalized upstream in {source}")
+    elif not is_extra(pid):
         errors.append(f"{pid} is not a problem waiting for a statement")
 elif mp:
     pid = mp.group(1)
     target = describe_target(pid)
     ftype = "proof" if (pid in PROBLEMS or is_extra(pid)) else "step"
     if target is None:
-        if is_extra(pid):
+        source = upstream_formalization(pid)
+        if source:
+            errors.append(f"{pid} has no merged local statement; its upstream statement is in {source}")
+        elif is_extra(pid):
             out["missingPrerequisite"] = f"statements/{pid}.lean"
             errors.append(f"{pid} has no Lean statement yet: send statements/{pid}.lean first (it must be reviewed and merged)")
         elif step := STEP_RE.fullmatch(pid):
