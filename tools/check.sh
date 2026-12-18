@@ -426,5 +426,6 @@ case "$AX" in
   NOAX) emit rejected "no axiom report for $THM" "$LOG"; exit 1 ;;
   NOGUARD) emit rejected "the statement guard did not confirm $THM: it must prove the catalogued statement" "$LOG"; exit 1 ;;
   'BAD '?*) emit rejected "uses forbidden axioms: ${AX#BAD }" "$LOG"; exit 1 ;;
+  '') emit fault "axiom audit produced no result (the audit process did not run, or was killed: a checker fault, tried again)" "$LOG"; exit 2 ;;
   *) emit fault "axiom audit returned an unexpected result" "$LOG"; exit 2 ;;
 esac
