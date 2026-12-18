@@ -335,7 +335,7 @@ class CheckTest(unittest.TestCase):
     def test_audit_process_failure(self):
         for output, reason in (
             ("failed", "axiom audit failed"),
-            ("empty", "axiom audit returned an unexpected result"),
+            ("empty", "axiom audit produced no result"),
             ("unrecognized", "axiom audit returned an unexpected result"),
         ):
             with self.subTest(output=output):
